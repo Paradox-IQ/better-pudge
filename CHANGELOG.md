@@ -2,6 +2,18 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-pudge/releases/latest/download/pudge_pro.lua)
 
+## v1.0.1
+
+### Русский
+- Исправлено преследование и Hit and Run в комбо: Пудж теперь липнет к цели впритык и не отходит назад в ближнем бою.
+- Убрана мёртвая зона между тычками: после завершения замаха Пудж сразу шагает к цели с упреждением по направлению её бега.
+- В комбо Пудж больше не застревает перед деревом на прямой к врагу и обходит препятствие через обычный поиск пути.
+
+### English
+- Fixed melee chase and Hit and Run in Combo: Pudge now sticks tightly to the target and never steps backward in close range.
+- Removed the dead zone between swings: right after attack windup finishes, Pudge immediately steps toward and leads moving enemies.
+- In Combo mode, Pudge no longer stalls behind a blocking tree on the straight line and paths around it smoothly.
+
 ## v1.0.0
 
 ### Русский

@@ -566,7 +566,7 @@ local localization = qLocalization.new({
 		bp_edge_r = "Instant Max-Range R",
 		bp_edge_r_tip = "Casts Dismember the moment the hooked enemy enters range without waiting for full pull animation.",
 		bp_walk_mode = "After attack",
-		bp_walk_mode_tip = "Attack and Step kites at melee range. Move to Cursor chases your pointer. Both protect attack swings.",
+		bp_walk_mode_tip = "Attack and Step chases tightly and leads moving enemies between hits without stepping back. Move to Cursor follows your pointer. Both protect attack swings.",
 		bp_walk_hitrun = "Attack and Step",
 		bp_walk_orb = "Move to Cursor",
 		bp_walk_atk = "Attack Only",
@@ -575,7 +575,7 @@ local localization = qLocalization.new({
 		bp_attack_inset = "Approach Buffer",
 		bp_attack_inset_tip = "Extra distance stepped inward before starting a melee attack.",
 		bp_keep_inset = "Kite Spacing",
-		bp_keep_inset_tip = "How close to stay inside attack range when stepping between hits.",
+		bp_keep_inset_tip = "Controls how tightly Pudge sticks to a stationary target between hits. Higher values hug the target closer (50 stays right on top).",
 		bp_min_move = "Ignore Tiny Steps",
 		bp_min_move_tip = "Skips micro move orders shorter than this distance.",
 		bp_cursor_radius = "Cursor radius",
@@ -1001,7 +1001,7 @@ local localization = qLocalization.new({
 		bp_edge_r = "Ульта с края",
 		bp_edge_r_tip = "Пытается схватить врага, как только хватает дальности, ещё во время притягивания.",
 		bp_walk_mode = "Движение",
-		bp_walk_mode_tip = "Можно держать дистанцию до врага, идти к курсору, только атаковать или полностью передать движение и атаки игроку.",
+		bp_walk_mode_tip = "Атака и шаг держит Пуджа впритык к врагу с упреждением на бегу и без отхода назад. За курсором ведёт к мышке. Оба режима не сбивают замах атаки.",
 		bp_walk_hitrun = "Атака и шаг",
 		bp_walk_orb = "За курсором",
 		bp_walk_atk = "Только атаки",
@@ -1010,7 +1010,7 @@ local localization = qLocalization.new({
 		bp_attack_inset = "Запас при сближении",
 		bp_attack_inset_tip = "На сколько единиц заходить внутрь дальности атаки при подходе.",
 		bp_keep_inset = "Отступ от края атаки",
-		bp_keep_inset_tip = "Вычитается из дальности атаки. Чем больше значение, тем ближе Пудж держится к цели.",
+		bp_keep_inset_tip = "Насколько близко Пудж держится к стоячей цели между ударами. Чем больше значение, тем плотнее (при 50 идёт вплотную).",
 		bp_min_move = "Минимальная длина шага",
 		bp_min_move_tip = "Пудж пропускает шаги короче этого расстояния.",
 		bp_cursor_radius = "Радиус у курсора",
@@ -1228,25 +1228,34 @@ local K = {
 	DB_KEY = "pudge_pro",
 	FINGERPRINT_KEY = "bp_group_main",
 	ORDER_ID = "bp_hook_order",
-	VERSION = "v1.0.0",
+	VERSION = "v1.0.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Первый релиз Better Pudge v1.0.0: самостоятельный герой Pudge Pro с умным комбо, точным хуком и автообновлением.",
-			"Точный Meat Hook: 4D-проверка коридора и обход крипов, перехват рывков, выход из зигзага, тайминги под Eul/Astral/TP/Aegis и отмена при уходе цели.",
-			"Комбо (Smart / R First / Q First): Blink в Dismember с защитой от Линки, Лотуса, Mirror Shield и Counterspell, шаг навстречу при притягивании и ранний R.",
-			"Отдельная клавиша хука союзников (без Shard), сейв союзника ультой с Aghanim's Shard, Rot в бою и во время R, авто-Flesh Heap и Анти-Рубик.",
-			"Кликабельные переключатели предметов прямо в инвентаре (ВКЛ/ВЫКЛ), поддержка активных нейтральных артефактов, таймеры в мире и встроенное автообновление.",
+			"Исправлено преследование и Hit and Run в комбо: Пудж теперь липнет к цели впритык и не отходит назад в ближнем бою.",
+			"Убрана мёртвая зона между тычками: после завершения замаха Пудж сразу шагает к цели с упреждением по направлению её бега.",
+			"В комбо Пудж больше не застревает перед деревом на прямой к врагу и обходит препятствие через обычный поиск пути.",
 		},
 		en = {
-			"First release of Better Pudge v1.0.0: standalone Pudge Pro hero with smart Combo, accurate Meat Hook, and built-in auto-updater.",
-			"Accurate Meat Hook: 4D corridor and creep-edge sniping, dash intercept, zigzag exit prediction, Eul/Astral/TP/Aegis timings, and safe cast-point cancel.",
-			"Combo (Smart / R First / Q First): Blink into Dismember with Linken's, Lotus, Mirror Shield and Counterspell guards, pull-step approach, and early R.",
-			"Dedicated ally Hook hotkey (no Shard required), Aghanim's Shard ally Dismember save, combat and channel Rot, auto Flesh Heap, and Anti-Rubick.",
-			"Clickable ON/OFF inventory item badges, active neutral item support, world countdown timers, and multi-mirror auto-updates.",
+			"Fixed melee chase and Hit and Run in Combo: Pudge now sticks tightly to the target and never steps backward in close range.",
+			"Removed the dead zone between swings: right after attack windup finishes, Pudge immediately steps toward and leads moving enemies.",
+			"In Combo mode, Pudge no longer stalls behind a blocking tree on the straight line and paths around it smoothly.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.1",
+			ru = {
+				"Исправлено преследование и Hit and Run в комбо: Пудж теперь липнет к цели впритык и не отходит назад в ближнем бою.",
+				"Убрана мёртвая зона между тычками: после завершения замаха Пудж сразу шагает к цели с упреждением по направлению её бега.",
+				"В комбо Пудж больше не застревает перед деревом на прямой к врагу и обходит препятствие через обычный поиск пути.",
+			},
+			en = {
+				"Fixed melee chase and Hit and Run in Combo: Pudge now sticks tightly to the target and never steps backward in close range.",
+				"Removed the dead zone between swings: right after attack windup finishes, Pudge immediately steps toward and leads moving enemies.",
+				"In Combo mode, Pudge no longer stalls behind a blocking tree on the straight line and paths around it smoothly.",
+			},
+		},
 		{
 			ver = "v1.0.0",
 			ru = {
@@ -7284,7 +7293,7 @@ function H.approach_target(me, target, reach, now, reason, catch_pad)
 	H.refresh_local_trees(x,y,sz,now)
 	for i=1,math.ceil(length/48) do
 		local step = math.min(length,i*48)
-		if H.is_point_blocked(x+nx*step,y+ny*step,sz,K.HERO_HULL_DEF) then return true end
+		if H.is_point_blocked(x+nx*step,y+ny*step,sz,K.HERO_HULL_DEF) then return state.hold_mode ~= "COMBO" end
 	end
 	if not cfg.blink_tower and H.is_inside_enemy_tower(me,sx,sy,25) and not H.is_inside_enemy_tower(me,x,y,0) then return true end
 	NPC.MoveTo(me,Vector(sx,sy,H.ground_z(sx,sy,sz)),false,false,false,true,K.ORDER_ID,false)
@@ -8191,14 +8200,25 @@ function H.run_walk_and_attack(me, target, d, now)
 	local min_mv = cfg.min_move or 12.0
 	local goal_x, goal_y = nil, nil
 	if wm == 0 then
-		local keep = math.max(60.0, atk_r - (cfg.keep_inset or 50.0))
-		if d > (atk_r - (cfg.attack_inset or 20.0)) then
-			local nx, ny = H.norm2d(px - tx, py - ty)
-			local stop = math.min(keep, math.max(0, d - min_mv))
-			goal_x, goal_y = tx + nx * stop, ty + ny * stop
-		elseif d < keep - min_mv then
-			local nx, ny = H.norm2d(px - tx, py - ty)
-			goal_x, goal_y = tx + nx * keep, ty + ny * keep
+		local tidx = Entity.GetIndex and Entity.GetIndex(target) or nil
+		local tr = tidx and state.trackers[tidx] or nil
+		local vx = tr and (tr.svx or tr.vx) or 0.0
+		local vy = tr and (tr.svy or tr.vy) or 0.0
+		local spd = math.sqrt(vx * vx + vy * vy)
+		if NPC.IsRunning and NPC.IsRunning(target) and spd >= 40.0 then
+			local lead = math.min(180.0, spd * 0.35)
+			goal_x = tx + (vx / spd) * lead
+			goal_y = ty + (vy / spd) * lead
+		else
+			local stick = math.max(0.0, 50.0 - (cfg.keep_inset or 50.0))
+			if d > math.max(52.0, stick + min_mv) then
+				if stick <= 1.0 then
+					goal_x, goal_y = tx, ty
+				else
+					local nx, ny = H.norm2d(px - tx, py - ty)
+					goal_x, goal_y = tx + nx * stick, ty + ny * stick
+				end
+			end
 		end
 	elseif wm == 1 then
 		local cur_pos = Input.GetWorldCursorPos()
