@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-pudge/releases/latest/download/pudge_pro.lua)
 
+## v1.0.2
+
+### Русский
+- Переработано преследование в комбо: убрано залипание после замаха атаки, Пудж стабильно бежит на опережение и не тормозит на краю удара.
+- Улучшена логика тычек на бегу: удар наносится только когда враг рядом и не успеет выйти из зоны гниения за время замаха.
+- Исправлено гниение в бою: учитывается реальный радиус касания, убрано преждевременное выключение при погоне, ускорено повторное включение и исправлено выключение после отпускания комбо.
+- Добавлен экспериментальный бодиблок при преследовании (выключен по умолчанию, включается в настройках комбо под пунктом Движение).
+
+### English
+- Reworked Combo chase: removed backswing movement lockups so Pudge reliably leads fleeing enemies instead of stalling at attack range edge.
+- Improved running melee attacks: Pudge only stops to hit when close enough that the target cannot escape Rot during windup.
+- Fixed combat Rot toggle: uses real hit reach, stops turning off prematurely mid-chase, re-enables immediately upon re-entering range, and reliably turns off on combo release.
+- Added experimental chase bodyblocking (off by default, toggleable in Combo Settings right under Movement).
+
 ## v1.0.1
 
 ### Русский

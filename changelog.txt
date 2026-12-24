@@ -1,9 +1,11 @@
-[v1.0.1]
+[v1.0.2]
 ru:
-- Исправлено преследование и Hit and Run в комбо: Пудж теперь липнет к цели впритык и не отходит назад в ближнем бою.
-- Убрана мёртвая зона между тычками: после завершения замаха Пудж сразу шагает к цели с упреждением по направлению её бега.
-- В комбо Пудж больше не застревает перед деревом на прямой к врагу и обходит препятствие через обычный поиск пути.
+- Переработано преследование в комбо: убрано залипание после замаха атаки, Пудж стабильно бежит на опережение и не тормозит на краю удара.
+- Улучшена логика тычек на бегу: удар наносится только когда враг рядом и не успеет выйти из зоны гниения за время замаха.
+- Исправлено гниение в бою: учитывается реальный радиус касания, убрано преждевременное выключение при погоне, ускорено повторное включение и исправлено выключение после отпускания комбо.
+- Добавлен экспериментальный бодиблок при преследовании (выключен по умолчанию, включается в настройках комбо под пунктом Движение).
 en:
-- Fixed melee chase and Hit and Run in Combo: Pudge now sticks tightly to the target and never steps backward in close range.
-- Removed the dead zone between swings: right after attack windup finishes, Pudge immediately steps toward and leads moving enemies.
-- In Combo mode, Pudge no longer stalls behind a blocking tree on the straight line and paths around it smoothly.
+- Reworked Combo chase: removed backswing movement lockups so Pudge reliably leads fleeing enemies instead of stalling at attack range edge.
+- Improved running melee attacks: Pudge only stops to hit when close enough that the target cannot escape Rot during windup.
+- Fixed combat Rot toggle: uses real hit reach, stops turning off prematurely mid-chase, re-enables immediately upon re-entering range, and reliably turns off on combo release.
+- Added experimental chase bodyblocking (off by default, toggleable in Combo Settings right under Movement).

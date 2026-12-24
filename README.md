@@ -4,7 +4,7 @@ Better Pudge (Pudge Pro) для Umbrella (Dota 2): самостоятельны�
 
 Better Pudge (Pudge Pro) for Umbrella Dota 2: standalone hero with accurate Meat Hook, smart Blink/Hook into Dismember combo, Linken's and reflection guards, ally Hook and Shard save, Anti-Rubick, inventory badges, and built-in auto-updater.
 
-Latest Version: **v1.0.1** (`485362` bytes, SHA-256 `9C8F75CD4701`)
+Latest Version: **v1.0.2** (`497725` bytes, SHA-256 `6463C119CCD5`)
 
 ---
 
@@ -27,14 +27,16 @@ Latest Version: **v1.0.1** (`485362` bytes, SHA-256 `9C8F75CD4701`)
 
 ---
 
-## What's New in v1.0.1 / Что нового в v1.0.1
+## What's New in v1.0.2 / Что нового в v1.0.2
 
 ### Русский
-- Исправлено преследование и Hit and Run в комбо: Пудж теперь липнет к цели впритык и не отходит назад в ближнем бою.
-- Убрана мёртвая зона между тычками: после завершения замаха Пудж сразу шагает к цели с упреждением по направлению её бега.
-- В комбо Пудж больше не застревает перед деревом на прямой к врагу и обходит препятствие через обычный поиск пути.
+- Переработано преследование в комбо: убрано залипание после замаха атаки, Пудж стабильно бежит на опережение и не тормозит на краю удара.
+- Улучшена логика тычек на бегу: удар наносится только когда враг рядом и не успеет выйти из зоны гниения за время замаха.
+- Исправлено гниение в бою: учитывается реальный радиус касания, убрано преждевременное выключение при погоне, ускорено повторное включение и исправлено выключение после отпускания комбо.
+- Добавлен экспериментальный бодиблок при преследовании (выключен по умолчанию, включается в настройках комбо под пунктом Движение).
 
 ### English
-- Fixed melee chase and Hit and Run in Combo: Pudge now sticks tightly to the target and never steps backward in close range.
-- Removed the dead zone between swings: right after attack windup finishes, Pudge immediately steps toward and leads moving enemies.
-- In Combo mode, Pudge no longer stalls behind a blocking tree on the straight line and paths around it smoothly.
+- Reworked Combo chase: removed backswing movement lockups so Pudge reliably leads fleeing enemies instead of stalling at attack range edge.
+- Improved running melee attacks: Pudge only stops to hit when close enough that the target cannot escape Rot during windup.
+- Fixed combat Rot toggle: uses real hit reach, stops turning off prematurely mid-chase, re-enables immediately upon re-entering range, and reliably turns off on combo release.
+- Added experimental chase bodyblocking (off by default, toggleable in Combo Settings right under Movement).

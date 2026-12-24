@@ -566,12 +566,14 @@ local localization = qLocalization.new({
 		bp_edge_r = "Instant Max-Range R",
 		bp_edge_r_tip = "Casts Dismember the moment the hooked enemy enters range without waiting for full pull animation.",
 		bp_walk_mode = "After attack",
-		bp_walk_mode_tip = "Attack and Step chases tightly and leads moving enemies between hits without stepping back. Move to Cursor follows your pointer. Both protect attack swings.",
+		bp_walk_mode_tip = "Attack and Step chases with lead and weaves in hits only when they will not lose the target. Optional experimental bodyblock can be enabled below. Move to Cursor follows your pointer. Both protect attack swings.",
 		bp_walk_hitrun = "Attack and Step",
 		bp_walk_orb = "Move to Cursor",
 		bp_walk_atk = "Attack Only",
 		bp_walk_off = "Off",
 		bp_gear_walk = "Movement Tuning",
+		bp_bodyblock = "Bodyblock (experimental)",
+		bp_bodyblock_tip = "Experimental feature (off by default). Overtakes a fleeing enemy and weaves across their path under Rot without distracting hits. Automatically skipped against phased or flying units.",
 		bp_attack_inset = "Approach Buffer",
 		bp_attack_inset_tip = "Extra distance stepped inward before starting a melee attack.",
 		bp_keep_inset = "Kite Spacing",
@@ -1001,12 +1003,14 @@ local localization = qLocalization.new({
 		bp_edge_r = "Ульта с края",
 		bp_edge_r_tip = "Пытается схватить врага, как только хватает дальности, ещё во время притягивания.",
 		bp_walk_mode = "Движение",
-		bp_walk_mode_tip = "Атака и шаг держит Пуджа впритык к врагу с упреждением на бегу и без отхода назад. За курсором ведёт к мышке. Оба режима не сбивают замах атаки.",
+		bp_walk_mode_tip = "Атака и шаг бежит на опережение и даёт тычки только когда это не срывает погоню. Ниже можно включить экспериментальный бодиблок. За курсором ведёт к мышке. Оба режима не сбивают замах атаки.",
 		bp_walk_hitrun = "Атака и шаг",
 		bp_walk_orb = "За курсором",
 		bp_walk_atk = "Только атаки",
 		bp_walk_off = "Не управлять",
 		bp_gear_walk = "Настройки шага и атаки",
+		bp_bodyblock = "Бодиблок (экспериментально)",
+		bp_bodyblock_tip = "Экспериментальная функция (по умолчанию выключена). Обгоняет убегающего врага и режет ему путь под гниением без лишних тычек. Против целей с проходом сквозь юнитов или полётом пропускается сам.",
 		bp_attack_inset = "Запас при сближении",
 		bp_attack_inset_tip = "На сколько единиц заходить внутрь дальности атаки при подходе.",
 		bp_keep_inset = "Отступ от края атаки",
@@ -1228,21 +1232,38 @@ local K = {
 	DB_KEY = "pudge_pro",
 	FINGERPRINT_KEY = "bp_group_main",
 	ORDER_ID = "bp_hook_order",
-	VERSION = "v1.0.1",
+	VERSION = "v1.0.2",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Исправлено преследование и Hit and Run в комбо: Пудж теперь липнет к цели впритык и не отходит назад в ближнем бою.",
-			"Убрана мёртвая зона между тычками: после завершения замаха Пудж сразу шагает к цели с упреждением по направлению её бега.",
-			"В комбо Пудж больше не застревает перед деревом на прямой к врагу и обходит препятствие через обычный поиск пути.",
+			"Переработано преследование в комбо: убрано залипание после замаха атаки, Пудж стабильно бежит на опережение и не тормозит на краю удара.",
+			"Улучшена логика тычек на бегу: удар наносится только когда враг рядом и не успеет выйти из зоны гниения за время замаха.",
+			"Исправлено гниение в бою: учитывается реальный радиус касания, убрано преждевременное выключение при погоне, ускорено повторное включение и исправлено выключение после отпускания комбо.",
+			"Добавлен экспериментальный бодиблок при преследовании (выключен по умолчанию, включается в настройках комбо под пунктом Движение).",
 		},
 		en = {
-			"Fixed melee chase and Hit and Run in Combo: Pudge now sticks tightly to the target and never steps backward in close range.",
-			"Removed the dead zone between swings: right after attack windup finishes, Pudge immediately steps toward and leads moving enemies.",
-			"In Combo mode, Pudge no longer stalls behind a blocking tree on the straight line and paths around it smoothly.",
+			"Reworked Combo chase: removed backswing movement lockups so Pudge reliably leads fleeing enemies instead of stalling at attack range edge.",
+			"Improved running melee attacks: Pudge only stops to hit when close enough that the target cannot escape Rot during windup.",
+			"Fixed combat Rot toggle: uses real hit reach, stops turning off prematurely mid-chase, re-enables immediately upon re-entering range, and reliably turns off on combo release.",
+			"Added experimental chase bodyblocking (off by default, toggleable in Combo Settings right under Movement).",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.2",
+			ru = {
+				"Переработано преследование в комбо: убрано залипание после замаха атаки, Пудж стабильно бежит на опережение и не тормозит на краю удара.",
+				"Улучшена логика тычек на бегу: удар наносится только когда враг рядом и не успеет выйти из зоны гниения за время замаха.",
+				"Исправлено гниение в бою: учитывается реальный радиус касания, убрано преждевременное выключение при погоне, ускорено повторное включение и исправлено выключение после отпускания комбо.",
+				"Добавлен экспериментальный бодиблок при преследовании (выключен по умолчанию, включается в настройках комбо под пунктом Движение).",
+			},
+			en = {
+				"Reworked Combo chase: removed backswing movement lockups so Pudge reliably leads fleeing enemies instead of stalling at attack range edge.",
+				"Improved running melee attacks: Pudge only stops to hit when close enough that the target cannot escape Rot during windup.",
+				"Fixed combat Rot toggle: uses real hit reach, stops turning off prematurely mid-chase, re-enables immediately upon re-entering range, and reliably turns off on combo release.",
+				"Added experimental chase bodyblocking (off by default, toggleable in Combo Settings right under Movement).",
+			},
+		},
 		{
 			ver = "v1.0.1",
 			ru = {
@@ -2493,6 +2514,9 @@ do
 		ui.min_move:Icon("\u{f554}")
 		ui.min_move:ToolTip("bp_min_move_tip")
 
+		ui.bodyblock = g_combo:Switch("bp_bodyblock", false, "\u{f3ed}")
+		ui.bodyblock:ToolTip("bp_bodyblock_tip")
+
 		ui.cursor_radius = g_targets:Slider("bp_cursor_radius", 250, 1200, 650, "%d")
 		ui.cursor_radius:Icon("\u{f140}")
 		ui.cursor_radius:ToolTip("bp_cursor_radius_tip")
@@ -2999,6 +3023,7 @@ function H.sync_cfg()
 	cfg.step_cap = ui.step_cap:Get() or 180
 	cfg.edge_r = ui.edge_r:Get() == true
 	cfg.walk_mode = ui.walk_mode:Get() or 0
+	cfg.bodyblock = ui.bodyblock:Get() == true
 	cfg.attack_inset = ui.attack_inset:Get() or 20
 	cfg.keep_inset = ui.keep_inset:Get() or 50
 	cfg.min_move = ui.min_move:Get() or 12
@@ -3105,6 +3130,7 @@ local function refresh_disabled()
 	ui.walk_mode:Disabled(not on)
 	ui.attack_inset:Disabled(not wk_on)
 	ui.keep_inset:Disabled(not (on and cfg.walk_mode == 0))
+	ui.bodyblock:Disabled(not (on and cfg.walk_mode == 0))
 	ui.min_move:Disabled(not wk_on)
 
 	ui.cursor_radius:Disabled(not on)
@@ -3226,7 +3252,7 @@ do
 		ui.fast_q, ui.cover_gap, ui.approach_q, ui.approach_limit, ui.prefer_blink, ui.edge_blink, ui.arcane_mana, ui.lead_ms, ui.flight_ms, ui.phase_pull, ui.early_break, ui.trace_orders, ui.shield_channel, ui.grenade_hp,
 		ui.invis_safe, ui.entry_mode, ui.after_aim, ui.after_manual,
 		ui.blink_margin, ui.blink_tower, ui.blink_max_outnum, ui.close_q, ui.step_cap,
-		ui.attack_inset, ui.keep_inset, ui.min_move, ui.cursor_radius,
+		ui.attack_inset, ui.keep_inset, ui.bodyblock, ui.min_move, ui.cursor_radius,
 		ui.target_lock_ms, ui.extra_bear, ui.extra_tempest, ui.extra_venge,
 		ui.fast_cap, ui.weave_exit, ui.arc, ui.cover_stop, ui.fog_predict, ui.wall_slide, ui.ally_skip_chan,
 		ui.obs_safety, ui.dying_creep, ui.clump_enemy, ui.pango_safe, ui.turn_reaim,
@@ -7281,7 +7307,7 @@ function H.approach_target(me, target, reach, now, reason, catch_pad)
 	local nx,ny,d = H.norm2d(tx-x,ty-y)
 	local gap = d-reach
 	if gap <= 0 or gap > cfg.approach_limit then return false end
-	if (c.atk_windup_until and now < c.atk_windup_until) or (NPC.IsAttacking(me) and (not c.atk_release_t or now < c.atk_release_t)) then return true end
+	if (c.atk_windup_until and now < c.atk_windup_until) or (NPC.IsAttacking(me) and c.atk_release_t and now < c.atk_release_t) then return true end
 	local last = c.entry_walk
 	if last and last.target == target and last.reason == reason then
 		if now-last.time < 0.095 then return true end
@@ -8162,79 +8188,243 @@ function H.try_combo_items(me, target, r_ab, d, now, in_channel, pending_q_cost,
 	return false
 end
 
-function H.run_walk_and_attack(me, target, d, now)
+function H.chase_geom(me, target, px, py, tx, ty, now)
+	local c = state.combo
+	local my_hull = H.get_hull(me)
+	local t_hull = H.get_hull(target)
+	local touch = my_hull + t_hull
+	local my_ms = (NPC.GetMoveSpeed and NPC.GetMoveSpeed(me)) or 300.0
+	local tidx = Entity.GetIndex and Entity.GetIndex(target) or nil
+	local tr = tidx and state.trackers[tidx] or nil
+	local vx = tr and (tr.svx or tr.vx) or 0.0
+	local vy = tr and (tr.svy or tr.vy) or 0.0
+	local v_spd = math.sqrt(vx * vx + vy * vy)
+	local target_running = (NPC.IsRunning and NPC.IsRunning(target)) == true
+	local tyaw_deg = nil
+	if Entity.GetRotationPYR then _, tyaw_deg = Entity.GetRotationPYR(target) end
+	local has_yaw = type(tyaw_deg) == "number"
+	local fx, fy = 0.0, 0.0
+	if has_yaw then
+		local yrad = tyaw_deg * (math.pi / 180.0)
+		fx, fy = math.cos(yrad), math.sin(yrad)
+	end
+	if target_running or v_spd >= 40.0 then
+		c.bb_target = target
+		c.bb_last_move_t = now
+	end
+	local latched = (not target_running) and v_spd < 40.0 and c.bb_target == target
+		and (now - (c.bb_last_move_t or -10.0)) <= 0.35 and has_yaw
+	local moving, ux, uy, t_spd = false, 0.0, 0.0, 0.0
+	if v_spd >= 40.0 and (target_running or v_spd >= 90.0) then
+		moving, ux, uy, t_spd = true, vx / v_spd, vy / v_spd, v_spd
+	elseif (target_running or latched) and has_yaw then
+		moving, ux, uy, t_spd = true, fx, fy, (NPC.GetMoveSpeed and NPC.GetMoveSpeed(target)) or 300.0
+	end
+	local bx, by = ux, uy
+	if moving and has_yaw and (target_running or latched) and not (tr and tr.forced) then
+		bx, by = fx, fy
+	end
+	local to_x, to_y = H.norm2d(tx - px, ty - py)
+	local away_spd = moving and (t_spd * (ux * to_x + uy * to_y)) or 0.0
+	local sx, sy = -by, bx
+	local rx, ry = px - tx, py - ty
+	local ms_no_col = Enum and Enum.ModifierState and Enum.ModifierState.MODIFIER_STATE_NO_UNIT_COLLISION
+	local ms_fly = Enum and Enum.ModifierState and Enum.ModifierState.MODIFIER_STATE_FLYING
+	local phased = (NPC.HasState and ((ms_no_col and NPC.HasState(target, ms_no_col)) or (ms_fly and NPC.HasState(target, ms_fly)))) == true
+	local me_phased = (NPC.HasState and ms_no_col and NPC.HasState(me, ms_no_col)) == true
+	return {
+		t_hull = t_hull, touch = touch, my_ms = my_ms, tr = tr,
+		moving = moving, t_spd = t_spd, bx = bx, by = by,
+		sx = sx, sy = sy, away_spd = away_spd,
+		along_b = rx * bx + ry * by, lat_b = rx * sx + ry * sy,
+		phased = phased, me_phased = me_phased, latched = latched,
+	}
+end
+
+function H.run_walk_and_attack(me, target, d, now, rot_ab)
 	local wm = cfg.walk_mode or 0
 	if wm == 3 then return false end
 	local c = state.combo
-	local attacking = NPC.IsAttacking and NPC.IsAttacking(me)
-	if attacking and (not c.atk_release_t or now < c.atk_release_t or now >= (c.atk_next_t or 0)) then
+	if now < (c.atk_windup_until or 0.0) then
 		return true
 	end
-	if now < (state.combo.atk_windup_until or 0.0) then
+	local attacking = NPC.IsAttacking and NPC.IsAttacking(me)
+	if attacking and c.atk_release_t and now < c.atk_release_t then
 		return true
 	end
 	local px, py, pz = Entity.GetAbsOriginXYZ(me)
 	local tx, ty, tz = Entity.GetAbsOriginXYZ(target)
 	if not px or not tx then return false end
+	local g = H.chase_geom(me, target, px, py, tx, ty, now)
+	local can_block = (wm == 0) and (cfg.bodyblock ~= false) and g.moving and (not g.phased)
+	local bb_engaged = can_block and (not g.me_phased) and d <= 280.0 and (g.my_ms >= g.t_spd - 25.0 or g.along_b >= -15.0)
 	local atk_r = (NPC.GetAttackRange and NPC.GetAttackRange(me) or 175.0) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0.0)
 	local disarmed = NPC.HasState and NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DISARMED)
-	local atk_ready = (not disarmed) and (now >= (state.combo.atk_next_t or 0.0)) and (not H.is_invuln_or_out(target))
-	if atk_ready and d <= atk_r + 10.0 then
+	local atk_ready = (not disarmed) and (now >= (c.atk_next_t or 0.0)) and (not H.is_invuln_or_out(target))
+	local can_atk = atk_ready and d <= atk_r + 10.0
+	if can_atk and wm == 0 and g.moving then
+		local spa = (NPC.GetSecondsPerAttack and NPC.GetSecondsPerAttack(me, false)) or 1.4
+		local turn_t = H.calc_turn_time(me, tx, ty, pz) or 0.0
+		local windup = H.clamp(spa * 0.295, 0.12, 0.52) + turn_t
+		local r_ab_rot = rot_ab or (NPC.GetAbility and NPC.GetAbility(me, "pudge_rot"))
+		local has_rot_ab = r_ab_rot and (Ability.GetLevel(r_ab_rot) or 0) > 0
+		local rot_r = has_rot_ab and H.get_rot_radius(me, r_ab_rot) or 250.0
+		local rot_reach = rot_r + g.t_hull
+		local rot_on = (r_ab_rot and Ability.GetToggleState and Ability.GetToggleState(r_ab_rot) == true) or false
+		local mhp = Entity.GetMaxHealth(me) or 1
+		local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+		local rot_mode = rot_on or (cfg.rot_combo and H.combo_ab_enabled("pudge_rot") and has_rot_ab and hp_pct > (cfg.rot_off_hp or 15.0))
+		local tr = g.tr
+		local immobile = tr and (((tr.disable_until or 0.0) > now + windup) or ((tr.immobile_until or 0.0) > now + windup))
+		local raw_dmg = (NPC.GetTrueDamage and NPC.GetTrueDamage(me)) or 70.0
+		local killable = (Entity.GetHealth(target) or 9999.0) <= raw_dmg * 1.35
+		if not immobile and not killable then
+			if bb_engaged then
+				can_atk = false
+			elseif g.away_spd > 45.0 and g.along_b < -5.0 then
+				local d_after = d + g.away_spd * windup
+				local close_cap = math.max(g.touch + 42.0, atk_r - math.min(cfg.attack_inset or 20.0, 45.0))
+				if rot_mode then
+					can_atk = (d <= close_cap) and (d_after <= rot_reach - 35.0) and (g.my_ms >= g.away_spd - 10.0 or d <= g.touch + 48.0)
+				else
+					can_atk = (d <= close_cap) and (d_after <= atk_r + g.touch + 55.0)
+				end
+			end
+		end
+	end
+	if can_atk then
 		local pl = Players and Players.GetLocal and Players.GetLocal() or nil
 		if pl and Player and Player.AttackTarget then
-			c.atk_release_t = nil
 			Player.AttackTarget(pl, me, target, false, false, true, K.ORDER_ID, false)
+			local out_lat, _, tick = H.get_latencies()
 			local spa = (NPC.GetSecondsPerAttack and NPC.GetSecondsPerAttack(me, false)) or 1.4
-			state.combo.atk_next_t = now + math.max(0.25, spa)
-			state.combo.atk_windup_until = now + math.min(0.45, spa * 0.30)
+			local turn_t = H.calc_turn_time(me, tx, ty, pz) or 0.0
+			local est_wind = H.clamp(spa * 0.295, 0.12, 0.55) + turn_t + out_lat + tick
+			c.atk_order_t = now
+			c.bb_active = false
+			c.atk_next_t = now + math.max(0.25, spa)
+			c.atk_windup_until = now + est_wind
+			c.atk_release_t = c.atk_windup_until
 			state.last_order_at = now
 			return true
 		end
 	end
 	if (c.pulled and not c.pulled.landed) or wm == 2 or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED) then
+		c.bb_active = false
 		return false
 	end
-	if (now - (state.combo.last_move_t or -10.0)) < 0.10 then
+	local move_cd = bb_engaged and 0.090 or ((wm == 0 and g.moving) and 0.095 or 0.10)
+	if (now - (c.last_move_t or -10.0)) < move_cd then
 		return false
 	end
 	local min_mv = cfg.min_move or 12.0
 	local goal_x, goal_y = nil, nil
 	if wm == 0 then
-		local tidx = Entity.GetIndex and Entity.GetIndex(target) or nil
-		local tr = tidx and state.trackers[tidx] or nil
-		local vx = tr and (tr.svx or tr.vx) or 0.0
-		local vy = tr and (tr.svy or tr.vy) or 0.0
-		local spd = math.sqrt(vx * vx + vy * vy)
-		if NPC.IsRunning and NPC.IsRunning(target) and spd >= 40.0 then
-			local lead = math.min(180.0, spd * 0.35)
-			goal_x = tx + (vx / spd) * lead
-			goal_y = ty + (vy / spd) * lead
-		else
-			local stick = math.max(0.0, 50.0 - (cfg.keep_inset or 50.0))
-			if d > math.max(52.0, stick + min_mv) then
-				if stick <= 1.0 then
-					goal_x, goal_y = tx, ty
+		if bb_engaged then
+			c.bb_active = true
+			local gz = tz or pz or 128.0
+			H.refresh_local_trees(px, py, gz, now)
+			local out_lat = H.get_latencies()
+			if g.along_b >= g.touch * 0.20 then
+				c.bb_side = nil
+				if g.along_b >= g.touch + 8.0 and math.abs(g.lat_b) < 30.0 then
+					if c.bb_weave ~= 1.0 and c.bb_weave ~= -1.0 then
+						c.bb_weave = (g.lat_b >= 0.0) and -1.0 or 1.0
+					elseif (g.lat_b * c.bb_weave) >= 22.0 then
+						c.bb_weave = -c.bb_weave
+					end
+					local fwd_w = math.max(g.along_b + 14.0, g.touch + 36.0)
+					goal_x = tx + g.bx * fwd_w + g.sx * (c.bb_weave * 55.0)
+					goal_y = ty + g.by * fwd_w + g.sy * (c.bb_weave * 55.0)
 				else
-					local nx, ny = H.norm2d(px - tx, py - ty)
-					goal_x, goal_y = tx + nx * stick, ty + ny * stick
+					local lead_f = g.touch + H.clamp(g.t_spd * (out_lat + 0.24), 48.0, 115.0)
+					goal_x, goal_y = tx + g.bx * lead_f, ty + g.by * lead_f
+				end
+			elseif d <= 260.0 and g.my_ms >= g.t_spd - 25.0 then
+				c.bb_weave = nil
+				if c.bb_side ~= 1.0 and c.bb_side ~= -1.0 then
+					c.bb_side = (g.lat_b >= 0.0) and 1.0 or -1.0
+				elseif (g.lat_b * c.bb_side) < -24.0 then
+					c.bb_side = -c.bb_side
+				end
+				local side = c.bb_side
+				local over_lead = g.touch + H.clamp(g.t_spd * 0.45, 90.0, 175.0)
+				local lat_off = (math.abs(g.lat_b) < g.touch + 32.0) and (g.touch + 26.0) or 0.0
+				if lat_off > 0.0 then
+					if H.is_point_blocked(tx + g.bx * over_lead + g.sx * (side * lat_off), ty + g.by * over_lead + g.sy * (side * lat_off), gz, K.HERO_HULL_DEF) then
+						side = -side
+						c.bb_side = side
+						if H.is_point_blocked(tx + g.bx * over_lead + g.sx * (side * lat_off), ty + g.by * over_lead + g.sy * (side * lat_off), gz, K.HERO_HULL_DEF) then
+							lat_off = 0.0
+						end
+					end
+				end
+				goal_x = tx + g.bx * over_lead + g.sx * (side * lat_off)
+				goal_y = ty + g.by * over_lead + g.sy * (side * lat_off)
+			else
+				c.bb_weave = nil
+				local t_lead = H.clamp(d / math.max(180.0, g.my_ms + 140.0), 0.25, 0.70)
+				local lead = H.clamp(g.t_spd * t_lead, 85.0, 260.0)
+				goal_x, goal_y = tx + g.bx * lead, ty + g.by * lead
+			end
+			if H.is_point_blocked(goal_x, goal_y, gz, K.HERO_HULL_DEF) then
+				local mx, my = (tx + goal_x) * 0.5, (ty + goal_y) * 0.5
+				if not H.is_point_blocked(mx, my, gz, K.HERO_HULL_DEF) then
+					goal_x, goal_y = mx, my
+				else
+					goal_x, goal_y = tx, ty
+				end
+			end
+		else
+			c.bb_active = false
+			c.bb_side = nil
+			c.bb_weave = nil
+			if g.moving then
+				local gz = tz or pz or 128.0
+				H.refresh_local_trees(px, py, gz, now)
+				local t_lead = H.clamp(d / math.max(180.0, g.my_ms + 140.0), 0.25, 0.70)
+				local lead = H.clamp(g.t_spd * t_lead, 80.0, 260.0)
+				goal_x, goal_y = tx + g.bx * lead, ty + g.by * lead
+				if H.is_point_blocked(goal_x, goal_y, gz, K.HERO_HULL_DEF) then
+					local mx, my = (tx + goal_x) * 0.5, (ty + goal_y) * 0.5
+					if not H.is_point_blocked(mx, my, gz, K.HERO_HULL_DEF) then
+						goal_x, goal_y = mx, my
+					else
+						goal_x, goal_y = tx, ty
+					end
+				end
+			else
+				local stick = math.max(0.0, 50.0 - (cfg.keep_inset or 50.0))
+				if d > math.max(52.0, stick + min_mv) then
+					if stick <= 1.0 then
+						goal_x, goal_y = tx, ty
+					else
+						local nx, ny = H.norm2d(px - tx, py - ty)
+						goal_x, goal_y = tx + nx * stick, ty + ny * stick
+					end
 				end
 			end
 		end
 	elseif wm == 1 then
+		c.bb_active = false
+		c.bb_side = nil
 		local cur_pos = Input.GetWorldCursorPos()
 		if cur_pos then
 			goal_x, goal_y = cur_pos.x, cur_pos.y
 		end
 	end
-	if goal_x and goal_y and H.dist2d_xy(px, py, goal_x, goal_y) >= min_mv then
-		if c.last_goal_x and (now - c.last_move_t) < 0.24 and NPC.IsRunning(me)
-			and H.dist2d_sq_xy(goal_x, goal_y, c.last_goal_x, c.last_goal_y) < min_mv * min_mv then
+	local step_min = bb_engaged and 14.0 or min_mv
+	if goal_x and goal_y and H.dist2d_xy(px, py, goal_x, goal_y) >= step_min then
+		local min_shift = bb_engaged and 14.0 or ((wm == 0 and g.moving) and math.max(14.0, min_mv) or min_mv)
+		local dedup_win = bb_engaged and 0.14 or ((wm == 0 and g.moving) and 0.16 or 0.24)
+		if c.last_goal_x and (now - c.last_move_t) < dedup_win and NPC.IsRunning(me)
+			and H.dist2d_sq_xy(goal_x, goal_y, c.last_goal_x, c.last_goal_y) < min_shift * min_shift then
 			return false
 		end
 		c.last_goal_x, c.last_goal_y = goal_x, goal_y
 		NPC.MoveTo(me, Vector(goal_x, goal_y, tz or pz or 128.0), false, false, false, true, K.ORDER_ID, false)
-		H.own_step(me,now,H.dist2d_xy(px,py,goal_x,goal_y))
-		state.combo.last_move_t = now
+		H.own_step(me, now, H.dist2d_xy(px, py, goal_x, goal_y))
+		c.last_move_t = now
 		state.last_order_at = now
 		return true
 	end
@@ -8449,6 +8639,9 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 				state.rot.pending_state = nil
 			end
 		end
+		if rot_on and (not state.rot.owned) and (not state.rot.manual) and state.rot.sent_on_at and (now - state.rot.sent_on_at) <= 0.85 then
+			state.rot.owned = true
+		end
 		if not rot_on and state.rot.pending_state == nil then
 			state.rot.owned = false
 			state.rot.manual = false
@@ -8487,11 +8680,25 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 			local tx, ty = Entity.GetAbsOriginXYZ(combo_target)
 			if tx then
 				local r_w = H.get_rot_radius(me, rot_ab)
+				local t_hull = H.get_hull(combo_target)
+				local eff_r = r_w + t_hull
 				local d = H.dist2d_xy(px, py, tx, ty)
-				if rot_on and state.rot.owned and hp_pct > (cfg.rot_off_hp or 15.0) and d <= r_w + 30.0 then
+				local tr = state.trackers[Entity.GetIndex(combo_target)]
+				local to_x, to_y = H.norm2d(tx - px, ty - py)
+				local t_away = (tr and NPC.IsRunning and NPC.IsRunning(combo_target)) and ((tr.svx or tr.vx or 0.0) * to_x + (tr.svy or tr.vy or 0.0) * to_y) or 0.0
+				local my_close = (NPC.IsRunning and NPC.IsRunning(me)) and ((NPC.GetMoveSpeed and NPC.GetMoveSpeed(me)) or 300.0) or 0.0
+				local closing_spd = my_close - t_away
+				local out_lat, _, tick = H.get_latencies()
+				local on_lead = (closing_spd > 20.0) and math.min(28.0, closing_spd * (out_lat + tick + 0.04)) or 0.0
+				local on_r = eff_r + on_lead
+				local has_rot = (NPC.HasModifier and NPC.HasModifier(combo_target, "modifier_pudge_rot") == true) or false
+				local keep_r = eff_r + 65.0
+				if closing_spd >= 20.0 then keep_r = math.max(keep_r, eff_r + 115.0) end
+				if has_rot then keep_r = math.max(keep_r, eff_r + 95.0) end
+				if rot_on and state.rot.owned and hp_pct > (cfg.rot_off_hp or 15.0) and d <= keep_r then
 					want_on = true
 					reason = "COMBO"
-				elseif hp_pct > (cfg.rot_on_hp or 25.0) and d <= r_w - 15.0 and not invis_blk then
+				elseif hp_pct > (cfg.rot_on_hp or 25.0) and d <= on_r and not invis_blk then
 					want_on = true
 					reason = "COMBO"
 				end
@@ -8502,7 +8709,8 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 			if want_on and not rot_on and (not invis_blk or reason == "DISM") then
 				Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
 				state.rot.pending_state = true
-				state.rot.pending_until = now + 0.20
+				state.rot.pending_until = now + 0.40
+				state.rot.sent_on_at = now
 				state.rot.last_toggle_t = now
 				state.rot.owned = true
 				state.rot.reason = reason
@@ -8513,7 +8721,7 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 				if not skip_off then
 					Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
 					state.rot.pending_state = false
-					state.rot.pending_until = now + 0.20
+					state.rot.pending_until = now + 0.40
 					state.rot.last_toggle_t = now
 					state.rot.reason = nil
 					state.last_order_at = now
@@ -8637,6 +8845,7 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 			if not q_ready and d-blink_reach>cfg.approach_limit then return end
 			if H.approach_target(me,target,blink_reach,now,"BLINK") then return end
 		elseif r_ready and (entry == 1 or not q_ready) and d <= r_rng + 120 and not blink_item then
+			H.tick_rot_and_heap(me, r_ab, rot_ab, heap_ab, target, true, now)
 			if H.approach_target(me,target,r_rng,now,"R") then return end
 		end
 	end
@@ -8679,7 +8888,7 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 		end
 		if d > range and (d-range>cfg.approach_limit or H.approach_target(me,target,range,now,"Q",width+H.get_hull(target)-18)) then return end
 	end
-	H.run_walk_and_attack(me, target, d, now)
+	H.run_walk_and_attack(me, target, d, now, rot_ab)
 end
 
 function H.draw_world_circle(wx, wy, wz, radius, col, thickness)
@@ -10664,6 +10873,7 @@ function H.release_hold(me,hook,r,now,mode)
 	end
 	c.pulled,c.pull_step_pos,c.break_pending,c.blink_pending=nil,nil,nil,nil
 	c.atk_release_t,c.last_goal_x,c.target=nil,nil,nil
+	c.bb_active,c.bb_side,c.bb_weave,c.bb_target,c.bb_last_move_t,c.atk_order_t=nil,nil,nil,nil,nil,nil
 	local phase=r and Ability.IsInAbilityPhase(r)
 	local cancel_r=c.own_r==mode and (phase or (not c.r_phase and c.r_ack_until and now<c.r_ack_until))
 	local cancel_walk=step and step.mode==mode and step.sent==state.last_order_at and now<step.expires
@@ -10707,6 +10917,7 @@ function H.clear_entry()
 	c.opener_target,c.cancel_held,c.heap_balance,c.heap_commit_until=nil,nil,nil,nil
 	c.blink_preview,c.entry_walk,c.item_phase,c.r_phase,c.r_sent,c.r_phase_at,c.r_channel = nil,nil,nil,nil,nil,nil,nil
 	c.pull_step_pos,c.follow_unit,c.follow_mod,c.channel_start,c.q_end = nil,nil,nil,nil,nil
+	c.bb_active,c.bb_side,c.bb_weave,c.bb_target,c.bb_last_move_t,c.atk_order_t=nil,nil,nil,nil,nil,nil
 	state.rot.channel_ended=nil
 end
 
@@ -11030,6 +11241,7 @@ function script.OnPrepareUnitOrders(data)
 		state.rot.manual = true
 		state.rot.owned = false
 		state.rot.pending_state = nil
+		state.rot.sent_on_at = nil
 		return true
 	end
 	if data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION and aname == "pudge_meat_hook" then
@@ -11106,13 +11318,16 @@ function script.OnUnitAnimation(data)
 	local sname = string.lower(tostring(data.sequenceName or ""))
 	if sname:find("attack", 1, true) then
 		local now = GameRules.GetGameTime()
+		local c = state.combo
+		if c.bb_active and (not c.atk_order_t or (now - c.atk_order_t) > 0.65) then
+			return
+		end
 		local cp = tonumber(data.castpoint) or 0.40
 		local rate = math.max(0.25, tonumber(data.playbackRate) or 1.0)
 		local wind = H.clamp(cp / rate, 0.12, 0.85)
-		local c = state.combo
 		local _, _, tick = H.get_latencies()
-		c.atk_windup_until = math.max(c.atk_windup_until or 0, now + wind + tick)
-		if cp > 0 and state.hold_mode == "COMBO" and now < (c.atk_next_t or 0) then
+		c.atk_windup_until = now + wind + tick
+		if cp > 0 and state.hold_mode == "COMBO" then
 			c.atk_release_t = c.atk_windup_until
 		else
 			c.atk_release_t = nil
