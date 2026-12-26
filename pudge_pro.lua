@@ -662,6 +662,8 @@ local localization = qLocalization.new({
 		bp_reserve_extra_tip = "Additional mana kept on top of Dismember's cost.",
 		bp_items_enable = "Use items",
 		bp_items_enable_tip = "Controls the regular item list. Blink, shield breaking, team items and neutral items have separate controls.",
+		bp_enemy_items = "Items on Enemy Hook",
+		bp_enemy_items_tip = "Use enabled combat, neutral and team items while holding Enemy Hook. Reserves mana for Hook and Dismember. Never casts Blink.",
 		bp_combo_items = "Combat items",
 		bp_combo_items_tip = "Select allowed items here. Blink also needs Blink into R under Combo Settings.",
 		bp_linken_enable = "Break Linken's Sphere",
@@ -1099,6 +1101,8 @@ local localization = qLocalization.new({
 		bp_reserve_extra_tip = "Сколько маны оставлять сверху помимо стоимости ульты.",
 		bp_items_enable = "Применять предметы",
 		bp_items_enable_tip = "Управляет списком ниже. Прыжок, снятие Линки, помощь команде и нейтральный предмет настраиваются отдельно.",
+		bp_enemy_items = "Предметы при хуке врага",
+		bp_enemy_items_tip = "Применять выбранные боевые, нейтральные и командные предметы при удержании клавиши Хук врага. Сохраняет ману на хук и ульту. Блинк не использует.",
 		bp_combo_items = "Боевые предметы",
 		bp_combo_items_tip = "Выбери предметы для боя. Если нужен прыжок, разреши Блинк здесь и включи его в настройках комбо.",
 		bp_linken_enable = "Сбивать Линку",
@@ -1232,23 +1236,38 @@ local K = {
 	DB_KEY = "pudge_pro",
 	FINGERPRINT_KEY = "bp_group_main",
 	ORDER_ID = "bp_hook_order",
-	VERSION = "v1.0.2",
+	VERSION = "v1.0.3",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Переработано преследование в комбо: убрано залипание после замаха атаки, Пудж стабильно бежит на опережение и не тормозит на краю удара.",
-			"Улучшена логика тычек на бегу: удар наносится только когда враг рядом и не успеет выйти из зоны гниения за время замаха.",
-			"Исправлено гниение в бою: учитывается реальный радиус касания, убрано преждевременное выключение при погоне, ускорено повторное включение и исправлено выключение после отпускания комбо.",
-			"Добавлен экспериментальный бодиблок при преследовании (выключен по умолчанию, включается в настройках комбо под пунктом Движение).",
+			"Добавлен переключатель Предметы при хуке врага (выключен по умолчанию, в разделе Предметы): при удержании клавиши Хук врага применяются выбранные боевые, нейтральные и командные предметы, включая Shiva и Blade Mail во время канала ульты.",
+			"Применение предметов при хуке врага всегда сохраняет ману на Meat Hook и Dismember, учитывает метки ВКЛ/ВЫКЛ в инвентаре, защиту от Линки и отражений и не тратит Blink.",
+			"Переработана защита от Рубика: мгновенное перекрытие гниением срабатывает сразу после реального вылета хука (даже во время полёта, притягивания, комбо или если Рубик в тумане войны/на КД/далеко), без преждевременного срабатывания до замаха, с корректным циклом выкл-вкл если гниение уже активно.",
+			"Доработан экспериментальный бодиблок при преследовании: сужено смещение перед целью, чтобы не оставлять зазор для прохода, добавлен срез траектории по направлению взгляда врага и плавный заход с плеча без спама приказами (по умолчанию остаётся выключенным).",
 		},
 		en = {
-			"Reworked Combo chase: removed backswing movement lockups so Pudge reliably leads fleeing enemies instead of stalling at attack range edge.",
-			"Improved running melee attacks: Pudge only stops to hit when close enough that the target cannot escape Rot during windup.",
-			"Fixed combat Rot toggle: uses real hit reach, stops turning off prematurely mid-chase, re-enables immediately upon re-entering range, and reliably turns off on combo release.",
-			"Added experimental chase bodyblocking (off by default, toggleable in Combo Settings right under Movement).",
+			"Added an Items on Enemy Hook toggle (off by default, under Items): while holding Enemy Hook, uses enabled combat, neutral and team items, including Shiva and Blade Mail during Dismember channel.",
+			"Enemy Hook item casting always reserves mana for Meat Hook and Dismember, respects inventory ON/OFF badges and Linken/reflect guards, and never casts Blink.",
+			"Reworked Anti-Rubick: instant Rot flick triggers right on actual Hook launch (even mid-flight, mid-pull, during Combo, or when Rubick is in Fog of War/far away/on short CD), avoids premature pre-cast-point flicks, and properly cycles OFF-ON when Rot is already active.",
+			"Refined experimental chase bodyblocking: tightened front weave so Pudge no longer leaves a pass-through gap, added live facing-angle cut-offs and tighter shoulder overtakes without order flooding (remains off by default).",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.3",
+			ru = {
+				"Добавлен переключатель Предметы при хуке врага (выключен по умолчанию, в разделе Предметы): при удержании клавиши Хук врага применяются выбранные боевые, нейтральные и командные предметы, включая Shiva и Blade Mail во время канала ульты.",
+				"Применение предметов при хуке врага всегда сохраняет ману на Meat Hook и Dismember, учитывает метки ВКЛ/ВЫКЛ в инвентаре, защиту от Линки и отражений и не тратит Blink.",
+				"Переработана защита от Рубика: мгновенное перекрытие гниением срабатывает сразу после реального вылета хука (даже во время полёта, притягивания, комбо или если Рубик в тумане войны/на КД/далеко), без преждевременного срабатывания до замаха, с корректным циклом выкл-вкл если гниение уже активно.",
+				"Доработан экспериментальный бодиблок при преследовании: сужено смещение перед целью, чтобы не оставлять зазор для прохода, добавлен срез траектории по направлению взгляда врага и плавный заход с плеча без спама приказами (по умолчанию остаётся выключенным).",
+			},
+			en = {
+				"Added an Items on Enemy Hook toggle (off by default, under Items): while holding Enemy Hook, uses enabled combat, neutral and team items, including Shiva and Blade Mail during Dismember channel.",
+				"Enemy Hook item casting always reserves mana for Meat Hook and Dismember, respects inventory ON/OFF badges and Linken/reflect guards, and never casts Blink.",
+				"Reworked Anti-Rubick: instant Rot flick triggers right on actual Hook launch (even mid-flight, mid-pull, during Combo, or when Rubick is in Fog of War/far away/on short CD), avoids premature pre-cast-point flicks, and properly cycles OFF-ON when Rot is already active.",
+				"Refined experimental chase bodyblocking: tightened front weave so Pudge no longer leaves a pass-through gap, added live facing-angle cut-offs and tighter shoulder overtakes without order flooding (remains off by default).",
+			},
+		},
 		{
 			ver = "v1.0.2",
 			ru = {
@@ -2622,6 +2641,8 @@ do
 		ui.grenade_hp = g_cast:Slider("bp_grenade_hp", 10, 80, 40, "%d%%")
 		ui.grenade_hp:Icon("\u{f004}")
 		ui.grenade_hp:ToolTip("bp_grenade_hp_tip")
+		ui.enemy_items = g_items:Switch("bp_enemy_items", false, "\u{f05b}")
+		ui.enemy_items:ToolTip("bp_enemy_items_tip")
 		ui.combo_items = g_items:MultiSelect("bp_combo_items", K.MS_DEFAULTS.combo_items, not visible)
 		ui.combo_items:Image("panorama/images/items/black_king_bar_png.vtex_c")
 		ui.combo_items:ToolTip("bp_combo_items_tip")
@@ -2949,6 +2970,9 @@ local state = {
 		reason = nil,
 		flick_off_due = false,
 		flick_off_at = 0,
+		flick_on_due = false,
+		flick_on_at = 0,
+		flick_restore_on = false,
 	},
 	rubick = {
 		hero = nil,
@@ -2957,6 +2981,9 @@ local state = {
 		last_cast_t = -10,
 		alert_until = -10,
 		last_flick_t = -10,
+		confirmed = false,
+		hook_cd_prev = 0,
+		r_cd_prev = 0,
 	},
 	hud = {
 		timer_txt = {},
@@ -3061,6 +3088,7 @@ function H.sync_cfg()
 	cfg.reserve_r = ui.reserve_r:Get() == true
 	cfg.reserve_extra = ui.reserve_extra:Get() or 0
 	cfg.items_enable = ui.items_enable:Get() == true
+	cfg.enemy_items = ui.enemy_items:Get() == true
 	cfg.linken_enable = ui.linken_enable:Get() == true
 	cfg.reflect_safe = ui.reflect_safe:Get() == true
 	cfg.neutrals_enable = ui.neutrals_enable:Get() == true
@@ -3175,6 +3203,7 @@ local function refresh_disabled()
 
 	local it_on = on and cfg.items_enable
 	ui.items_enable:Disabled(not on)
+	ui.enemy_items:Disabled(not on)
 	ui.combo_items:Disabled(not (it_on or (on and cfg.blink_combo)))
 	ui.linken_enable:Disabled(not on)
 	ui.linken_items:Disabled(not (on and cfg.linken_enable))
@@ -3249,7 +3278,7 @@ do
 		end
 	end
 	local sync_widgets = {
-		ui.fast_q, ui.cover_gap, ui.approach_q, ui.approach_limit, ui.prefer_blink, ui.edge_blink, ui.arcane_mana, ui.lead_ms, ui.flight_ms, ui.phase_pull, ui.early_break, ui.trace_orders, ui.shield_channel, ui.grenade_hp,
+		ui.fast_q, ui.cover_gap, ui.approach_q, ui.approach_limit, ui.prefer_blink, ui.edge_blink, ui.arcane_mana, ui.lead_ms, ui.flight_ms, ui.phase_pull, ui.early_break, ui.trace_orders, ui.shield_channel, ui.grenade_hp, ui.enemy_items,
 		ui.invis_safe, ui.entry_mode, ui.after_aim, ui.after_manual,
 		ui.blink_margin, ui.blink_tower, ui.blink_max_outnum, ui.close_q, ui.step_cap,
 		ui.attack_inset, ui.keep_inset, ui.bodyblock, ui.min_move, ui.cursor_radius,
@@ -3657,12 +3686,18 @@ function H.reset_match_state()
 	state.rot.reason = nil
 	state.rot.flick_off_due = false
 	state.rot.flick_off_at = 0
+	state.rot.flick_on_due = false
+	state.rot.flick_on_at = 0
+	state.rot.flick_restore_on = false
 	state.rubick.hero = nil
 	state.rubick.checked = false
 	state.rubick.last_stealable = nil
 	state.rubick.last_cast_t = -10
 	state.rubick.alert_until = -10
 	state.rubick.last_flick_t = -10
+	state.rubick.confirmed = false
+	state.rubick.hook_cd_prev = 0
+	state.rubick.r_cd_prev = 0
 	state.review, state.review_menu_at, state.combo.opener_target, state.combo.cancel_held=nil,nil,nil,nil
 	state.combo.last_heap_t, state.rot.last_toggle_t, state.combo.neutral_retry = nil, nil, nil
 	state.combo.entry_walk, state.combo.item_phase, state.combo.r_phase, state.combo.r_sent = nil, nil, nil, nil
@@ -3848,10 +3883,7 @@ function H.issue_hook_cast(hook_ab, ax, ay, az)
 	state.last_hook_was_manual = false
 	state.last_order_at = (GameRules and type(GameRules.GetGameTime) == "function") and GameRules.GetGameTime() or 0.0
 	local me = Heroes and Heroes.GetLocal and Heroes.GetLocal() or nil
-	if cfg.anti_rubick and (state.rubick.hero or (me and H.find_enemy_rubick(me))) then
-		state.rubick.last_stealable = "pudge_meat_hook"
-		state.rubick.last_cast_t = state.last_order_at
-	end
+	if me then H.mark_rubick_stealable(me, "pudge_meat_hook", state.last_order_at, false) end
 end
 
 function H.issue_stop(me)
@@ -7243,10 +7275,7 @@ function H.try_cast_dismember(me, r_ab, target, now, lead)
 	rec.distance,rec.reach,rec.cast_point=H.dist2d_xy(px,py,tx,ty),r_rng,cp
 	state.combo.r_ack_until = now + H.clamp(out + incoming + 2*tick + turn + (lead and 0.04 or 0), 0.09, 0.52)
 	if not state.combo.pulled then state.combo.q_end = nil end
-	if cfg.anti_rubick and (state.rubick.hero or H.find_enemy_rubick(me)) then
-		state.rubick.last_stealable = "pudge_dismember"
-		state.rubick.last_cast_t = now
-	end
+	H.mark_rubick_stealable(me, "pudge_dismember", now, false)
 	if cfg.debug_trace then
 		H.trace("COMBO", string.format("R_CAST d=%.0f raw=%s bonus=%.0f range=%.0f", H.dist2d_xy(px,py,tx,ty),
 			tostring(Ability.GetCastRange(r_ab)), (NPC.GetCastRangeBonus and NPC.GetCastRangeBonus(me)) or 0, r_rng))
@@ -8257,7 +8286,7 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 	if not px or not tx then return false end
 	local g = H.chase_geom(me, target, px, py, tx, ty, now)
 	local can_block = (wm == 0) and (cfg.bodyblock ~= false) and g.moving and (not g.phased)
-	local bb_engaged = can_block and (not g.me_phased) and d <= 280.0 and (g.my_ms >= g.t_spd - 25.0 or g.along_b >= -15.0)
+	local bb_engaged = can_block and (not g.me_phased) and d <= 320.0 and (g.my_ms >= g.t_spd - 25.0 or g.along_b >= -15.0)
 	local atk_r = (NPC.GetAttackRange and NPC.GetAttackRange(me) or 175.0) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0.0)
 	local disarmed = NPC.HasState and NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DISARMED)
 	local atk_ready = (not disarmed) and (now >= (c.atk_next_t or 0.0)) and (not H.is_invuln_or_out(target))
@@ -8313,7 +8342,7 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 		c.bb_active = false
 		return false
 	end
-	local move_cd = bb_engaged and 0.090 or ((wm == 0 and g.moving) and 0.095 or 0.10)
+	local move_cd = bb_engaged and 0.085 or ((wm == 0 and g.moving) and 0.095 or 0.10)
 	if (now - (c.last_move_t or -10.0)) < move_cd then
 		return false
 	end
@@ -8325,31 +8354,34 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 			local gz = tz or pz or 128.0
 			H.refresh_local_trees(px, py, gz, now)
 			local out_lat = H.get_latencies()
-			if g.along_b >= g.touch * 0.20 then
+			if g.along_b >= g.touch * 0.45 or (g.along_b >= 10.0 and math.abs(g.lat_b) <= g.touch + 6.0) then
 				c.bb_side = nil
-				if g.along_b >= g.touch + 8.0 and math.abs(g.lat_b) < 30.0 then
+				local pin_d = g.touch + H.clamp(g.t_spd * (out_lat + 0.14), 20.0, 56.0)
+				if g.along_b >= g.touch + 4.0 and math.abs(g.lat_b) <= 28.0 then
 					if c.bb_weave ~= 1.0 and c.bb_weave ~= -1.0 then
 						c.bb_weave = (g.lat_b >= 0.0) and -1.0 or 1.0
-					elseif (g.lat_b * c.bb_weave) >= 22.0 then
+					elseif (g.lat_b * c.bb_weave) >= 14.0 then
 						c.bb_weave = -c.bb_weave
 					end
-					local fwd_w = math.max(g.along_b + 14.0, g.touch + 36.0)
-					goal_x = tx + g.bx * fwd_w + g.sx * (c.bb_weave * 55.0)
-					goal_y = ty + g.by * fwd_w + g.sy * (c.bb_weave * 55.0)
+					local fwd_w = math.min(math.max(g.along_b + 10.0, g.touch + 22.0), g.touch + 52.0)
+					goal_x = tx + g.bx * fwd_w + g.sx * (c.bb_weave * 32.0)
+					goal_y = ty + g.by * fwd_w + g.sy * (c.bb_weave * 32.0)
 				else
-					local lead_f = g.touch + H.clamp(g.t_spd * (out_lat + 0.24), 48.0, 115.0)
-					goal_x, goal_y = tx + g.bx * lead_f, ty + g.by * lead_f
+					local cut_bias = (math.abs(g.lat_b) > 12.0 and math.abs(g.lat_b) <= 65.0) and ((g.lat_b > 0.0) and -12.0 or 12.0) or 0.0
+					goal_x = tx + g.bx * pin_d + g.sx * cut_bias
+					goal_y = ty + g.by * pin_d + g.sy * cut_bias
 				end
-			elseif d <= 260.0 and g.my_ms >= g.t_spd - 25.0 then
+			elseif d <= 320.0 and g.my_ms >= g.t_spd - 20.0 then
 				c.bb_weave = nil
 				if c.bb_side ~= 1.0 and c.bb_side ~= -1.0 then
 					c.bb_side = (g.lat_b >= 0.0) and 1.0 or -1.0
-				elseif (g.lat_b * c.bb_side) < -24.0 then
+				elseif (g.lat_b * c.bb_side) < -20.0 then
 					c.bb_side = -c.bb_side
 				end
 				local side = c.bb_side
-				local over_lead = g.touch + H.clamp(g.t_spd * 0.45, 90.0, 175.0)
-				local lat_off = (math.abs(g.lat_b) < g.touch + 32.0) and (g.touch + 26.0) or 0.0
+				local over_lead = g.touch + H.clamp(g.t_spd * 0.38, 72.0, 145.0)
+				local lat_clr = (g.along_b >= 0.0) and (g.touch + 10.0) or (g.touch + 18.0)
+				local lat_off = (math.abs(g.lat_b) < g.touch + 28.0) and lat_clr or 0.0
 				if lat_off > 0.0 then
 					if H.is_point_blocked(tx + g.bx * over_lead + g.sx * (side * lat_off), ty + g.by * over_lead + g.sy * (side * lat_off), gz, K.HERO_HULL_DEF) then
 						side = -side
@@ -8413,10 +8445,10 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 			goal_x, goal_y = cur_pos.x, cur_pos.y
 		end
 	end
-	local step_min = bb_engaged and 14.0 or min_mv
+	local step_min = bb_engaged and 12.0 or min_mv
 	if goal_x and goal_y and H.dist2d_xy(px, py, goal_x, goal_y) >= step_min then
-		local min_shift = bb_engaged and 14.0 or ((wm == 0 and g.moving) and math.max(14.0, min_mv) or min_mv)
-		local dedup_win = bb_engaged and 0.14 or ((wm == 0 and g.moving) and 0.16 or 0.24)
+		local min_shift = bb_engaged and 12.0 or ((wm == 0 and g.moving) and math.max(14.0, min_mv) or min_mv)
+		local dedup_win = bb_engaged and 0.11 or ((wm == 0 and g.moving) and 0.16 or 0.24)
 		if c.last_goal_x and (now - c.last_move_t) < dedup_win and NPC.IsRunning(me)
 			and H.dist2d_sq_xy(goal_x, goal_y, c.last_goal_x, c.last_goal_y) < min_shift * min_shift then
 			return false
@@ -8539,85 +8571,189 @@ function H.find_enemy_rubick(me)
 	return nil
 end
 
-function H.tick_anti_rubick(me, rot_ab, now)
+function H.mark_rubick_stealable(me, spell_name, now, confirmed, rot_ab, hook_ab, r_ab)
+	if not cfg.anti_rubick or not (state.rubick.hero or (me and H.find_enemy_rubick(me))) then return end
+	state.rubick.last_stealable = spell_name
+	state.rubick.last_cast_t = now
+	state.rubick.confirmed = (confirmed == true)
+	if confirmed and rot_ab then
+		H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
+	end
+end
+
+function H.observe_rubick_casts(me, hook_ab, r_ab, now)
+	if not cfg.anti_rubick then return end
+	if not H.find_enemy_rubick(me) then return end
+	local hcd = hook_ab and (Ability.GetCooldown(hook_ab) or 0.0) or 0.0
+	local rcd = r_ab and (Ability.GetCooldown(r_ab) or 0.0) or 0.0
+	if hcd > 0.5 and (state.rubick.hook_cd_prev or 0.0) <= 0.1 then
+		state.rubick.last_stealable = "pudge_meat_hook"
+		state.rubick.last_cast_t = now
+		state.rubick.confirmed = true
+	end
+	if rcd > 0.5 and (state.rubick.r_cd_prev or 0.0) <= 0.1 then
+		state.rubick.last_stealable = "pudge_dismember"
+		state.rubick.last_cast_t = now
+		state.rubick.confirmed = true
+	end
+	state.rubick.hook_cd_prev = hcd
+	state.rubick.r_cd_prev = rcd
+end
+
+function H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
+	local has_rot = rot_ab and (Ability.GetLevel(rot_ab) or 0) > 0
+	local rot_on = false
+	local disabled = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_STUNNED)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_HEXED)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_COMMAND_RESTRICTED)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
+	local mhp = Entity.GetMaxHealth(me) or 1
+	local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+	local invis_blk = cfg.invis_safe and H.is_unit_invisible(me)
+	local in_dism = H.dismember_active(me, r_ab)
+	if has_rot then
+		rot_on = (Ability.GetToggleState and Ability.GetToggleState(rot_ab) == true) or false
+		if state.rot.pending_state ~= nil then
+			if rot_on == state.rot.pending_state then
+				state.rot.owned = rot_on
+				state.rot.pending_state = nil
+			elseif now >= (state.rot.pending_until or 0.0) then
+				state.rot.pending_state = nil
+			end
+		end
+		if state.rot.flick_on_due and now >= (state.rot.flick_on_at or 0.0) then
+			if state.rot.manual or now > (state.rot.flick_on_at or 0.0) + 0.35 then
+				state.rot.flick_on_due = false
+				state.rot.flick_restore_on = false
+			elseif (not rot_on) and (not disabled) and hp_pct > 12.0 and (not invis_blk)
+				and (now - (state.rot.last_toggle_t or -10.0)) >= 0.036 then
+				Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
+				state.rot.flick_on_due = false
+				state.rubick.last_stealable = nil
+				state.rubick.confirmed = false
+				state.rot.owned = true
+				state.rot.manual = false
+				state.rot.pending_state = true
+				state.rot.pending_until = now + 0.20
+				state.rot.sent_on_at = now
+				state.rot.last_toggle_t = now
+				state.last_order_at = now
+				if (not state.rot.flick_restore_on) and not (in_dism and cfg.dism_rot) then
+					state.rot.flick_off_due = true
+					state.rot.flick_off_at = now + 0.07
+				end
+				state.rot.flick_restore_on = false
+				H.trace("RUBICK", "ROT_CYCLE_ON")
+				return true
+			end
+		end
+		if state.rot.flick_off_due and now >= (state.rot.flick_off_at or 0.0) then
+			if in_dism and cfg.dism_rot then
+				state.rot.flick_off_due = false
+			elseif rot_on and state.rot.owned and (not state.rot.manual) and (not disabled)
+				and (now - (state.rot.last_toggle_t or -10.0)) >= 0.036 then
+				Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
+				state.rot.flick_off_due = false
+				state.rot.reason = nil
+				state.rot.pending_state = false
+				state.rot.pending_until = now + 0.20
+				state.rot.last_toggle_t = now
+				state.last_order_at = now
+				H.trace("RUBICK", "ROT_FLICK_END")
+				return true
+			elseif (not rot_on) and now >= (state.rot.flick_off_at or 0.0) + 0.15 then
+				state.rot.flick_off_due = false
+			end
+		end
+	end
 	if not cfg.anti_rubick then return false end
 	local rub = H.find_enemy_rubick(me)
 	if not rub or not Entity.IsAlive(rub) then return false end
 	local last_sp = state.rubick.last_stealable
-	if not last_sp or (now - (state.rubick.last_cast_t or -10.0)) > 6.0 then
+	if not last_sp then return false end
+	if (not state.rubick.confirmed) and (now - (state.rubick.last_cast_t or -10.0)) > 6.0 then
+		state.rubick.last_stealable = nil
 		return false
 	end
 	local steal = NPC.GetAbility(rub, "rubick_spell_steal")
-	if not steal or (Ability.GetLevel(steal) or 0) <= 0 or (Ability.GetCooldown(steal) or 0.0) > 1.5 then
+	local steal_lvl = steal and (Ability.GetLevel(steal) or 0) or 0
+	local rub_lvl = (NPC.GetCurrentLevel and NPC.GetCurrentLevel(rub)) or 0
+	if steal_lvl <= 0 and rub_lvl < 6 then
 		return false
 	end
 	local tr = state.trackers[Entity.GetIndex(rub)]
 	local rx, ry = nil, nil
 	if not Entity.IsDormant(rub) then
 		rx, ry = Entity.GetAbsOriginXYZ(rub)
-	elseif tr and tr.last_seen_t and (now - tr.last_seen_t) <= 2.5 then
+	elseif tr and tr.last_seen_t and (now - tr.last_seen_t) <= 4.0 then
 		rx, ry = tr.last_alive_x, tr.last_alive_y
 	end
 	local px, py = Entity.GetAbsOriginXYZ(me)
-	if not px or not rx then return false end
-	local base = (NPC.HasScepter and NPC.HasScepter(rub)) and 1400 or 1000
-	local steal_rng = math.max(base,H.cast_reach(rub,steal,base))
-	if H.dist2d_xy(px, py, rx, ry) > steal_rng then
-		return false
+	if px and rx and ((not steal) or (Ability.GetCooldown(steal) or 0.0) <= 2.0) then
+		local base = (NPC.HasScepter and NPC.HasScepter(rub)) and 1400 or 1000
+		local steal_rng = steal and math.max(base, H.cast_reach(rub, steal, base)) or base
+		if H.dist2d_xy(px, py, rx, ry) <= steal_rng + 500.0 then
+			state.rubick.alert_until = now + 2.0
+		end
 	end
-	state.rubick.alert_until = now + 2.0
 	if cfg.rubick_mode == 1 then
 		return false
 	end
-	if not rot_ab or (Ability.GetLevel(rot_ab) or 0) <= 0 then
+	if (hook_ab and Ability.IsInAbilityPhase(hook_ab))
+		or (r_ab and Ability.IsInAbilityPhase(r_ab))
+		or (state.pending_cast and state.pending_cast.active)
+	then
 		return false
 	end
-	if state.rot.manual or state.rot.pending_state ~= nil or (state.rot.owned and state.rot.reason == "COMBO") then
+	if (not has_rot) or state.rot.manual or state.rot.pending_state ~= nil or state.rot.flick_on_due then
 		return false
 	end
 	if (now - (state.rot.last_toggle_t or -10.0)) < 0.036 then
 		return false
 	end
-	if NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_STUNNED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_HEXED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_COMMAND_RESTRICTED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
-	then
+	if disabled or invis_blk or hp_pct <= 12.0 then
 		return false
 	end
-	if cfg.invis_safe and H.is_unit_invisible(me) then
+	if (not state.rubick.confirmed) and (now - (state.rubick.last_flick_t or -10.0)) < 0.8 then
 		return false
 	end
-	local mhp = Entity.GetMaxHealth(me) or 1
-	local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
-	if hp_pct <= 12.0 or (now - (state.rubick.last_flick_t or -10.0)) < 0.8 then
+	if state.rubick.confirmed and (now - (state.rubick.last_flick_t or -10.0)) < 0.05 then
 		return false
 	end
-	local rot_on = Ability.GetToggleState and Ability.GetToggleState(rot_ab) == true
-	state.rubick.last_flick_t = now
-	state.rubick.last_stealable = nil
-	state.rot.last_toggle_t = now
 	if not rot_on then
 		Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
+		state.rubick.last_flick_t = now
+		state.rubick.last_stealable = nil
+		state.rubick.confirmed = false
+		state.rot.last_toggle_t = now
 		state.rot.owned = true
 		state.rot.manual = false
 		state.rot.pending_state = true
 		state.rot.pending_until = now + 0.20
-		state.rot.flick_off_due = true
-		state.rot.flick_off_at = now + 0.08
+		state.rot.sent_on_at = now
+		if not (in_dism and cfg.dism_rot) then
+			state.rot.flick_off_due = true
+			state.rot.flick_off_at = now + 0.07
+		end
 		state.last_order_at = now
 		H.trace("RUBICK", "ROT_FLICK")
 		return true
-	else
-		Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
-		state.rot.pending_state = false
-		state.rot.pending_until = now + 0.20
-		state.last_order_at = now
-		state.rot.owned = false
-		H.trace("RUBICK", "ROT_FLICK_OFF")
-		return true
 	end
+	if in_dism and cfg.dism_rot then
+		return false
+	end
+	Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
+	state.rubick.last_flick_t = now
+	state.rot.flick_on_due = true
+	state.rot.flick_on_at = now + 0.045
+	state.rot.flick_restore_on = (state.rot.owned and state.rot.reason == "COMBO")
+	state.rot.pending_state = false
+	state.rot.pending_until = now + 0.20
+	state.rot.last_toggle_t = now
+	state.last_order_at = now
+	H.trace("RUBICK", "ROT_CYCLE_OFF")
+	return true
 end
 
 function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_held, now)
@@ -8656,7 +8792,9 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 		local want_on = false
 		local reason = nil
 
-		if state.rot.flick_off_due then
+		if state.rot.flick_on_due then
+			reason = "RUBICK"
+		elseif state.rot.flick_off_due then
 			if now >= (state.rot.flick_off_at or 0.0) then
 				state.rot.flick_off_due = false
 				want_on = false
@@ -8705,9 +8843,11 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 			end
 		end
 
-		if (not state.rot.manual) and state.rot.pending_state == nil and (now - (state.rot.last_toggle_t or -10.0)) >= 0.036 then
+		if (not state.rot.manual) and (not state.rot.flick_on_due) and state.rot.pending_state == nil and (now - (state.rot.last_toggle_t or -10.0)) >= 0.036 then
 			if want_on and not rot_on and (not invis_blk or reason == "DISM") then
 				Ability.Toggle(rot_ab, false, false, true, K.ORDER_ID)
+				state.rubick.last_stealable = nil
+				state.rubick.confirmed = false
 				state.rot.pending_state = true
 				state.rot.pending_until = now + 0.40
 				state.rot.sent_on_at = now
@@ -8763,6 +8903,8 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 		if Ability.IsCastable(heap_ab, mana) and mana >= (hcost + res) then
 			if in_dism or H.count_heroes_around(me, px, py, 600.0, true)>0 then
 				Ability.CastNoTarget(heap_ab, false, false, true, K.ORDER_ID)
+				state.rubick.last_stealable = nil
+				state.rubick.confirmed = false
 				state.combo.last_heap_t = now
 				local out,inc,tick=H.get_latencies()
 				state.combo.heap_balance,state.combo.heap_commit_until=mana-hcost,now+H.clamp(out+inc+tick,0.07,0.18)
@@ -8786,7 +8928,7 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 	local target = H.pick_combo_target(me, px, py, cur_pos.x, cur_pos.y, now)
 	if not target then
 		H.tick_rot_and_heap(me,r_ab,rot_ab,heap_ab,nil,true,now)
-		if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now) end
+		if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now,hook_ab,r_ab) end
 		return
 	end
 
@@ -8851,7 +8993,7 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 	end
 
 	H.tick_rot_and_heap(me,r_ab,rot_ab,heap_ab,target,true,now)
-	if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now) end
+	if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now,hook_ab,r_ab) end
 	local allow_q = q_ready and not (in_close and r_ready) and (not in_close or cfg.close_q)
 	if entry == 1 and r_ready and d <= r_rng + 120.0 then allow_q = false end
 	local attempt_q = allow_q and (now - (state.last_cast_time or -10.0)) >= 0.14
@@ -8889,6 +9031,142 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 		if d > range and (d-range>cfg.approach_limit or H.approach_target(me,target,range,now,"Q",width+H.get_hull(target)-18)) then return end
 	end
 	H.run_walk_and_attack(me, target, d, now, rot_ab)
+end
+
+function H.pick_enemy_item_target(me, px, py, cur_x, cur_y, now)
+	local cur_r = cfg.cursor_radius or 650.0
+	local sol = state.last_sol
+	local locked = sol and (not sol.is_ally) and sol.target or nil
+	if locked and H.enemy_candidate(me, locked) then
+		local tx, ty = Entity.GetAbsOriginXYZ(locked)
+		if tx and H.dist2d_xy(cur_x, cur_y, tx, ty) <= (cur_r + 120.0) then
+			return locked
+		end
+	end
+	local all_h = state.hero_list or Heroes.GetAll()
+	if not all_h then return nil end
+	local best = nil
+	local best_dc = 999999.0
+	for i = 1, #all_h do
+		local h = all_h[i]
+		if H.enemy_candidate(me, h) then
+			local hx, hy = Entity.GetAbsOriginXYZ(h)
+			if hx then
+				local dc = H.dist2d_xy(cur_x, cur_y, hx, hy)
+				if dc <= cur_r then
+					local sc = dc
+					if h == locked then sc = sc * 0.82 end
+					if sc < best_dc then
+						best_dc = sc
+						best = h
+					end
+				end
+			end
+		end
+	end
+	if best_dc > 0 and cfg.extra_bear and Entity and Entity.GetUnitsInRadius then
+		local units = Entity.GetUnitsInRadius(me, cur_r + 1600.0, Enum.TeamType.TEAM_ENEMY, false, true)
+		if units then
+			for i = 1, #units do
+				local u = units[i]
+				local sc = H.extra_target_distance(me, u, cur_x, cur_y, cur_r, best_dc, locked, 0.82)
+				if sc then best_dc, best = sc, u end
+			end
+		end
+	end
+	return best
+end
+
+function H.try_enemy_hook_items(me, hook_ab, r_ab, now, q_ready, q_attempt)
+	if not cfg.enemy_items or state.last_order_at == now then return false end
+	if H.is_dodger_mining(me) or H.pull_disabled(me)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_MUTED)
+		or H.is_channelling_any(me) or NPC.HasModifier(me, "modifier_pudge_dismember")
+		or NPC.HasModifier(me, "modifier_pudge_meat_hook")
+		or NPC.HasModifier(me, "modifier_pudge_meat_hook_followthrough")
+		or now < (state.self_settle_until or 0.0)
+		or NPC.HasAnyModifier(me, K.SELF_SLIDE_MODS)
+		or (hook_ab and Ability.IsInAbilityPhase(hook_ab))
+		or (r_ab and Ability.IsInAbilityPhase(r_ab))
+		or (state.pending_cast and state.pending_cast.active)
+	then
+		return false
+	end
+	local px, py = Entity.GetAbsOriginXYZ(me)
+	local cur_pos = Input.GetWorldCursorPos()
+	if not px or not cur_pos then return false end
+	local target = H.pick_enemy_item_target(me, px, py, cur_pos.x, cur_pos.y, now)
+	if not target then return false end
+	local tx, ty = Entity.GetAbsOriginXYZ(target)
+	if not tx then return false end
+	local d = H.dist2d_xy(px, py, tx, ty)
+	local pending_q_cost = 0
+	if hook_ab and (Ability.GetLevel(hook_ab) or 0) > 0 and (Ability.GetCooldown(hook_ab) or 0.0) <= 1.2 then
+		pending_q_cost = Ability.GetManaCost(hook_ab) or 0
+	end
+	local r_ready = cfg.after_aim and r_ab and H.combo_ab_enabled("pudge_dismember") and (Ability.GetLevel(r_ab) or 0) > 0
+		and (not Ability.CanBeExecuted or Ability.CanBeExecuted(r_ab) == -1) and Ability.IsCastable(r_ab, NPC.GetMana(me) or 0.0)
+	local defer_phase = cfg.fast_q and cfg.phase_pull and r_ready and q_attempt
+		and not (state.last_sol and state.last_sol.target == target and not state.last_sol.should_fire)
+	local bag = H.inventory_for_action(me)
+	if H.try_combo_items(me, target, r_ab, d, now, false, pending_q_cost, defer_phase, bag)
+		or H.tick_team_items(me, now, H.get_mana_reserve(me, r_ab, false) + pending_q_cost, bag) then
+		if q_ready then
+			state.combo.opener_target = target
+			state.combo.opener_until = now + 0.60
+		end
+		return true
+	end
+	return false
+end
+
+function H.run_enemy_mode(me, hook_ab, r_ab, mode_just, now)
+	local has_q = hook_ab and (Ability.GetLevel(hook_ab) or 0) > 0
+	local busy, reason = H.is_pudge_busy_synergy(me, hook_ab, now)
+	local can_exec = has_q and ((not Ability.CanBeExecuted) or (Ability.CanBeExecuted(hook_ab) == -1))
+	local q_ready = has_q and (not busy) and can_exec and Ability.IsCastable(hook_ab, NPC.GetMana(me))
+	if not q_ready then
+		if has_q then
+			local key = reason == "HOOK_DRAG" and "bp_qlog_flight"
+				or (Ability.GetCooldown(hook_ab) or 0) > 0 and "bp_qlog_cd"
+				or (NPC.GetMana(me) or 0) < (Ability.GetManaCost(hook_ab) or 0) and "bp_qlog_mana"
+				or "bp_qlog_busy"
+			H.q_wait(key, now)
+		end
+		if cfg.enemy_items then
+			H.try_enemy_hook_items(me, hook_ab, r_ab, now, false, false)
+		end
+		return
+	end
+	if not cfg.enemy_items then
+		H.run_hook_mode(me, hook_ab, "ENEMY", mode_just, now)
+		return
+	end
+	local c = state.combo
+	local q_attempt = (now - (state.last_cast_time or -10.0)) >= 0.14
+	local entry = cfg.entry_mode or 0
+	local prioritized = false
+	if cfg.fast_q and c.opener_target and now < (c.opener_until or 0) then
+		local px, py = Entity.GetAbsOriginXYZ(me)
+		local cur_pos = Input.GetWorldCursorPos()
+		if px and cur_pos and H.enemy_candidate(me, c.opener_target) then
+			prioritized = H.pick_enemy_item_target(me, px, py, cur_pos.x, cur_pos.y, now) == c.opener_target
+		end
+	end
+	local q_tried = false
+	if q_attempt and (entry == 2 or prioritized) then
+		q_tried = true
+		if H.run_hook_mode(me, hook_ab, "ENEMY", mode_just, now) then
+			c.opener_target = nil
+			return
+		end
+	end
+	if H.try_enemy_hook_items(me, hook_ab, r_ab, now, true, q_attempt) then
+		return
+	end
+	if not q_tried then
+		H.run_hook_mode(me, hook_ab, "ENEMY", mode_just, now)
+	end
 end
 
 function H.draw_world_circle(wx, wy, wz, radius, col, thickness)
@@ -11046,6 +11324,7 @@ function script.OnUpdate()
 	local hook_ab = NPC.GetAbility(me, "pudge_meat_hook")
 	if new_sim_tick then H.prepare_world_hud(me, hook_ab, now) end
 	local r_ab = NPC.GetAbility(me, "pudge_dismember")
+	local rot_ab = NPC.GetAbility(me, "pudge_rot")
 
 	local ally_down = H.bind_pair_down(ui.ally_key)
 	local enemy_down = H.bind_pair_down(ui.enemy_key)
@@ -11108,6 +11387,10 @@ function script.OnUpdate()
 	end
 
 	local combo = state.combo
+	H.observe_rubick_casts(me, hook_ab, r_ab, now)
+	if (state.rubick.last_stealable or state.rot.flick_on_due or state.rot.flick_off_due) and not stopped then
+		H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
+	end
 	if not stopped and combo.own_r and H.stop_protected_r(me,r_ab,now) then return end
 	if new_sim_tick or combo.r_ack_until or combo.r_active or combo.pulled or combo.blink_pending then H.track_dismember(me, r_ab, now) end
 	if stopped then return end
@@ -11136,17 +11419,19 @@ function script.OnUpdate()
 		end
 	end
 	if combo.r_ack_until or combo.r_phase then H.q_wait("bp_qlog_busy",now) return end
-	local rot_ab = NPC.GetAbility(me, "pudge_rot")
 	local heap_ab = NPC.GetAbility(me, "pudge_flesh_heap")
 	if combo.r_channel then
 		if active_mode=="ENEMY" then H.q_wait("bp_qlog_channel",now) end
+		local allow_ch_items = active_mode=="COMBO" or (active_mode=="ENEMY" and cfg.enemy_items)
 		local ct=combo.r_target or combo.target
-		if not ct and active_mode=="COMBO" and mx then
+		if not ct and allow_ch_items and mx then
 			local cp=Input.GetWorldCursorPos()
-			if cp then ct=H.pick_combo_target(me,mx,my,cp.x,cp.y,now) end
+			if cp then
+				ct = active_mode=="COMBO" and H.pick_combo_target(me,mx,my,cp.x,cp.y,now) or H.pick_enemy_item_target(me,mx,my,cp.x,cp.y,now)
+			end
 		end
 		H.tick_rot_and_heap(me,r_ab,rot_ab,heap_ab,ct,active_mode=="COMBO",now)
-		if active_mode=="COMBO" and cfg.shield_channel and state.last_order_at~=now and H.enemy_candidate(me,ct) then
+		if allow_ch_items and cfg.shield_channel and state.last_order_at~=now and H.enemy_candidate(me,ct) then
 			local x,y=Entity.GetAbsOriginXYZ(ct)
 			if mx and x then H.try_combo_items(me,ct,r_ab,H.dist2d_xy(mx,my,x,y),now,true) end
 		end
@@ -11190,27 +11475,24 @@ function script.OnUpdate()
 		return
 	end
 	H.tick_rot_and_heap(me,r_ab,rot_ab,heap_ab,nil,false,now)
-	if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now) end
+	if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now,hook_ab,r_ab) end
 
 	local auto_tp = cfg.timed_sync and cfg.timed_tp and cfg.auto_tp and not (cfg.invis_safe and invis_now)
 	if not active_mode and not auto_tp then state.last_sol = nil return end
+	if active_mode == "ENEMY" then
+		H.run_enemy_mode(me, hook_ab, r_ab, mode_just, now)
+		return
+	end
 	if not hook_ab or (Ability.GetLevel(hook_ab) or 0) <= 0 then
 		return
 	end
-	local busy,reason = H.is_pudge_busy_synergy(me, hook_ab, now)
+	local busy = H.is_pudge_busy_synergy(me, hook_ab, now)
 	local can_exec = (not Ability.CanBeExecuted) or (Ability.CanBeExecuted(hook_ab) == -1)
 	if busy or not can_exec or not Ability.IsCastable(hook_ab, NPC.GetMana(me)) then
-		if active_mode=="ENEMY" then
-			local key=reason=="HOOK_DRAG" and "bp_qlog_flight"
-				or (Ability.GetCooldown(hook_ab) or 0)>0 and "bp_qlog_cd"
-				or (NPC.GetMana(me) or 0)<(Ability.GetManaCost(hook_ab) or 0) and "bp_qlog_mana"
-				or "bp_qlog_busy"
-			H.q_wait(key,now)
-		end
 		return
 	end
 
-	if active_mode == "ALLY" or active_mode == "ENEMY" then
+	if active_mode == "ALLY" then
 		H.run_hook_mode(me, hook_ab, active_mode, mode_just, now)
 	elseif auto_tp then
 		H.run_hook_mode(me, hook_ab, "AUTO_TP", false, now)
@@ -11238,11 +11520,21 @@ function script.OnPrepareUnitOrders(data)
 	if c.intent then c.intent.overridden=true end
 
 	if aname == "pudge_rot" then
+		if not (Ability.GetToggleState and Ability.GetToggleState(data.ability) == true) then
+			state.rubick.last_stealable = nil
+			state.rubick.confirmed = false
+		end
 		state.rot.manual = true
 		state.rot.owned = false
 		state.rot.pending_state = nil
 		state.rot.sent_on_at = nil
+		state.rot.flick_on_due = false
+		state.rot.flick_off_due = false
 		return true
+	end
+	if aname == "pudge_flesh_heap" and Ability.IsCastable(data.ability, NPC.GetMana(me)) then
+		state.rubick.last_stealable = nil
+		state.rubick.confirmed = false
 	end
 	if data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION and aname == "pudge_meat_hook" then
 		state.manual_hook_until = now + 0.55
@@ -11250,10 +11542,7 @@ function script.OnPrepareUnitOrders(data)
 		state.combo.intent, state.combo.intercept = nil, nil
 		state.pending_cast.active = false
 		state.active_cast.is_ours = false
-		if cfg.anti_rubick and (state.rubick.hero or H.find_enemy_rubick(me)) then
-			state.rubick.last_stealable = "pudge_meat_hook"
-			state.rubick.last_cast_t = now
-		end
+		H.mark_rubick_stealable(me, "pudge_meat_hook", now, false)
 	elseif aname == "pudge_dismember" then
 		H.mark_guard("bp_guard_other")
 		c.blink_pending,c.blink_preview,c.pulled,c.pull_step_pos = nil,nil,nil,nil
@@ -11279,10 +11568,7 @@ function script.OnPrepareUnitOrders(data)
 		end
 		state.pending_cast.active = false
 		state.active_cast.is_ours = false
-		if cfg.anti_rubick and (state.rubick.hero or H.find_enemy_rubick(me)) then
-			state.rubick.last_stealable = "pudge_dismember"
-			state.rubick.last_cast_t = now
-		end
+		H.mark_rubick_stealable(me, "pudge_dismember", now, false)
 	elseif aname == "item_blink" or aname == "item_overwhelming_blink" or aname == "item_arcane_blink" or aname == "item_swift_blink"
 		or aname == "item_force_staff" or aname == "item_hurricane_pike" or aname == "item_harpoon"
 	then
@@ -11346,6 +11632,12 @@ function script.OnModifierCreate(npc, mod)
 		end
 	end
 	H.shield_event(npc,mod,mname,true)
+	if cfg.anti_rubick and mname == "modifier_pudge_meat_hook_followthrough" then
+		local me = Heroes.GetLocal()
+		if me and npc == me then
+			H.mark_rubick_stealable(me, "pudge_meat_hook", GameRules.GetGameTime(), true, NPC.GetAbility(me, "pudge_rot"), NPC.GetAbility(me, "pudge_meat_hook"), NPC.GetAbility(me, "pudge_dismember"))
+		end
+	end
 	if not K.DIRTY_MODS[mname] then return end
 	local now = GameRules.GetGameTime()
 	local me = Heroes.GetLocal()
@@ -11392,6 +11684,12 @@ function script.OnModifierUpdate(npc, mod)
 	if not state.is_hero_active or not npc or not mod then return end
 	local mname = Modifier.GetName(mod)
 	H.shield_event(npc,mod,mname,true)
+	if cfg.anti_rubick and mname == "modifier_pudge_meat_hook_followthrough" then
+		local me = Heroes.GetLocal()
+		if me and npc == me then
+			H.mark_rubick_stealable(me, "pudge_meat_hook", GameRules.GetGameTime(), true, NPC.GetAbility(me, "pudge_rot"), NPC.GetAbility(me, "pudge_meat_hook"), NPC.GetAbility(me, "pudge_dismember"))
+		end
+	end
 	if not K.DIRTY_MODS[mname] then return end
 	local tr = state.trackers[Entity.GetIndex(npc)]
 	if tr then tr.mod_dirty = true end
@@ -11467,6 +11765,15 @@ end
 function script.OnLinearProjectileCreate(data)
 	if not state.is_hero_active or not data then return end
 	if state.combo.intent and cfg.pre_step then H.hook_projectile(state.combo.intent,data) end
+	if cfg.anti_rubick and data.source then
+		local me = Heroes.GetLocal()
+		if me and data.source == me then
+			local raw_h = string.lower(tostring(data.fullName or "") .. " " .. tostring(data.name or ""))
+			if raw_h:find("pudge", 1, true) and raw_h:find("hook", 1, true) then
+				H.mark_rubick_stealable(me, "pudge_meat_hook", GameRules.GetGameTime(), true, NPC.GetAbility(me, "pudge_rot"), NPC.GetAbility(me, "pudge_meat_hook"), NPC.GetAbility(me, "pudge_dismember"))
+			end
+		end
+	end
 	if not cfg.timed_sync or not cfg.atos_sync then return end
 	local raw = tostring(data.fullName or data.name or "")
 	local low = string.lower(raw)
