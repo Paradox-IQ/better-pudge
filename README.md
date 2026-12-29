@@ -1,10 +1,10 @@
 # Better Pudge (`Pudge Pro`)
 
-Better Pudge (Pudge Pro) для Umbrella (Dota 2): самостоятельный герой с точным Meat Hook, умным комбо Blink/Hook в Dismember, защитой от Линки и отражений, хуком и сейвом союзников, Анти-Рубиком, метками инвентаря и автообновлением.
+Better Pudge (Pudge Pro) для Umbrella (Dota 2): самостоятельный герой с точным Meat Hook, умным комбо Blink/Hook в Dismember, защитой от Линки и отражений, хуком союзников, Анти-Рубиком, метками инвентаря и автообновлением.
 
-Better Pudge (Pudge Pro) for Umbrella Dota 2: standalone hero with accurate Meat Hook, smart Blink/Hook into Dismember combo, Linken's and reflection guards, ally Hook and Shard save, Anti-Rubick, inventory badges, and built-in auto-updater.
+Better Pudge (Pudge Pro) for Umbrella Dota 2: standalone hero with accurate Meat Hook, smart Blink/Hook into Dismember combo, Linken's and reflection guards, ally Hook, Anti-Rubick, inventory badges, and built-in auto-updater.
 
-Latest Version: **v1.0.3** (`513667` bytes, SHA-256 `F3FFC372FDBA`)
+Latest Version: **v1.0.4** (`534665` bytes, SHA-256 `8CAE41CBCFB8`)
 
 ---
 
@@ -27,16 +27,20 @@ Latest Version: **v1.0.3** (`513667` bytes, SHA-256 `F3FFC372FDBA`)
 
 ---
 
-## What's New in v1.0.3 / Что нового в v1.0.3
+## What's New in v1.0.4 / Что нового в v1.0.4
 
 ### Русский
-- Добавлен переключатель Предметы при хуке врага (выключен по умолчанию, в разделе Предметы): при удержании клавиши Хук врага применяются выбранные боевые, нейтральные и командные предметы, включая Shiva и Blade Mail во время канала ульты.
-- Применение предметов при хуке врага всегда сохраняет ману на Meat Hook и Dismember, учитывает метки ВКЛ/ВЫКЛ в инвентаре, защиту от Линки и отражений и не тратит Blink.
-- Переработана защита от Рубика: мгновенное перекрытие гниением срабатывает сразу после реального вылета хука (даже во время полёта, притягивания, комбо или если Рубик в тумане войны/на КД/далеко), без преждевременного срабатывания до замаха, с корректным циклом выкл-вкл если гниение уже активно.
-- Доработан экспериментальный бодиблок при преследовании: сужено смещение перед целью, чтобы не оставлять зазор для прохода, добавлен срез траектории по направлению взгляда врага и плавный заход с плеча без спама приказами (по умолчанию остаётся выключенным).
+- Исправлен расчёт первого столкновения хука с боковыми крипами, отмены разрешённых хуков через другого врага в режиме Хук врага и отмена хука по движущемуся телепорту.
+- Устранена отмена чужого телепорта, циклона и действий Dodger старым контролем хука, добавлен пересчёт союзного контроля в замахе и перебор нескольких точек телепорта.
+- Исправлены повторы и ложные срабатывания защиты от Рубика, защита ручного гниения при задержке ответа, выключение гниения при открытии меню/чата и повторная попытка выключения.
+- Поправлены резерв маны на хук в комбо, выбор общей цели для предметов и хука, проверка восстанавливающейся Линки перед прыжком, условия Soul Ring, гранаты, сосуда, командных предметов и урона с учётом брони.
+- Улучшено преследование цели: убрано торможение при сорванном замахе и ложном автоударе, шаг к цели у вышки в комбо не замирает, и не сдаёт назад при встречном беге врага.
+- Переключены метки инвентаря на подтверждение отпусканием кнопки мыши, усилена безопасность автообновления (отложенная установка вне матча, проверка синтаксиса и защита копий) и поправлена документация.
 
 ### English
-- Added an Items on Enemy Hook toggle (off by default, under Items): while holding Enemy Hook, uses enabled combat, neutral and team items, including Shiva and Blade Mail during Dismember channel.
-- Enemy Hook item casting always reserves mana for Meat Hook and Dismember, respects inventory ON/OFF badges and Linken/reflect guards, and never casts Blink.
-- Reworked Anti-Rubick: instant Rot flick triggers right on actual Hook launch (even mid-flight, mid-pull, during Combo, or when Rubick is in Fog of War/far away/on short CD), avoids premature pre-cast-point flicks, and properly cycles OFF-ON when Rot is already active.
-- Refined experimental chase bodyblocking: tightened front weave so Pudge no longer leaves a pass-through gap, added live facing-angle cut-offs and tighter shoulder overtakes without order flooding (remains off by default).
+- Fixed Hook first-contact collision against side creeps, false cancels of allowed clump-enemy hooks in Enemy Hook mode, and self-cancels on moving teleport targets.
+- Prevented stale Hook cast guard from cancelling external teleports, Cyclones or Dodger actions, added windup re-checks for allied control, and added fallback across multiple TP targets.
+- Fixed duplicate and false Anti-Rubick Rot flicks, delayed manual Rot ownership, Rot safety-off when opening menu/chat, and retries for dropped Rot OFF orders.
+- Fixed independent Hook mana reservation, unified Enemy Hook item/Hook targeting, recovering Linken's check before Blink, Soul Ring/Blood Grenade/Essence Distiller/team item rules, and armor-adjusted lethal checks.
+- Improved melee chase: cleared stalled windups and unrequested auto-attack locks, prevented tower freeze on foot approach to R, and prevented backward steps when enemies run toward Pudge.
+- Switched inventory badges to key-up confirmation, hardened the auto-updater (deferred out-of-match auto install, syntax check, safe copy handling), and corrected feature docs.

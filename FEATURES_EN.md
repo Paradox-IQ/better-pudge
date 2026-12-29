@@ -49,7 +49,7 @@
 ## 3. Utilities & Team Support
 
 - **Ally Hook (No Shard Required):** dedicated hold key pulls a teammate toward Pudge, prioritizing controlled or injured allies.
-- **Aghanim's Shard Ally Save:** rescues allies with Dismember using Shard's bonus ally cast range (enemy cast range always remains standard R range).
+- **Aghanim's Shard:** automatically accounts for the bonus Meat Hook cast range (+100 units).
 - **Rot:** separate switches for combat and during Dismember channel with an HP threshold and auto-disable after Dismember. Manual Rot toggles are never overridden.
 - **Flesh Heap:** automatically triggers damage block during Dismember, near enemies in Combo, while Rot is active, or at 70% HP or below.
 - **Anti-Rubick:** quickly toggles Rot or shows an alert when an enemy Rubick is nearby so you do not give away a useful spell.
