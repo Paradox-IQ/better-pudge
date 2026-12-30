@@ -32,6 +32,7 @@
   - Configurable drag-to-reorder Linken's breaker priority, optional breaking during pull, and strict exclusion of unsuitable consumables/neutrals.
   - Optional **Cover the gap** (one permitted Hex before R when Hook control may expire early).
 - **Movement & Attacks:** `Attack and Step`, `Move to Cursor`, `Attack Only`, and `Off` modes with attack windup protection.
+- **3-Zone Bodyblock & After Hook:** optional experimental **Bodyblock (experimental)** in Combo (off by default) and **After Hook -> Bodyblock after Hook** (on by default: when Dismember is unavailable after landing a Hook, Pudge automatically bodyblocks the pulled enemy with Rot while holding Combo or Enemy Hook). Flanks behind only when faster, accelerates past the shoulder, and weaves across the target path using the farthest of 3 front points without STOP or HOLD orders. Its gear lets you choose style (`Aggressive`, `Optimal`, `Smooth`) and safe hits that only swing when the target cannot slip past during windup (plus lethal and stunned targets). Defers **Phase Boots** while actively blocking in front so enemies do not pass through.
 
 ---
 

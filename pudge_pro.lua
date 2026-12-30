@@ -531,6 +531,8 @@ local localization = qLocalization.new({
 		bp_enemy_key_tip = "Hold to aim and throw Meat Hook at the best enemy near your cursor, skirting creeps cleanly.",
 		bp_ally_key = "Pull an ally (hold)",
 		bp_ally_key_tip = "Hold near a teammate to pull them to Pudge with Meat Hook. Prioritizes controlled or injured allies. No Shard required.",
+		bp_after_block = "Bodyblock after Hook",
+		bp_after_block_tip = "When Dismember is unavailable after landing a Hook, automatically bodyblock the pulled enemy with Rot while holding Combo or Enemy Hook.",
 		bp_entry_mode = "How to Start Combo",
 		bp_entry_mode_tip = "At close range, use Dismember first. Hook First tries a clear shot before optional items. Dismember First keeps Hook in reserve near the edge of R.",
 		bp_entry_smart = "Smart",
@@ -573,7 +575,15 @@ local localization = qLocalization.new({
 		bp_walk_off = "Off",
 		bp_gear_walk = "Movement Tuning",
 		bp_bodyblock = "Bodyblock (experimental)",
-		bp_bodyblock_tip = "Experimental feature (off by default). Overtakes a fleeing enemy and weaves across their path under Rot without distracting hits. Automatically skipped against phased or flying units.",
+		bp_bodyblock_tip = "Experimental 3-zone angle-based blocking (off by default). Flanks behind when faster, overtakes from the shoulder, and weaves across the enemy path using the farthest of 3 front points. Configure style and safe hits in its gear, or use After Hook -> Bodyblock after Hook.",
+		bp_gear_bodyblock = "Bodyblock settings",
+		bp_bb_style = "Block style",
+		bp_bb_style_tip = "Aggressive cuts closest to the target nose. Optimal balances tight blocking and stability. Smooth keeps more space ahead with fewer orders.",
+		bp_bb_aggressive = "Aggressive",
+		bp_bb_optimal = "Optimal",
+		bp_bb_smooth = "Smooth",
+		bp_bb_hits = "Safe hits while blocking",
+		bp_bb_hits_tip = "Allows melee hits during bodyblock only when the enemy cannot slip past during your attack swing, plus lethal or stunned targets. Turn off for pure blocking with lethal/stunned hits only.",
 		bp_attack_inset = "Approach Buffer",
 		bp_attack_inset_tip = "Extra distance stepped inward before starting a melee attack.",
 		bp_keep_inset = "Kite Spacing",
@@ -970,6 +980,8 @@ local localization = qLocalization.new({
 		bp_enemy_key_tip = "Удерживай у нужного врага. Пудж рассчитает упреждение и проверит, свободен ли путь хука.",
 		bp_ally_key = "Хук союзника",
 		bp_ally_key_tip = "Удерживай у союзника, чтобы притянуть его к Пуджу. Приоритет у раненых и оглушённых. Осколок не нужен.",
+		bp_after_block = "Бодиблок после хука",
+		bp_after_block_tip = "Если после попадания хуком ульта недоступна (нет уровня, на КД или не хватает маны), автоматически бодиблочит притянутого врага с гниением, пока удерживаешь Комбо или Хук врага.",
 		bp_entry_mode = "Первое действие",
 		bp_entry_mode_tip = "В упор всегда начинает с ульты. Режим Q проверяет бросок до предметов. Режим R оставляет хук в запасе, если до захвата осталось не больше 120 единиц.",
 		bp_entry_smart = "Умный выбор",
@@ -1012,7 +1024,15 @@ local localization = qLocalization.new({
 		bp_walk_off = "Не управлять",
 		bp_gear_walk = "Настройки шага и атаки",
 		bp_bodyblock = "Бодиблок (экспериментально)",
-		bp_bodyblock_tip = "Экспериментальная функция (по умолчанию выключена). Обгоняет убегающего врага и режет ему путь под гниением без лишних тычек. Против целей с проходом сквозь юнитов или полётом пропускается сам.",
+		bp_bodyblock_tip = "Экспериментальный трёхзонный бодиблок по углу (по умолчанию выключен). Заходит с фланга если быстрее цели, обгоняет с плеча и режет путь самой дальней из трёх точек перед носом. Стиль и безопасные тычки доступны в шестерёнке, а авто-блок без ульты в После хука -> Бодиблок после хука.",
+		bp_gear_bodyblock = "Настройки бодиблока",
+		bp_bb_style = "Стиль блока",
+		bp_bb_style_tip = "Агрессивный режет максимально близко к носу цели. Оптимальный держит баланс плотности и стабильности. Плавный оставляет больше запаса вперёд и даёт меньше приказов.",
+		bp_bb_aggressive = "Агрессивный",
+		bp_bb_optimal = "Оптимальный",
+		bp_bb_smooth = "Плавный",
+		bp_bb_hits = "Безопасные тычки в бодиблоке",
+		bp_bb_hits_tip = "Разрешает удары с руки в бодиблоке только когда враг не успеет проскочить за время замаха, а также для добивания и целей в контроле. Если выключить, Пудж бьёт только на добивание и по стоячим.",
 		bp_attack_inset = "Запас при сближении",
 		bp_attack_inset_tip = "На сколько единиц заходить внутрь дальности атаки при подходе.",
 		bp_keep_inset = "Отступ от края атаки",
@@ -1236,27 +1256,38 @@ local K = {
 	DB_KEY = "pudge_pro",
 	FINGERPRINT_KEY = "bp_group_main",
 	ORDER_ID = "bp_hook_order",
-	VERSION = "v1.0.4",
+	VERSION = "v1.0.5",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Исправлен расчёт первого столкновения хука с боковыми крипами, отмены разрешённых хуков через другого врага в режиме Хук врага и отмена хука по движущемуся телепорту.",
-			"Устранена отмена чужого телепорта, циклона и действий Dodger старым контролем хука, добавлен пересчёт союзного контроля в замахе и перебор нескольких точек телепорта.",
-			"Исправлены повторы и ложные срабатывания защиты от Рубика, защита ручного гниения при задержке ответа, выключение гниения при открытии меню/чата и повторная попытка выключения.",
-			"Поправлены резерв маны на хук в комбо, выбор общей цели для предметов и хука, проверка восстанавливающейся Линки перед прыжком, условия Soul Ring, гранаты, сосуда, командных предметов и урона с учётом брони.",
-			"Улучшено преследование цели: убрано торможение при сорванном замахе и ложном автоударе, шаг к цели у вышки в комбо не замирает, и не сдаёт назад при встречном беге врага.",
-			"Переключены метки инвентаря на подтверждение отпусканием кнопки мыши, усилена безопасность автообновления (отложенная установка вне матча, проверка синтаксиса и защита копий) и поправлена документация.",
+			"Переработан движок бодиблока по трёхзонной геометрии: обход с фланга если быстрее цели, разгон и обгон с плеча сбоку и плотный змей по самой дальней из трёх точек перед носом без стопов и задержек.",
+			"Добавлен переключатель Бодиблок после хука в разделе После хука: если ульта недоступна, при удержании Комбо или Хук врага скрипт сам бодиблочит притянутого врага с гниением; в шестерёнке бодиблока доступны стиль (Агрессивный, Оптимальный, Плавный) и безопасные тычки, а Phase Boots откладываются во время блока спереди.",
+			"Убрана задержка включения гниения и Flesh Heap после попадания хуком: гниение включается сразу при входе притягиваемой цели в радиус, а анимация окончания хука больше не стопорит комбо.",
+			"Убраны лишние микрошаги вокруг стоячей цели вплотную после хука.",
 		},
 		en = {
-			"Fixed Hook first-contact collision against side creeps, false cancels of allowed clump-enemy hooks in Enemy Hook mode, and self-cancels on moving teleport targets.",
-			"Prevented stale Hook cast guard from cancelling external teleports, Cyclones or Dodger actions, added windup re-checks for allied control, and added fallback across multiple TP targets.",
-			"Fixed duplicate and false Anti-Rubick Rot flicks, delayed manual Rot ownership, Rot safety-off when opening menu/chat, and retries for dropped Rot OFF orders.",
-			"Fixed independent Hook mana reservation, unified Enemy Hook item/Hook targeting, recovering Linken's check before Blink, Soul Ring/Blood Grenade/Essence Distiller/team item rules, and armor-adjusted lethal checks.",
-			"Improved melee chase: cleared stalled windups and unrequested auto-attack locks, prevented tower freeze on foot approach to R, and prevented backward steps when enemies run toward Pudge.",
-			"Switched inventory badges to key-up confirmation, hardened the auto-updater (deferred out-of-match auto install, syntax check, safe copy handling), and corrected feature docs.",
+			"Reworked hero bodyblocking with 3-zone angle geometry: flanks behind only when faster, accelerates past the shoulder, and weaves across the enemy path using the farthest of 3 front points without STOP or HOLD orders.",
+			"Added Bodyblock after Hook under After Hook: when Dismember is unavailable, holding Combo or Enemy Hook automatically bodyblocks the pulled enemy with Rot; Bodyblock gear offers style (Aggressive, Optimal, Smooth) and safe hits, and Phase Boots are deferred while blocking in front.",
+			"Removed the post-Hook delay on Rot and Flesh Heap: Rot turns on immediately as the pulled target enters range, and Hook followthrough no longer stalls Combo.",
+			"Removed unnecessary micro-steps around stationary targets in melee range after Hook.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.5",
+			ru = {
+				"Переработан движок бодиблока по трёхзонной геометрии: обход с фланга если быстрее цели, разгон и обгон с плеча сбоку и плотный змей по самой дальней из трёх точек перед носом без стопов и задержек.",
+				"Добавлен переключатель Бодиблок после хука в разделе После хука: если ульта недоступна, при удержании Комбо или Хук врага скрипт сам бодиблочит притянутого врага с гниением; в шестерёнке бодиблока доступны стиль (Агрессивный, Оптимальный, Плавный) и безопасные тычки, а Phase Boots откладываются во время блока спереди.",
+				"Убрана задержка включения гниения и Flesh Heap после попадания хуком: гниение включается сразу при входе притягиваемой цели в радиус, а анимация окончания хука больше не стопорит комбо.",
+				"Убраны лишние микрошаги вокруг стоячей цели вплотную после хука.",
+			},
+			en = {
+				"Reworked hero bodyblocking with 3-zone angle geometry: flanks behind only when faster, accelerates past the shoulder, and weaves across the enemy path using the farthest of 3 front points without STOP or HOLD orders.",
+				"Added Bodyblock after Hook under After Hook: when Dismember is unavailable, holding Combo or Enemy Hook automatically bodyblocks the pulled enemy with Rot; Bodyblock gear offers style (Aggressive, Optimal, Smooth) and safe hits, and Phase Boots are deferred while blocking in front.",
+				"Removed the post-Hook delay on Rot and Flesh Heap: Rot turns on immediately as the pulled target enters range, and Hook followthrough no longer stalls Combo.",
+				"Removed unnecessary micro-steps around stationary targets in melee range after Hook.",
+			},
+		},
 		{
 			ver = "v1.0.4",
 			ru = {
@@ -2509,6 +2540,8 @@ do
 		ui.fast_q:ToolTip("bp_fast_q_tip")
 		ui.after_manual = g_ac:Switch("bp_after_manual", true, "\u{f25a}")
 		ui.after_manual:ToolTip("bp_after_manual_tip")
+		ui.after_block = g_ac:Switch("bp_after_block", true, "\u{f3ed}")
+		ui.after_block:ToolTip("bp_after_block_tip")
 
 		ui.approach = g_combo:Switch("bp_approach", initial.approach, "\u{f554}")
 		ui.approach:ToolTip("bp_approach_tip")
@@ -2575,6 +2608,12 @@ do
 
 		ui.bodyblock = g_combo:Switch("bp_bodyblock", false, "\u{f3ed}")
 		ui.bodyblock:ToolTip("bp_bodyblock_tip")
+		local g_bb = ui.bodyblock:Gear("bp_gear_bodyblock")
+		ui.bb_style = g_bb:Combo("bp_bb_style", { "bp_bb_aggressive", "bp_bb_optimal", "bp_bb_smooth" }, 1)
+		ui.bb_style:Icon("\u{f126}")
+		ui.bb_style:ToolTip("bp_bb_style_tip")
+		ui.bb_hits = g_bb:Switch("bp_bb_hits", true, "\u{f0e7}")
+		ui.bb_hits:ToolTip("bp_bb_hits_tip")
 
 		ui.cursor_radius = g_targets:Slider("bp_cursor_radius", 250, 1200, 650, "%d")
 		ui.cursor_radius:Icon("\u{f140}")
@@ -3086,6 +3125,7 @@ function H.sync_cfg()
 	cfg.entry_mode = ui.entry_mode:Get() or 0
 	cfg.after_aim = ui.after_aim:Get() == true
 	cfg.after_manual = ui.after_manual:Get() == true
+	cfg.after_block = ui.after_block:Get() == true
 	cfg.blink_combo = ui.blink_combo:Get() == true
 	cfg.blink_margin = ui.blink_margin:Get() or 40
 	cfg.blink_tower = ui.blink_tower:Get() == true
@@ -3098,6 +3138,8 @@ function H.sync_cfg()
 	cfg.edge_r = ui.edge_r:Get() == true
 	cfg.walk_mode = ui.walk_mode:Get() or 0
 	cfg.bodyblock = ui.bodyblock:Get() == true
+	cfg.bb_style = ui.bb_style:Get() or 1
+	cfg.bb_hits = ui.bb_hits:Get() == true
 	cfg.attack_inset = ui.attack_inset:Get() or 20
 	cfg.keep_inset = ui.keep_inset:Get() or 50
 	cfg.min_move = ui.min_move:Get() or 12
@@ -3186,6 +3228,7 @@ local function refresh_disabled()
 	ui.fast_q:Disabled(not on)
 	ui.after_aim:Disabled(not on)
 	ui.after_manual:Disabled(not on)
+	ui.after_block:Disabled(not on)
 
 	local bk_on = on and cfg.blink_combo
 	ui.blink_combo:Disabled(not on)
@@ -3206,6 +3249,8 @@ local function refresh_disabled()
 	ui.attack_inset:Disabled(not wk_on)
 	ui.keep_inset:Disabled(not (on and cfg.walk_mode == 0))
 	ui.bodyblock:Disabled(not (on and cfg.walk_mode == 0))
+	ui.bb_style:Disabled(not on)
+	ui.bb_hits:Disabled(not on)
 	ui.min_move:Disabled(not wk_on)
 
 	ui.cursor_radius:Disabled(not on)
@@ -3326,9 +3371,9 @@ do
 	end
 	local sync_widgets = {
 		ui.fast_q, ui.cover_gap, ui.approach_q, ui.approach_limit, ui.prefer_blink, ui.edge_blink, ui.arcane_mana, ui.lead_ms, ui.flight_ms, ui.phase_pull, ui.early_break, ui.trace_orders, ui.shield_channel, ui.grenade_hp, ui.enemy_items,
-		ui.invis_safe, ui.entry_mode, ui.after_aim, ui.after_manual,
+		ui.invis_safe, ui.entry_mode, ui.after_aim, ui.after_manual, ui.after_block,
 		ui.blink_margin, ui.blink_tower, ui.blink_max_outnum, ui.close_q, ui.step_cap,
-		ui.attack_inset, ui.keep_inset, ui.bodyblock, ui.min_move, ui.cursor_radius,
+		ui.attack_inset, ui.keep_inset, ui.bodyblock, ui.bb_style, ui.bb_hits, ui.min_move, ui.cursor_radius,
 		ui.target_lock_ms, ui.extra_bear, ui.extra_tempest, ui.extra_venge,
 		ui.fast_cap, ui.weave_exit, ui.arc, ui.cover_stop, ui.fog_predict, ui.wall_slide, ui.ally_skip_chan,
 		ui.obs_safety, ui.dying_creep, ui.clump_enemy, ui.pango_safe, ui.turn_reaim,
@@ -7645,6 +7690,8 @@ function H.hook_contact(me, unit, mod, now, source)
 		return
 	end
 	c.intent, c.pull_step_pos, state.last_sol = nil, nil, nil
+	state.pending_cast.active = false
+	state.active_cast.is_ours = false
 	state.hud.aim_until = 0
 	if shot and (shot.rescue or (shot.target and shot.target ~= unit)) then
 		c.intercept, c.pulled, c.target = { unit = unit, expires = now + 1.8 }, nil, nil
@@ -7975,6 +8022,19 @@ function H.close_hook_gap(me, pl, px, py, pz, vx, vy, gap, now)
 	end
 end
 
+function H.r_unavailable(me, r_ab)
+	if not r_ab or (Ability.GetLevel(r_ab) or 0) <= 0 or not H.combo_ab_enabled("pudge_dismember") then
+		return true
+	end
+	if (Ability.GetCooldown(r_ab) or 0.0) > 0.6 then
+		return true
+	end
+	if (NPC.GetMana(me) or 0.0) < (Ability.GetManaCost(r_ab) or 0.0) then
+		return true
+	end
+	return false
+end
+
 function H.handle_pulled_victim(me, r_ab, now, allow_continue)
 	local pl = state.combo.pulled
 	if not pl then
@@ -7992,7 +8052,19 @@ function H.handle_pulled_victim(me, r_ab, now, allow_continue)
 		if live == pl.mod then pl.seen = true
 		elseif pl.seen and not live then H.hook_landed(pl, now) end
 	end
+	local r_unavail = H.r_unavailable(me, r_ab)
+	local want_post_bb = cfg.after_block and r_unavail and (state.hold_mode == "COMBO" or state.hold_mode == "ENEMY") and (not pl.is_manual or cfg.after_manual)
+	if want_post_bb and pl.landed then
+		local vtr = state.trackers[Entity.GetIndex(v)]
+		if vtr then vtr.vx, vtr.vy, vtr.svx, vtr.svy, vtr.forced = 0.0, 0.0, 0.0, 0.0, false end
+		state.combo.post_hook_bb = { target = v, mode = state.hold_mode, expires = now + 5.0 }
+		state.combo.pulled = nil
+		state.combo.pull_step_pos = nil
+		return false
+	end
 	if (pl.landed and now > pl.landed) or now - pl.hit_t > 1.8 or Entity.IsSameTeam(me, v) then
+		local vtr = state.trackers[Entity.GetIndex(v)]
+		if vtr and pl.landed then vtr.vx, vtr.vy, vtr.svx, vtr.svy, vtr.forced = 0.0, 0.0, 0.0, 0.0, false end
 		state.combo.pulled = nil
 		state.combo.pull_step_pos = nil
 		return false
@@ -8391,6 +8463,9 @@ function H.try_combo_items(me, target, r_ab, d, now, in_channel, pending_q_cost,
 		local ready=q and H.combo_ab_enabled("pudge_meat_hook") and (Ability.GetLevel(q) or 0)>0 and Ability.IsCastable(q,mana)
 		if not ready and cast_item("item_blood_grenade","point",900,nil,false,true) then return true end
 	end
+	if state.combo.bb_active and (state.combo.bb_phase == "BLOCK" or state.combo.bb_phase == "OVERTAKE") then
+		defer_phase = true
+	end
 	if not defer_phase and d > 220.0 and d < 1200.0 and cast_item("item_phase_boots", "self", 1200.0) then return true end
 
 	return false
@@ -8423,7 +8498,7 @@ function H.chase_geom(me, target, px, py, tx, ty, now)
 	local latched = (not target_running) and v_spd < 40.0 and c.bb_target == target
 		and (now - (c.bb_last_move_t or -10.0)) <= 0.35 and has_yaw
 	local moving, ux, uy, t_spd = false, 0.0, 0.0, 0.0
-	if v_spd >= 40.0 and (target_running or v_spd >= 90.0) then
+	if v_spd >= 40.0 and (target_running or (v_spd >= 90.0 and v_spd <= 600.0)) then
 		moving, ux, uy, t_spd = true, vx / v_spd, vy / v_spd, v_spd
 	elseif (target_running or latched) and has_yaw then
 		moving, ux, uy, t_spd = true, fx, fy, (NPC.GetMoveSpeed and NPC.GetMoveSpeed(target)) or 300.0
@@ -8461,8 +8536,96 @@ function H.chase_geom(me, target, px, py, tx, ty, now)
 	return g
 end
 
-function H.run_walk_and_attack(me, target, d, now, rot_ab)
-	local wm = cfg.walk_mode or 0
+function H.calc_hero_block_point(me, target, g, px, py, tx, ty, gz, now)
+	local c = state.combo
+	local rx, ry = px - tx, py - ty
+	local dist = math.sqrt(rx * rx + ry * ry)
+	local cos_a = (dist > 0.0001) and H.clamp((rx * g.bx + ry * g.by) / dist, -1.0, 1.0) or 1.0
+	local angle_deg = math.deg(math.acos(cos_a))
+	if angle_deg > 90.0 then
+		if g.my_ms <= g.t_spd + 8.0 then
+			c.bb_side = nil
+			return nil, nil, "CHASE", angle_deg
+		end
+		if c.bb_side ~= 1.0 and c.bb_side ~= -1.0 then
+			c.bb_side = (g.lat_b >= 0.0) and 1.0 or -1.0
+		elseif (g.lat_b * c.bb_side) < -24.0 then
+			c.bb_side = -c.bb_side
+		end
+		local cos45 = 0.70710678118655
+		local side = c.bb_side
+		local s = side * cos45
+		local gx = tx + (g.bx * cos45 - g.by * s) * 200.0
+		local gy = ty + (g.bx * s + g.by * cos45) * 200.0
+		if H.is_point_blocked(gx, gy, gz, K.HERO_HULL_DEF) then
+			side = -side
+			s = side * cos45
+			gx = tx + (g.bx * cos45 - g.by * s) * 200.0
+			gy = ty + (g.bx * s + g.by * cos45) * 200.0
+			if H.is_point_blocked(gx, gy, gz, K.HERO_HULL_DEF) then
+				c.bb_side = nil
+				return nil, nil, "CHASE", angle_deg
+			end
+			c.bb_side = side
+		end
+		return gx, gy, "FLANK", angle_deg
+	end
+	c.bb_side = nil
+	local style = cfg.bb_style or 1
+	local lead = (style == 0) and 0.0 or ((style == 2) and 70.0 or 30.0)
+	local distance = 72.0 + g.touch + lead
+	local ms_diff = g.t_spd - g.my_ms
+	if ms_diff > 0.0 then
+		distance = distance + ms_diff * 0.34
+	end
+	local phase = "BLOCK"
+	if angle_deg > 30.0 then
+		phase = "OVERTAKE"
+		distance = distance + 400.0
+	end
+	distance = distance + math.max(0.0, dist * 0.75 - 200.0)
+	local cos10 = 0.98480775301221
+	local sin10 = 0.17364817766693
+	local x1, y1 = tx + g.bx * distance, ty + g.by * distance
+	local x2 = tx + (g.bx * cos10 + g.by * sin10) * distance
+	local y2 = ty + (-g.bx * sin10 + g.by * cos10) * distance
+	local x3 = tx + (g.bx * cos10 - g.by * sin10) * distance
+	local y3 = ty + (g.bx * sin10 + g.by * cos10) * distance
+	local d1 = H.dist2d_sq_xy(x1, y1, px, py)
+	local d2 = H.dist2d_sq_xy(x2, y2, px, py)
+	local d3 = H.dist2d_sq_xy(x3, y3, px, py)
+	if d2 > d1 then
+		x1, x2, y1, y2, d1, d2 = x2, x1, y2, y1, d2, d1
+	end
+	if d3 > d1 then
+		x1, x3, y1, y3, d1, d3 = x3, x1, y3, y1, d3, d1
+	end
+	if d3 > d2 then
+		x2, x3, y2, y3, d2, d3 = x3, x2, y3, y2, d3, d2
+	end
+	if not H.is_point_blocked(x1, y1, gz, K.HERO_HULL_DEF) then
+		return x1, y1, phase, angle_deg
+	end
+	if not H.is_point_blocked(x2, y2, gz, K.HERO_HULL_DEF) then
+		return x2, y2, phase, angle_deg
+	end
+	if not H.is_point_blocked(x3, y3, gz, K.HERO_HULL_DEF) then
+		return x3, y3, phase, angle_deg
+	end
+	local short_d = math.max(g.touch + 28.0, distance * 0.50)
+	local sx_p, sy_p = tx + g.bx * short_d, ty + g.by * short_d
+	if not H.is_point_blocked(sx_p, sy_p, gz, K.HERO_HULL_DEF) then
+		return sx_p, sy_p, phase, angle_deg
+	end
+	local mx_p, my_p = (tx + x1) * 0.5, (ty + y1) * 0.5
+	if not H.is_point_blocked(mx_p, my_p, gz, K.HERO_HULL_DEF) then
+		return mx_p, my_p, phase, angle_deg
+	end
+	return tx, ty, phase, angle_deg
+end
+
+function H.run_walk_and_attack(me, target, d, now, rot_ab, force_block)
+	local wm = force_block and 0 or (cfg.walk_mode or 0)
 	if wm == 3 then return false end
 	local c = state.combo
 	local atk_r = (NPC.GetAttackRange and NPC.GetAttackRange(me) or 175.0) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0.0)
@@ -8482,8 +8645,10 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 	local tx, ty, tz = Entity.GetAbsOriginXYZ(target)
 	if not px or not tx then return false end
 	local g = H.chase_geom(me, target, px, py, tx, ty, now)
-	local can_block = (wm == 0) and (cfg.bodyblock ~= false) and g.moving and (not g.phased)
-	local bb_engaged = can_block and (not g.me_phased) and d <= 320.0 and (g.my_ms >= g.t_spd - 25.0 or g.along_b >= -15.0)
+	local block_wanted = force_block or ((wm == 0) and (cfg.bodyblock == true))
+	local max_bb_d = force_block and 550.0 or 320.0
+	local can_block = block_wanted and g.moving and (not g.phased)
+	local bb_engaged = can_block and (not g.me_phased) and d <= max_bb_d and (g.my_ms > g.t_spd + 8.0 or g.along_b >= -15.0)
 	local disarmed = NPC.HasState and NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DISARMED)
 	local atk_ready = (not disarmed) and (now >= (c.atk_next_t or 0.0)) and (not H.is_invuln_or_out(target))
 	local can_atk = atk_ready and d <= atk_r + 10.0
@@ -8498,14 +8663,20 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 		local rot_on = (r_ab_rot and Ability.GetToggleState and Ability.GetToggleState(r_ab_rot) == true) or false
 		local mhp = Entity.GetMaxHealth(me) or 1
 		local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
-		local rot_mode = rot_on or (cfg.rot_combo and H.combo_ab_enabled("pudge_rot") and has_rot_ab and hp_pct > (cfg.rot_off_hp or 15.0))
+		local rot_want = cfg.rot_combo and H.combo_ab_enabled("pudge_rot")
+		local rot_mode = rot_on or (rot_want and has_rot_ab and hp_pct > (cfg.rot_off_hp or 15.0))
 		local tr = g.tr
 		local immobile = tr and (((tr.disable_until or 0.0) > now + windup) or ((tr.immobile_until or 0.0) > now + windup))
 		local raw_dmg = (NPC.GetTrueMaximumDamage and NPC.GetTrueMaximumDamage(me)) or (NPC.GetTrueDamage and NPC.GetTrueDamage(me)) or 70.0
 		local arm_m = (NPC.GetArmorDamageMultiplier and NPC.GetArmorDamageMultiplier(target)) or 1.0
 		local killable = (Entity.GetHealth(target) or 9999.0) <= raw_dmg * arm_m * 1.15
+		local rdx, rdy = px - tx, py - ty
+		local rdist = math.sqrt(rdx * rdx + rdy * rdy)
+		local rcos = (rdist > 0.0001) and H.clamp((rdx * g.bx + rdy * g.by) / rdist, -1.0, 1.0) or 1.0
+		local ang = math.deg(math.acos(rcos))
+		local safe_front_hit = (cfg.bb_hits == true) and (ang <= 30.0) and (g.along_b >= g.touch + 42.0) and (g.t_spd * windup < (g.along_b - g.touch - 18.0))
 		if not immobile and not killable then
-			if bb_engaged and rot_mode then
+			if bb_engaged and (force_block or rot_mode) and (not safe_front_hit) and (ang <= 90.0 or g.away_spd >= -35.0) then
 				can_atk = false
 			elseif g.away_spd > 45.0 and g.along_b < -5.0 then
 				local out_l, _, tk = H.get_latencies()
@@ -8530,6 +8701,8 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 			local est_wind = H.clamp(spa * 0.295, 0.12, 0.55) + turn_t + out_lat + tick
 			c.atk_order_t = now
 			c.bb_active = false
+			c.bb_phase = nil
+			c.bb_goal = nil
 			c.atk_next_t = now + math.max(0.25, spa)
 			c.atk_windup_until = now + est_wind
 			c.atk_release_t = c.atk_windup_until
@@ -8539,77 +8712,33 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 	end
 	if (c.pulled and not c.pulled.landed) or wm == 2 or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED) then
 		c.bb_active = false
-		return false
-	end
-	local move_cd = bb_engaged and 0.085 or ((wm == 0 and g.moving) and 0.095 or 0.10)
-	if (now - (c.last_move_t or -10.0)) < move_cd then
+		c.bb_phase = nil
+		c.bb_goal = nil
 		return false
 	end
 	local min_mv = cfg.min_move or 12.0
 	local goal_x, goal_y = nil, nil
+	local used_bb = false
 	if wm == 0 then
 		if bb_engaged then
-			c.bb_active = true
 			local gz = tz or pz or 128.0
 			H.refresh_local_trees(px, py, gz, now)
-			local out_lat = H.get_latencies()
-			if g.along_b >= g.touch * 0.45 or (g.along_b >= 10.0 and math.abs(g.lat_b) <= g.touch + 6.0) then
-				c.bb_side = nil
-				local pin_d = g.touch + H.clamp(g.t_spd * (out_lat + 0.14), 20.0, 56.0)
-				if g.along_b >= g.touch + 4.0 and math.abs(g.lat_b) <= 28.0 then
-					if c.bb_weave ~= 1.0 and c.bb_weave ~= -1.0 then
-						c.bb_weave = (g.lat_b >= 0.0) and -1.0 or 1.0
-					elseif (g.lat_b * c.bb_weave) >= 14.0 then
-						c.bb_weave = -c.bb_weave
-					end
-					local fwd_w = math.min(math.max(g.along_b + 10.0, g.touch + 22.0), g.touch + 52.0)
-					goal_x = tx + g.bx * fwd_w + g.sx * (c.bb_weave * 32.0)
-					goal_y = ty + g.by * fwd_w + g.sy * (c.bb_weave * 32.0)
-				else
-					local cut_bias = (math.abs(g.lat_b) > 12.0 and math.abs(g.lat_b) <= 65.0) and ((g.lat_b > 0.0) and -12.0 or 12.0) or 0.0
-					goal_x = tx + g.bx * pin_d + g.sx * cut_bias
-					goal_y = ty + g.by * pin_d + g.sy * cut_bias
-				end
-			elseif d <= 320.0 and g.my_ms > g.t_spd then
-				c.bb_weave = nil
-				if c.bb_side ~= 1.0 and c.bb_side ~= -1.0 then
-					c.bb_side = (g.lat_b >= 0.0) and 1.0 or -1.0
-				elseif (g.lat_b * c.bb_side) < -20.0 then
-					c.bb_side = -c.bb_side
-				end
-				local side = c.bb_side
-				local over_lead = g.touch + H.clamp(g.t_spd * 0.38, 72.0, 145.0)
-				local lat_clr = (g.along_b >= 0.0) and (g.touch + 10.0) or (g.touch + 18.0)
-				local lat_off = (math.abs(g.lat_b) < g.touch + 28.0) and lat_clr or 0.0
-				if lat_off > 0.0 then
-					if H.is_point_blocked(tx + g.bx * over_lead + g.sx * (side * lat_off), ty + g.by * over_lead + g.sy * (side * lat_off), gz, K.HERO_HULL_DEF) then
-						side = -side
-						c.bb_side = side
-						if H.is_point_blocked(tx + g.bx * over_lead + g.sx * (side * lat_off), ty + g.by * over_lead + g.sy * (side * lat_off), gz, K.HERO_HULL_DEF) then
-							lat_off = 0.0
-						end
-					end
-				end
-				goal_x = tx + g.bx * over_lead + g.sx * (side * lat_off)
-				goal_y = ty + g.by * over_lead + g.sy * (side * lat_off)
-			else
-				c.bb_weave = nil
-				local t_lead = H.clamp(d / math.max(180.0, g.my_ms + 140.0), 0.25, 0.70)
-				local lead = H.clamp(g.t_spd * t_lead, 85.0, 260.0)
-				goal_x, goal_y = tx + g.bx * lead, ty + g.by * lead
+			local bx_g, by_g, bb_phase = H.calc_hero_block_point(me, target, g, px, py, tx, ty, gz, now)
+			if bx_g and by_g then
+				used_bb = true
+				c.bb_active = true
+				c.bb_phase = bb_phase
+				goal_x, goal_y = bx_g, by_g
+				if not c.bb_goal then c.bb_goal = {} end
+				c.bb_goal.x, c.bb_goal.y, c.bb_goal.z = goal_x, goal_y, gz
 			end
-			if H.is_point_blocked(goal_x, goal_y, gz, K.HERO_HULL_DEF) then
-				local mx, my = (tx + goal_x) * 0.5, (ty + goal_y) * 0.5
-				if not H.is_point_blocked(mx, my, gz, K.HERO_HULL_DEF) then
-					goal_x, goal_y = mx, my
-				else
-					goal_x, goal_y = tx, ty
-				end
-			end
-		else
+		end
+		if not used_bb then
 			c.bb_active = false
 			c.bb_side = nil
 			c.bb_weave = nil
+			c.bb_phase = nil
+			c.bb_goal = nil
 			if g.moving then
 				local gz = tz or pz or 128.0
 				H.refresh_local_trees(px, py, gz, now)
@@ -8633,7 +8762,7 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 				end
 			else
 				local stick = math.max(0.0, 50.0 - (cfg.keep_inset or 50.0))
-				if d > math.max(52.0, stick + min_mv) then
+				if d > math.max(g.touch + 48.0, stick + min_mv) then
 					if stick <= 1.0 then
 						goal_x, goal_y = tx, ty
 					else
@@ -8646,18 +8775,39 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab)
 	elseif wm == 1 then
 		c.bb_active = false
 		c.bb_side = nil
+		c.bb_phase = nil
+		c.bb_goal = nil
 		local cur_pos = Input.GetWorldCursorPos()
 		if cur_pos then
 			goal_x, goal_y = cur_pos.x, cur_pos.y
 		end
 	end
-	local step_min = bb_engaged and 12.0 or min_mv
+	local style = cfg.bb_style or 1
+	local base_cd = (style == 0) and 0.033 or ((style == 2) and 0.095 or 0.034)
+	local base_shift = (style == 0) and 8.0 or ((style == 2) and 20.0 or 14.0)
+	local big_turn = c.bb_active and c.last_goal_x and goal_x and H.dist2d_sq_xy(goal_x, goal_y, c.last_goal_x, c.last_goal_y) >= 1024.0
+	local move_cd
+	if c.bb_active then
+		if force_block then
+			move_cd = big_turn and math.min(base_cd, 0.034) or base_cd
+		else
+			move_cd = big_turn and math.min(base_cd, 0.034) or math.max(base_cd, 0.085)
+		end
+	else
+		move_cd = (wm == 0 and g.moving) and 0.095 or 0.10
+	end
+	if (now - (c.last_move_t or -10.0)) < move_cd then
+		return false
+	end
+	local step_min = c.bb_active and 12.0 or min_mv
 	if goal_x and goal_y and H.dist2d_xy(px, py, goal_x, goal_y) >= step_min then
-		local min_shift = bb_engaged and 12.0 or ((wm == 0 and g.moving) and math.max(14.0, min_mv) or min_mv)
-		local dedup_win = bb_engaged and 0.11 or ((wm == 0 and g.moving) and 0.16 or 0.24)
-		if c.last_goal_x and (now - c.last_move_t) < dedup_win and NPC.IsRunning(me)
-			and H.dist2d_sq_xy(goal_x, goal_y, c.last_goal_x, c.last_goal_y) < min_shift * min_shift then
-			return false
+		if not big_turn then
+			local min_shift = c.bb_active and (force_block and base_shift or math.max(base_shift, 12.0)) or ((wm == 0 and g.moving) and math.max(14.0, min_mv) or min_mv)
+			local dedup_win = c.bb_active and ((style == 2) and 0.16 or 0.11) or ((wm == 0 and g.moving) and 0.16 or 0.24)
+			if c.last_goal_x and (now - c.last_move_t) < dedup_win and NPC.IsRunning(me)
+				and H.dist2d_sq_xy(goal_x, goal_y, c.last_goal_x, c.last_goal_y) < min_shift * min_shift then
+				return false
+			end
 		end
 		c.last_goal_x, c.last_goal_y = goal_x, goal_y
 		NPC.MoveTo(me, Vector(goal_x, goal_y, tz or pz or 128.0), false, false, false, true, K.ORDER_ID, false)
@@ -9254,7 +9404,9 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 	if not px or not cur_pos then return end
 	state.combo.blink_preview = nil
 
-	if H.is_pudge_busy_synergy(me, hook_ab, now) then
+	local busy, busy_reason = H.is_pudge_busy_synergy(me, hook_ab, now)
+	local hook_ft = (busy and busy_reason == "HOOK_DRAG" and not NPC.HasModifier(me, "modifier_pudge_meat_hook"))
+	if busy and not hook_ft then
 		return
 	end
 
@@ -9332,7 +9484,7 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 
 	H.tick_rot_and_heap(me,r_ab,rot_ab,heap_ab,target,true,now)
 	if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now,hook_ab,r_ab) end
-	local allow_q = q_ready and not (in_close and r_ready) and (not in_close or cfg.close_q)
+	local allow_q = (not hook_ft) and q_ready and not (in_close and r_ready) and (not in_close or cfg.close_q)
 	if entry == 1 and r_ready and d <= r_rng + 120.0 then allow_q = false end
 	local attempt_q = allow_q and (now - (state.last_cast_time or -10.0)) >= 0.14
 	local c=state.combo
@@ -9368,7 +9520,18 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 		end
 		if d > range and (d-range>cfg.approach_limit or H.approach_target(me,target,range,now,"Q",width+H.get_hull(target)-18)) then return end
 	end
-	H.run_walk_and_attack(me, target, d, now, rot_ab)
+	local pbb = c.post_hook_bb
+	if pbb then
+		if (not cfg.after_block) or r_ready or now >= pbb.expires or (not H.enemy_candidate(me, pbb.target)) then
+			c.post_hook_bb = nil
+			pbb = nil
+		elseif pbb.target == target and d > 650.0 then
+			c.post_hook_bb = nil
+			pbb = nil
+		end
+	end
+	local force_bb = (pbb ~= nil and pbb.target == target)
+	H.run_walk_and_attack(me, target, d, now, rot_ab, force_bb)
 end
 
 function H.pick_enemy_item_target(me, px, py, cur_x, cur_y, now)
@@ -9454,11 +9617,42 @@ function H.try_enemy_hook_items(me, hook_ab, r_ab, now, q_ready, q_attempt, chos
 	return false
 end
 
-function H.run_enemy_mode(me, hook_ab, r_ab, mode_just, now)
+function H.run_enemy_mode(me, hook_ab, r_ab, rot_ab, heap_ab, mode_just, now)
 	local has_q = hook_ab and (Ability.GetLevel(hook_ab) or 0) > 0
 	local busy, reason = H.is_pudge_busy_synergy(me, hook_ab, now)
+	local hook_ft = (busy and reason == "HOOK_DRAG" and not NPC.HasModifier(me, "modifier_pudge_meat_hook"))
 	local can_exec = has_q and ((not Ability.CanBeExecuted) or (Ability.CanBeExecuted(hook_ab) == -1))
 	local q_ready = has_q and (not busy) and can_exec and Ability.IsCastable(hook_ab, NPC.GetMana(me))
+	local c = state.combo
+	local pbb = c.post_hook_bb
+	if pbb then
+		if (not cfg.after_block) or pbb.mode ~= "ENEMY" or now >= pbb.expires or (not H.r_unavailable(me, r_ab)) or (not H.enemy_candidate(me, pbb.target)) then
+			c.post_hook_bb = nil
+			pbb = nil
+		end
+	end
+	if pbb and (not q_ready) and ((not busy) or hook_ft) then
+		local px, py = Entity.GetAbsOriginXYZ(me)
+		local tx, ty = Entity.GetAbsOriginXYZ(pbb.target)
+		local pbb_d = (px and tx) and H.dist2d_xy(px, py, tx, ty) or 9999.0
+		if pbb_d <= 650.0 then
+			c.lock_until = math.max(c.lock_until or 0.0, now + 0.15)
+			H.tick_rot_and_heap(me, r_ab, rot_ab, heap_ab, pbb.target, true, now)
+			if state.last_order_at ~= now then
+				H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
+			end
+			if cfg.enemy_items and state.last_order_at ~= now then
+				H.try_enemy_hook_items(me, hook_ab, r_ab, now, false, false)
+			end
+			H.run_walk_and_attack(me, pbb.target, pbb_d, now, rot_ab, true)
+			return
+		end
+		c.post_hook_bb = nil
+	end
+	H.tick_rot_and_heap(me, r_ab, rot_ab, heap_ab, nil, false, now)
+	if state.last_order_at ~= now then
+		H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
+	end
 	if not q_ready then
 		if has_q then
 			local key = reason == "HOOK_DRAG" and "bp_qlog_flight"
@@ -9476,7 +9670,6 @@ function H.run_enemy_mode(me, hook_ab, r_ab, mode_just, now)
 		H.run_hook_mode(me, hook_ab, "ENEMY", mode_just, now)
 		return
 	end
-	local c = state.combo
 	local q_attempt = (now - (state.last_cast_time or -10.0)) >= 0.14
 	local entry = cfg.entry_mode or 0
 	local px, py = Entity.GetAbsOriginXYZ(me)
@@ -10137,6 +10330,20 @@ function H.draw_world_visuals(me)
 					Render.Line(s2, Vec2(s2.x - dx*7 - dy*4, s2.y - dy*7 + dx*4), R.ok, 2)
 					Render.Line(s2, Vec2(s2.x - dx*7 + dy*4, s2.y - dy*7 - dx*4), R.ok, 2)
 				end
+			end
+		end
+		local bbg = state.combo.bb_goal
+		if state.combo.bb_active and bbg and (state.hold_mode == "COMBO" or state.hold_mode == "ENEMY") then
+			R.tmp_vec.x, R.tmp_vec.y, R.tmp_vec.z = px, py, pz or 128.0
+			local s1, v1 = Render.WorldToScreen(R.tmp_vec)
+			R.tmp_vec.x, R.tmp_vec.y, R.tmp_vec.z = bbg.x, bbg.y, bbg.z or pz or 128.0
+			local s2, v2 = Render.WorldToScreen(R.tmp_vec)
+			local bc = (state.combo.bb_phase == "FLANK") and R.warn or ((state.combo.bb_phase == "OVERTAKE") and R.aim or R.ok)
+			if v1 and v2 and s1 and s2 then
+				Render.Line(s1, s2, bc, 1.5)
+			end
+			if v2 and s2 then
+				Render.FilledCircle(s2, 4.0 * R.scale, bc)
 			end
 		end
 	end
@@ -11571,7 +11778,7 @@ function H.release_hold(me,hook,r,now,mode)
 	end
 	c.pulled,c.pull_step_pos,c.break_pending,c.blink_pending=nil,nil,nil,nil
 	c.atk_release_t,c.last_goal_x,c.target=nil,nil,nil
-	c.bb_active,c.bb_side,c.bb_weave,c.bb_target,c.bb_last_move_t,c.atk_order_t=nil,nil,nil,nil,nil,nil
+	c.bb_active,c.bb_side,c.bb_weave,c.bb_phase,c.bb_goal,c.bb_target,c.bb_last_move_t,c.atk_order_t,c.post_hook_bb=nil,nil,nil,nil,nil,nil,nil,nil,nil
 	local phase=r and Ability.IsInAbilityPhase(r)
 	local cancel_r=c.own_r==mode and (phase or (not c.r_phase and c.r_ack_until and now<c.r_ack_until))
 	local cancel_walk=step and step.mode==mode and step.sent==state.last_order_at and now<step.expires
@@ -11615,7 +11822,7 @@ function H.clear_entry()
 	c.opener_target,c.cancel_held,c.heap_balance,c.heap_commit_until=nil,nil,nil,nil
 	c.blink_preview,c.entry_walk,c.item_phase,c.r_phase,c.r_sent,c.r_phase_at,c.r_channel = nil,nil,nil,nil,nil,nil,nil
 	c.pull_step_pos,c.follow_unit,c.follow_mod,c.channel_start,c.q_end = nil,nil,nil,nil,nil
-	c.bb_active,c.bb_side,c.bb_weave,c.bb_target,c.bb_last_move_t,c.atk_order_t=nil,nil,nil,nil,nil,nil
+	c.bb_active,c.bb_side,c.bb_weave,c.bb_phase,c.bb_goal,c.bb_target,c.bb_last_move_t,c.atk_order_t,c.post_hook_bb=nil,nil,nil,nil,nil,nil,nil,nil,nil
 	state.rot.channel_ended=nil
 end
 
@@ -11801,6 +12008,9 @@ function script.OnUpdate()
 		state.last_sol = nil
 		state.hud.aim_until = 0
 		if not active_mode and state.combo.intercept and not state.combo.intercept.mod then state.combo.intercept=nil end
+		if active_mode ~= "COMBO" and active_mode ~= "ENEMY" then
+			state.combo.post_hook_bb = nil
+		end
 		if active_mode ~= "COMBO" then
 			state.combo.target = nil
 			state.combo.atk_release_t, state.combo.last_goal_x = nil, nil
@@ -11902,7 +12112,24 @@ function script.OnUpdate()
 			cont = false
 		end
 		if H.handle_pulled_victim(me, r_ab, now, cont) then
-			if state.last_order_at~=now and not combo.r_ack_until then H.emergency_rot_off(me,rot_ab,now,false) end
+			if state.last_order_at ~= now and not combo.r_ack_until and not combo.r_phase then
+				local pl_now = state.combo.pulled
+				local r_unavail = H.r_unavailable(me, r_ab)
+				local want_pull_rot = pl_now and pl_now.target and H.enemy_candidate(me, pl_now.target) and r_unavail
+					and (active_mode == "COMBO" or (active_mode == "ENEMY" and cfg.after_block))
+				if want_pull_rot and mx then
+					local vx, vy = Entity.GetAbsOriginXYZ(pl_now.target)
+					local rot_on_d = H.get_rot_radius(me, rot_ab) + H.get_hull(pl_now.target) + 32.0
+					if vx and H.dist2d_xy(mx, my, vx, vy) <= rot_on_d then
+						combo.lock_until = math.max(combo.lock_until or 0.0, now + 0.15)
+						H.tick_rot_and_heap(me, r_ab, rot_ab, r_unavail and heap_ab or nil, pl_now.target, true, now)
+					else
+						H.emergency_rot_off(me, rot_ab, now, false)
+					end
+				else
+					H.emergency_rot_off(me, rot_ab, now, false)
+				end
+			end
 			return
 		end
 	end
@@ -11915,15 +12142,15 @@ function script.OnUpdate()
 		H.run_combo_mode(me,hook_ab,r_ab,rot_ab,heap_ab,mode_just,now)
 		return
 	end
+	if active_mode=="ENEMY" then
+		H.run_enemy_mode(me,hook_ab,r_ab,rot_ab,heap_ab,mode_just,now)
+		return
+	end
 	H.tick_rot_and_heap(me,r_ab,rot_ab,heap_ab,nil,false,now)
 	if state.last_order_at~=now then H.tick_anti_rubick(me,rot_ab,now,hook_ab,r_ab) end
 
 	local auto_tp = cfg.timed_sync and cfg.timed_tp and cfg.auto_tp and not (cfg.invis_safe and invis_now)
 	if not active_mode and not auto_tp then state.last_sol = nil return end
-	if active_mode == "ENEMY" then
-		H.run_enemy_mode(me, hook_ab, r_ab, mode_just, now)
-		return
-	end
 	if not hook_ab or (Ability.GetLevel(hook_ab) or 0) <= 0 then
 		return
 	end
@@ -12065,7 +12292,7 @@ function script.OnUnitAnimation(data)
 	if sname:find("attack", 1, true) then
 		local now = GameRules.GetGameTime()
 		local c = state.combo
-		if (c.bb_active or (state.hold_mode == "COMBO" and (cfg.walk_mode or 0) == 0)) and (not c.atk_order_t or (now - c.atk_order_t) > 0.65) then
+		if (c.bb_active or c.post_hook_bb ~= nil or (state.hold_mode == "COMBO" and (cfg.walk_mode or 0) == 0)) and (not c.atk_order_t or (now - c.atk_order_t) > 0.65) then
 			return
 		end
 		local cp = tonumber(data.castpoint) or 0.40
@@ -12073,7 +12300,7 @@ function script.OnUnitAnimation(data)
 		local wind = H.clamp(cp / rate, 0.12, 0.85)
 		local _, _, tick = H.get_latencies()
 		c.atk_windup_until = now + wind + tick
-		if cp > 0 and state.hold_mode == "COMBO" then
+		if cp > 0 and (state.hold_mode == "COMBO" or c.post_hook_bb ~= nil) then
 			c.atk_release_t = c.atk_windup_until
 		else
 			c.atk_release_t = nil
@@ -12579,6 +12806,9 @@ function script.OnEntityDestroy(entity)
 		if state.combo.pulled and state.combo.pulled.target == entity then
 			state.combo.pulled = nil
 			state.combo.pull_step_pos = nil
+		end
+		if state.combo.post_hook_bb and state.combo.post_hook_bb.target == entity then
+			state.combo.post_hook_bb = nil
 		end
 		if state.rubick.hero == entity then
 			state.rubick.hero = nil
