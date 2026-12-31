@@ -344,7 +344,7 @@ end)()
 local localization = qLocalization.new({
 	en = {
 		bp_badges = "Inventory switches",
-		bp_badges_tip = "Ctrl + left click on an inventory badge to toggle all enabled uses of that item in Combo. Manual casts are unaffected. Hiding badges keeps your choices.",
+		bp_badges_tip = "Ctrl + left click toggles the selected uses of an item. Clicking again restores those uses. Disabled categories stay off. Manual use is unchanged.",
 		bp_gear_badge = "Inventory controls",
 		bp_badge_ctrl = "Require Ctrl",
 		bp_badge_ctrl_tip = "Turn off to switch items with a plain left click on the badge.",
@@ -532,7 +532,7 @@ local localization = qLocalization.new({
 		bp_ally_key = "Pull an ally (hold)",
 		bp_ally_key_tip = "Hold near a teammate to pull them to Pudge with Meat Hook. Prioritizes controlled or injured allies. No Shard required.",
 		bp_after_block = "Bodyblock after Hook",
-		bp_after_block_tip = "When Dismember is unavailable after landing a Hook, automatically bodyblock the pulled enemy with Rot while holding Combo or Enemy Hook.",
+		bp_after_block_tip = "If Dismember is unavailable, hold Combo or Enemy Hook to block the target with Rot. Overrides Move to Cursor. Attack Only and Off keep their movement limits.",
 		bp_entry_mode = "How to Start Combo",
 		bp_entry_mode_tip = "At close range, use Dismember first. Hook First tries a clear shot before optional items. Dismember First keeps Hook in reserve near the edge of R.",
 		bp_entry_smart = "Smart",
@@ -705,7 +705,7 @@ local localization = qLocalization.new({
 		bp_dism_rot = "During Dismember",
 		bp_dism_rot_tip = "Automatically turns Rot on during Dismember (manual or Combo) and watches your HP.",
 		bp_gear_dism_rot = "Dismember Rot Options",
-		bp_dism_rot_hp = "Stop Below HP (%)",
+		bp_dism_rot_hp = "Turn OFF At HP (%)",
 		bp_dism_rot_hp_tip = "Turns Rot off mid-channel if Pudge's health drops to or below this percent.",
 		bp_dism_rot_off = "Turn Off After R Ends",
 		bp_dism_rot_off_tip = "When off, return an active Rot to manual control after R if your HP is above the safety limits.",
@@ -713,9 +713,9 @@ local localization = qLocalization.new({
 		bp_rot_combo_tip = "Controls Rot during Combo. Automatic damage block has its own switch.",
 		bp_gear_rot_combo = "Rot & Meat Shield Options",
 		bp_rot_on_hp = "Turn Rot ON Above HP (%)",
-		bp_rot_on_hp_tip = "Minimum health percent required to turn Rot on in Combo.",
-		bp_rot_off_hp = "Turn Rot OFF Below HP (%)",
-		bp_rot_off_hp_tip = "Turns script Rot off in Combo when health drops to or below this percent.",
+		bp_rot_on_hp_tip = "Rot starts above this HP level. If the two limits overlap, the ON threshold stays one percentage point above OFF.",
+		bp_rot_off_hp = "Turn Rot OFF At HP (%)",
+		bp_rot_off_hp_tip = "Turns script Rot off at or below this health percentage. Dismember uses its own limit.",
 		bp_flesh_heap_auto = "Automatic Meat Shield",
 		bp_flesh_heap_auto_tip = "Activates damage block during Dismember or near enemies in Combo, with Rot or at 70% health or below.",
 		bp_draw_enable = "Show indicators",
@@ -750,6 +750,7 @@ local localization = qLocalization.new({
 		bp_upd_st_ready = "Ready: %s (reload)",
 		bp_upd_st_err = "%s (no connection)",
 		bp_upd_st_nowrite = "%s (could not save)",
+		bp_upd_st_manual = "%s (manual update)",
 		bp_upd_st_off = "%s (updates off)",
 		bp_upd_st_dup = "%s (extra copies: %d)",
 		bp_upd_card_title = "Pudge Pro",
@@ -758,6 +759,7 @@ local localization = qLocalization.new({
 		bp_upd_card_sub_cur = "Build features",
 		bp_upd_card_dl = "Downloading update...",
 		bp_upd_card_ready = "Update installed. Reload scripts to apply.",
+		bp_upd_card_manual = "Auto-verify is unavailable here. Update pudge_pro.lua manually from GitHub.",
 		bp_upd_card_fallback = "Standalone Pudge Pro with smart Combo, exact Hook aiming and extra utilities.",
 		bp_upd_btn_update = "Update",
 		bp_upd_btn_later = "Later",
@@ -767,6 +769,7 @@ local localization = qLocalization.new({
 		bp_upd_toast_ready = "[Pudge Pro] Updated to %s. Reloading...",
 		bp_upd_toast_ready_manual = "[Pudge Pro] Updated to %s. Click Reload Scripts to apply.",
 		bp_upd_toast_avail = "[Pudge Pro] Version %s is available.",
+		bp_upd_toast_manual = "[Pudge Pro] Version %s is available on GitHub. Update pudge_pro.lua manually.",
 		bp_upd_toast_latest = "[Pudge Pro] You already have the latest version (%s).",
 		bp_upd_toast_local = "[Pudge Pro] Local build %s is active.",
 		bp_upd_toast_dedup = "[Pudge Pro] Removed %d duplicate file(s), kept %s.",
@@ -792,7 +795,7 @@ local localization = qLocalization.new({
 	},
 	ru = {
 		bp_badges = "Метки предметов",
-		bp_badges_tip = "Ctrl + ЛКМ на метке в инвентаре меняет допуск предмета в комбо, включая снятие Линки. Ручное применение сохраняется. Скрытие меток не меняет выбор.",
+		bp_badges_tip = "Ctrl + ЛКМ на метке отключает выбранные способы применения предмета. Повторный клик вернёт их. Выключенные разделы останутся выключенными. Вручную предмет доступен всегда.",
 		bp_gear_badge = "Управление метками",
 		bp_badge_ctrl = "Только с Ctrl",
 		bp_badge_ctrl_tip = "Выключи, чтобы переключать обычным кликом по метке. За пределами метки мышь работает как обычно.",
@@ -981,7 +984,7 @@ local localization = qLocalization.new({
 		bp_ally_key = "Хук союзника",
 		bp_ally_key_tip = "Удерживай у союзника, чтобы притянуть его к Пуджу. Приоритет у раненых и оглушённых. Осколок не нужен.",
 		bp_after_block = "Бодиблок после хука",
-		bp_after_block_tip = "Если после попадания хуком ульта недоступна (нет уровня, на КД или не хватает маны), автоматически бодиблочит притянутого врага с гниением, пока удерживаешь Комбо или Хук врага.",
+		bp_after_block_tip = "Когда ульта недоступна, удерживай комбо или хук врага, чтобы перекрыть цели путь с гниением. Блок важнее движения за курсором. В режимах Только атаки и Не управлять герой не идёт на блок.",
 		bp_entry_mode = "Первое действие",
 		bp_entry_mode_tip = "В упор всегда начинает с ульты. Режим Q проверяет бросок до предметов. Режим R оставляет хук в запасе, если до захвата осталось не больше 120 единиц.",
 		bp_entry_smart = "Умный выбор",
@@ -1162,9 +1165,9 @@ local localization = qLocalization.new({
 		bp_rot_combo_tip = "Управляет гниением вблизи цели. Для автоматической защиты есть отдельная настройка.",
 		bp_gear_rot_combo = "Гниение и защита",
 		bp_rot_on_hp = "Включать выше (%)",
-		bp_rot_on_hp_tip = "Запас здоровья для включения гниения рядом с врагом.",
+		bp_rot_on_hp_tip = "Гниение включается выше этого порога. Если пороги пересекаются, для включения нужен ещё один процентный пункт сверх порога выключения.",
 		bp_rot_off_hp = "Выключать при (%)",
-		bp_rot_off_hp_tip = "Порог здоровья для остановки гниения в комбо.",
+		bp_rot_off_hp_tip = "При таком запасе здоровья или ниже скрипт выключит своё гниение. Во время ульты действует отдельный порог.",
 		bp_flesh_heap_auto = "Автоблок урона (E)",
 		bp_flesh_heap_auto_tip = "Применяет защиту в ульте или рядом с врагом в комбо, при гниении либо при здоровье до 70%.",
 		bp_draw_enable = "Показывать подсказки",
@@ -1199,6 +1202,7 @@ local localization = qLocalization.new({
 		bp_upd_st_ready = "Готова %s (перезагрузи)",
 		bp_upd_st_err = "%s (нет связи)",
 		bp_upd_st_nowrite = "%s (ошибка сохранения)",
+		bp_upd_st_manual = "%s (обнови вручную)",
 		bp_upd_st_off = "%s (выключено)",
 		bp_upd_st_dup = "%s (лишние копии: %d)",
 		bp_upd_card_title = "Pudge Pro",
@@ -1207,6 +1211,7 @@ local localization = qLocalization.new({
 		bp_upd_card_sub_cur = "Возможности сборки",
 		bp_upd_card_dl = "Скачиваю обновление...",
 		bp_upd_card_ready = "Готово! Перезагрузите скрипты, чтобы применить.",
+		bp_upd_card_manual = "Автопроверка кода недоступна. Обнови pudge_pro.lua вручную с GitHub.",
 		bp_upd_card_fallback = "Помощь с хуком, комбо и применением предметов.",
 		bp_upd_btn_update = "Обновить",
 		bp_upd_btn_later = "Позже",
@@ -1216,6 +1221,7 @@ local localization = qLocalization.new({
 		bp_upd_toast_ready = "[Pudge Pro] Обновлен до %s. Перезагружаю...",
 		bp_upd_toast_ready_manual = "[Pudge Pro] Обновлен до %s. Нажмите Перезагрузить скрипты.",
 		bp_upd_toast_avail = "[Pudge Pro] Доступна новая версия %s.",
+		bp_upd_toast_manual = "[Pudge Pro] Доступна версия %s на GitHub. Обнови pudge_pro.lua вручную.",
 		bp_upd_toast_latest = "[Pudge Pro] У вас уже последняя версия (%s).",
 		bp_upd_toast_local = "[Pudge Pro] Запущена локальная сборка %s.",
 		bp_upd_toast_dedup = "[Pudge Pro] Удалены лишние копии (%d шт.), оставлен %s.",
@@ -1256,23 +1262,42 @@ local K = {
 	DB_KEY = "pudge_pro",
 	FINGERPRINT_KEY = "bp_group_main",
 	ORDER_ID = "bp_hook_order",
-	VERSION = "v1.0.5",
+	VERSION = "v1.1.0",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Переработан движок бодиблока по трёхзонной геометрии: обход с фланга если быстрее цели, разгон и обгон с плеча сбоку и плотный змей по самой дальней из трёх точек перед носом без стопов и задержек.",
-			"Добавлен переключатель Бодиблок после хука в разделе После хука: если ульта недоступна, при удержании Комбо или Хук врага скрипт сам бодиблочит притянутого врага с гниением; в шестерёнке бодиблока доступны стиль (Агрессивный, Оптимальный, Плавный) и безопасные тычки, а Phase Boots откладываются во время блока спереди.",
-			"Убрана задержка включения гниения и Flesh Heap после попадания хуком: гниение включается сразу при входе притягиваемой цели в радиус, а анимация окончания хука больше не стопорит комбо.",
-			"Убраны лишние микрошаги вокруг стоячей цели вплотную после хука.",
+			"Усилен контроль удержания и отмены: после ручного STOP или HOLD старое удержание не оживает при открытии меню, отпускание отменяет только собственный шаг, а после хука сохраняется конкретная пойманная цель без переключения по курсору; если ульте осталось менее секунды перезарядки, скрипт дождётся первого доступного тика.",
+			"Улучшены Blink в Dismember и защита от щитов: учитывается пересечение дальностей с безопасной боковой точкой у препятствий, перед ультой повторно проверяются Linken's Sphere, Lotus Orb, Mirror Shield и Counterspell, а снаряд для снятия Линки отслеживается до фактического контакта.",
+			"Уточнён расчёт хука сквозь движущихся умирающих крипов и синхронизация с союзными Atos и Gleipnir; улучшено управление гниением по раздельным порогам здоровья и в невидимости, а бодиблок после хука строго соблюдает режимы Только атака и Выкл.",
+			"Поправлены расход Soul Ring и Bloodstone с проверкой реального дефицита маны и доступного источника урона, резерв маны на хук до физического края и жесты клика по меткам инвентаря с точным восстановлением ролей предметов.",
+			"Усилена защита автообновления: единая проверка принадлежности скрипта, версии, формата и синтаксиса перед записью, сохранение рабочей копии при недоступной автопроверке кода или изменении файла на диске, защита от перезаписи более новой версии и отличающихся дубликатов.",
 		},
 		en = {
-			"Reworked hero bodyblocking with 3-zone angle geometry: flanks behind only when faster, accelerates past the shoulder, and weaves across the enemy path using the farthest of 3 front points without STOP or HOLD orders.",
-			"Added Bodyblock after Hook under After Hook: when Dismember is unavailable, holding Combo or Enemy Hook automatically bodyblocks the pulled enemy with Rot; Bodyblock gear offers style (Aggressive, Optimal, Smooth) and safe hits, and Phase Boots are deferred while blocking in front.",
-			"Removed the post-Hook delay on Rot and Flesh Heap: Rot turns on immediately as the pulled target enters range, and Hook followthrough no longer stalls Combo.",
-			"Removed unnecessary micro-steps around stationary targets in melee range after Hook.",
+			"Hardened hold and cancel ownership: manual STOP or HOLD no longer revives after opening the menu, releasing a key cancels only our own follow-up, the hooked victim stays locked regardless of cursor movement, and Enemy Hook waits for a nearly ready Dismember on landing.",
+			"Improved Blink into Dismember and shield guards: uses exact range intersection with safe side-landing around obstacles, re-checks Linken's Sphere, Lotus Orb, Mirror Shield and Counterspell before R, and tracks Linken's breaker projectiles until contact.",
+			"Refined Hook timing through moving dying creeps and allied Atos or Gleipnir sync; improved Rot direction lead, separate channel vs combat HP thresholds and invisibility safety, and made post-Hook bodyblock respect Attack Only and Off movement modes.",
+			"Fixed Soul Ring and Bloodstone resource checks by verifying actual mana deficit and available damage sources, extended Hook mana reserve to the physical catch edge, and tightened inventory badge click gestures and role restoration.",
+			"Hardened the auto-updater: unified script identity, version, format and syntax checks before writing, safe preservation with manual update guidance when compile verification is unavailable or the local file changed, and protection against overwriting newer builds or differing duplicates.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.0",
+			ru = {
+				"Усилен контроль удержания и отмены: после ручного STOP или HOLD старое удержание не оживает при открытии меню, отпускание отменяет только собственный шаг, а после хука сохраняется конкретная пойманная цель без переключения по курсору; если ульте осталось менее секунды перезарядки, скрипт дождётся первого доступного тика.",
+				"Улучшены Blink в Dismember и защита от щитов: учитывается пересечение дальностей с безопасной боковой точкой у препятствий, перед ультой повторно проверяются Linken's Sphere, Lotus Orb, Mirror Shield и Counterspell, а снаряд для снятия Линки отслеживается до фактического контакта.",
+				"Уточнён расчёт хука сквозь движущихся умирающих крипов и синхронизация с союзными Atos и Gleipnir; улучшено управление гниением по раздельным порогам здоровья и в невидимости, а бодиблок после хука строго соблюдает режимы Только атака и Выкл.",
+				"Поправлены расход Soul Ring и Bloodstone с проверкой реального дефицита маны и доступного источника урона, резерв маны на хук до физического края и жесты клика по меткам инвентаря с точным восстановлением ролей предметов.",
+				"Усилена защита автообновления: единая проверка принадлежности скрипта, версии, формата и синтаксиса перед записью, сохранение рабочей копии при недоступной автопроверке кода или изменении файла на диске, защита от перезаписи более новой версии и отличающихся дубликатов.",
+			},
+			en = {
+				"Hardened hold and cancel ownership: manual STOP or HOLD no longer revives after opening the menu, releasing a key cancels only our own follow-up, the hooked victim stays locked regardless of cursor movement, and Enemy Hook waits for a nearly ready Dismember on landing.",
+				"Improved Blink into Dismember and shield guards: uses exact range intersection with safe side-landing around obstacles, re-checks Linken's Sphere, Lotus Orb, Mirror Shield and Counterspell before R, and tracks Linken's breaker projectiles until contact.",
+				"Refined Hook timing through moving dying creeps and allied Atos or Gleipnir sync; improved Rot direction lead, separate channel vs combat HP thresholds and invisibility safety, and made post-Hook bodyblock respect Attack Only and Off movement modes.",
+				"Fixed Soul Ring and Bloodstone resource checks by verifying actual mana deficit and available damage sources, extended Hook mana reserve to the physical catch edge, and tightened inventory badge click gestures and role restoration.",
+				"Hardened the auto-updater: unified script identity, version, format and syntax checks before writing, safe preservation with manual update guidance when compile verification is unavailable or the local file changed, and protection against overwriting newer builds or differing duplicates.",
+			},
+		},
 		{
 			ver = "v1.0.5",
 			ru = {
@@ -1804,24 +1829,141 @@ function H.upd_path_safe(path)
 	return true
 end
 
-function H.upd_read_file(path)
-	if not H.upd_path_safe(path) or not io or type(io.open) ~= "function" then
-		return nil
+function H.upd_norm_path(path)
+	if type(path) ~= "string" or path == "" then
+		return ""
 	end
-	local f = io.open(path, "rb")
-	if not f then
-		return nil
+	local s = path:gsub("\\", "/"):gsub("/+", "/"):lower()
+	while s:sub(1, 2) == "./" do
+		s = s:sub(3)
 	end
-	local data = f:read("*a")
-	f:close()
-	return data
+	return s
 end
 
-function H.upd_write_file(path, content)
+function H.upd_same_path(a, b)
+	local na = H.upd_norm_path(a)
+	local nb = H.upd_norm_path(b)
+	if na == "" or nb == "" then
+		return false
+	end
+	if na == nb then
+		return true
+	end
+	if na:sub(1, 8) == "scripts/" and #nb > #na and nb:sub(-(#na + 1)) == "/" .. na then
+		return true
+	end
+	if nb:sub(1, 8) == "scripts/" and #na > #nb and na:sub(-(#nb + 1)) == "/" .. nb then
+		return true
+	end
+	return false
+end
+
+function H.upd_is_not_found_err(err)
+	if err == nil then
+		return true
+	end
+	local low = tostring(err):lower()
+	if low:find("no such file", 1, true) or low:find("cannot find", 1, true)
+		or low:find("not found", 1, true) or low:find("enoent", 1, true) then
+		return true
+	end
+	return false
+end
+
+function H.upd_read_file(path)
+	if not H.upd_path_safe(path) or not io or type(io.open) ~= "function" then
+		return nil, "unsafe"
+	end
+	local f, open_err = io.open(path, "rb")
+	if not f then
+		return nil, open_err
+	end
+	local data, read_err = f:read("*a")
+	f:close()
+	if type(data) ~= "string" then
+		return nil, read_err or "read_error"
+	end
+	return data, nil
+end
+
+function H.upd_has_compiler()
+	return type(load) == "function" or (_G ~= nil and type(_G["loadstring"]) == "function")
+end
+
+function H.upd_compile_check(body, chunk_name)
+	if type(load) == "function" then
+		local ch = load(body, chunk_name, "t")
+		return ch ~= nil, true
+	end
+	local ls = _G and _G["loadstring"]
+	if type(ls) == "function" then
+		local ch = ls(body, chunk_name)
+		return ch ~= nil, true
+	end
+	return false, false
+end
+
+function H.upd_validate_body(raw_body, target_ver, require_compiler)
+	if type(raw_body) ~= "string" then
+		return false, nil, "type"
+	end
+	local body = raw_body
+	if body:sub(1, 3) == "\239\187\191" then
+		body = body:sub(4)
+	end
+	if #body < K.UPD_MIN_BYTES or #body > 4194304 then
+		return false, nil, "size"
+	end
+	if body:find("^%s*<") or body:find("\0", 1, true) or body:sub(1, 4) == "\27Lua" then
+		return false, nil, "format"
+	end
+	local tail_txt = body:sub(math.max(1, #body - 127))
+	if not tail_txt:find("return%s+script%s*$") then
+		return false, nil, "tail"
+	end
+	local head_txt = body:sub(1, math.min(#body, 393216))
+	if not head_txt:find('HERO_NAME%s*=%s*"' .. H.upd_escape_pat(K.HERO_NAME) .. '"') then
+		return false, nil, "hero"
+	end
+	if not head_txt:find('DB_KEY%s*=%s*"' .. H.upd_escape_pat(K.DB_KEY) .. '"') then
+		return false, nil, "db"
+	end
+	if not head_txt:find('FINGERPRINT_KEY%s*=%s*"' .. H.upd_escape_pat(K.FINGERPRINT_KEY) .. '"') then
+		return false, nil, "fp"
+	end
+	local ver = head_txt:match('^%s*VERSION%s*=%s*"(v?%d+%.%d+%.%d+)"') or head_txt:match('\r?\n%s*VERSION%s*=%s*"(v?%d+%.%d+%.%d+)"')
+	local ver_t = H.upd_parse_ver(ver)
+	if not ver_t then
+		return false, nil, "ver"
+	end
+	if target_ver ~= nil then
+		local tv_t = H.upd_parse_ver(target_ver)
+		if not tv_t or H.upd_ver_cmp(ver_t, tv_t) ~= 0 then
+			return false, nil, "ver_mismatch"
+		end
+	end
+	local comp_ok, has_comp = H.upd_compile_check(body, K.DB_KEY .. "_chk")
+	if has_comp and not comp_ok then
+		return false, nil, "syntax"
+	end
+	if require_compiler and not has_comp then
+		return false, nil, "no_compiler"
+	end
+	return true, { body = body, ver = ver, ver_t = ver_t, compiled = (has_comp and comp_ok) }, nil
+end
+
+function H.upd_write_file(path, content, expected_orig)
 	if not H.upd_path_safe(path) or type(content) ~= "string" or not io or type(io.open) ~= "function" then
 		return false
 	end
-	local orig = H.upd_read_file(path)
+	local orig, orig_err = H.upd_read_file(path)
+	if expected_orig ~= nil then
+		if orig == nil or orig ~= expected_orig then
+			return false
+		end
+	elseif orig == nil and orig_err ~= nil and not H.upd_is_not_found_err(orig_err) then
+		return false
+	end
 	local had_orig = (orig ~= nil and #orig > 0)
 	local bak = path .. ".backup"
 	local tmp = path .. ".tmp"
@@ -1890,31 +2032,8 @@ function H.upd_write_file(path, content)
 end
 
 function H.upd_validate_script(body, target_ver)
-	if type(body) ~= "string" or #body < K.UPD_MIN_BYTES then
-		return false
-	end
-	if body:sub(1, 3) == "\239\187\191" then
-		body = body:sub(4)
-	end
-	if body:find("^%s*<") then
-		return false
-	end
-	local rv = body:match('^%s*VERSION%s*=%s*"([^"]+)"') or body:match('\r?\n%s*VERSION%s*=%s*"([^"]+)"')
-	local rv_t = H.upd_parse_ver(rv)
-	local tv_t = H.upd_parse_ver(target_ver)
-	if not rv_t or not tv_t or H.upd_ver_cmp(rv_t, tv_t) ~= 0 then
-		return false
-	end
-	if not body:find("return%s+script%s*$") then
-		return false
-	end
-	if type(load) == "function" then
-		local chunk = load(body, K.DB_KEY .. "_upd", "t")
-		if not chunk then
-			return false
-		end
-	end
-	return true
+	local ok = H.upd_validate_body(body, target_ver, true)
+	return ok == true
 end
 
 function H.upd_kv_get(key, def)
@@ -2066,45 +2185,20 @@ function H.upd_inspect_file(path, fname)
 		return nil
 	end
 	local full_txt = H.upd_read_file(path)
-	if type(full_txt) ~= "string" or #full_txt < K.UPD_MIN_BYTES then
+	if type(full_txt) ~= "string" then
 		return nil
 	end
-	local sz = #full_txt
-	local body = full_txt
-	if body:sub(1, 3) == "\239\187\191" then
-		body = body:sub(4)
-	end
-	if #body < K.UPD_MIN_BYTES then
+	local ok, info = H.upd_validate_body(full_txt, nil, false)
+	if not ok or not info then
 		return nil
 	end
-	local head_txt = body:sub(1, math.min(#body, 393216))
-	local tail_txt = body:sub(math.max(1, #body - 127))
-	if not head_txt:find(K.FINGERPRINT_KEY, 1, true) then
-		return nil
-	end
-	if not head_txt:find('HERO_NAME%s*=%s*"' .. H.upd_escape_pat(K.HERO_NAME) .. '"') then
-		return nil
-	end
-	if not head_txt:find('DB_KEY%s*=%s*"' .. H.upd_escape_pat(K.DB_KEY) .. '"') then
-		return nil
-	end
-	if not tail_txt:find("return%s+script%s*$") then
-		return nil
-	end
-	if type(load) == "function" then
-		local chunk = load(body, K.DB_KEY .. "_insp", "t")
-		if not chunk then
-			return nil
-		end
-	end
-	local ver = head_txt:match('\r?\n%s*VERSION%s*=%s*"(v?%d+%.%d+%.%d+)"') or head_txt:match('^%s*VERSION%s*=%s*"(v?%d+%.%d+%.%d+)"')
-	local ver_t = H.upd_parse_ver(ver) or { 0, 0, 0 }
 	return {
 		name = fname,
 		path = path,
-		size = sz,
-		ver = ver or "v0.0.0",
-		ver_t = ver_t,
+		size = #full_txt,
+		ver = info.ver,
+		ver_t = info.ver_t,
+		compiled = info.compiled,
 		is_canon = (fname:lower() == K.UPD_FILE:lower()),
 	}
 end
@@ -2200,10 +2294,13 @@ function H.upd_consolidate_files()
 	local canon_ok = false
 	if canon and H.upd_ver_cmp(canon.ver_t, best.ver_t) == 0 then
 		local cb = H.upd_read_file(canon.path)
-		if cb and H.upd_validate_script(cb, canon.ver) then
-			canon_ok = true
-			canon_bytes = cb
-			canon_path = canon.path
+		if cb then
+			local ok_c = H.upd_validate_body(cb, canon.ver, false)
+			if ok_c then
+				canon_ok = true
+				canon_bytes = cb
+				canon_path = canon.path
+			end
 		end
 	end
 	if not canon_ok then
@@ -2212,22 +2309,24 @@ function H.upd_consolidate_files()
 			if src_bytes:sub(1, 3) == "\239\187\191" then
 				src_bytes = src_bytes:sub(4)
 			end
-			if H.upd_write_file(canon_path, src_bytes) and H.upd_read_file(canon_path) == src_bytes then
-				canon_ok = true
-				canon_bytes = src_bytes
+			local cur_canon, cur_err = H.upd_read_file(canon_path)
+			if cur_canon ~= nil or cur_err == nil or H.upd_is_not_found_err(cur_err) then
+				if H.upd_write_file(canon_path, src_bytes, cur_canon) and H.upd_read_file(canon_path) == src_bytes then
+					canon_ok = true
+					canon_bytes = src_bytes
+				end
 			end
 		end
 	end
 	if not canon_ok or not canon_bytes then
 		return 0, #files - 1, false, false
 	end
-	local canon_low = canon_path:lower()
 	local removed = 0
 	local locked = 0
 	local kept_diff = false
 	for i = 1, #files do
 		local f = files[i]
-		if f.path:lower() ~= canon_low and not f.is_canon then
+		if (not H.upd_same_path(f.path, canon_path)) and (not f.is_canon) then
 			local vcmp = H.upd_ver_cmp(f.ver_t, best.ver_t)
 			local fbytes = H.upd_read_file(f.path)
 			local safe_to_remove = false
@@ -2243,7 +2342,8 @@ function H.upd_consolidate_files()
 				if H.upd_path_safe(f.path) and os and type(os.remove) == "function" then
 					os.remove(f.path)
 				end
-				if H.upd_read_file(f.path) == nil then
+				local after_rm, rm_err = H.upd_read_file(f.path)
+				if after_rm == nil and (rm_err == nil or H.upd_is_not_found_err(rm_err)) then
 					removed = removed + 1
 					if Log and type(Log.Write) == "function" then
 						Log.Write("[" .. K.SCRIPT_TITLE .. "] Removed duplicate script: " .. f.name .. " (" .. f.ver .. ")")
@@ -2290,7 +2390,7 @@ do
 	if #K.UPD_MIRRORS > 0 and my_ver_t and #disk_files >= 2 then
 		for i = 1, #disk_files do
 			local f = disk_files[i]
-			if H.upd_ver_cmp(f.ver_t, my_ver_t) > 0 then
+			if f.compiled == true and H.upd_ver_cmp(f.ver_t, my_ver_t) > 0 then
 				if Log and type(Log.Write) == "function" then
 					Log.Write("[" .. K.SCRIPT_TITLE .. "] Yielding " .. K.VERSION .. " to newer file " .. f.name .. " (" .. f.ver .. ")")
 				end
@@ -3189,8 +3289,8 @@ function H.sync_cfg()
 	cfg.dism_rot_hp = ui.dism_rot_hp:Get() or 20
 	cfg.dism_rot_off = ui.dism_rot_off:Get() == true
 	cfg.rot_combo = ui.rot_combo:Get() == true
-	cfg.rot_on_hp = ui.rot_on_hp:Get() or 25
-	cfg.rot_off_hp = math.min(ui.rot_off_hp:Get() or 15, math.max(5, cfg.rot_on_hp - 1))
+	cfg.rot_off_hp = ui.rot_off_hp:Get() or 15
+	cfg.rot_on_hp = math.max(ui.rot_on_hp:Get() or 25, cfg.rot_off_hp + 1)
 	cfg.flesh_heap_auto = ui.flesh_heap_auto:Get() == true
 	cfg.badges = ui.badges:Get() == true
 	cfg.badge_ctrl = ui.badge_ctrl:Get() == true
@@ -3601,7 +3701,7 @@ function H.bind_pair_down(bind_w)
 	if not bind_w or type(bind_w.IsDown) ~= "function" then
 		return false
 	end
-	if state.hud.press and bind_w.Buttons then
+	if (state.hud.press or (state.upd.card_open and (state.upd.mouse_down or state.upd.sb_drag))) and bind_w.Buttons then
 		local key, other = bind_w:Buttons()
 		local m1 = Enum.ButtonCode.KEY_MOUSE1
 		if key == m1 or other == m1 then
@@ -3705,6 +3805,9 @@ function H.refresh_synergy_warnings()
 end
 
 function H.reset_match_state()
+	H.clear_entry()
+	state.stopped_binds = nil
+	state.rot.sent_on_at = nil
 	state.shields,state.r_guard=nil,nil
 	state.qlog=nil
 	state.lifted,state.end_hold=nil,nil
@@ -3712,6 +3815,7 @@ function H.reset_match_state()
 	state.is_hero_active = false
 	state.binds_hero_sig = nil
 	state.last_sim_tick = nil
+	state.walk_x, state.walk_y, state.walk_vx, state.walk_vy, state.walk_at = nil, nil, 0, 0, nil
 	state.last_sim_now = nil
 	state.hero_list, state.obstacle_list = nil, nil
 	state.hud.timers, state.hud.timer_count = {}, 0
@@ -3810,6 +3914,8 @@ function H.reset_match_state()
 	state.combo.phase_seen, state.combo.last_external_t,state.combo.trace_modules = nil,nil,nil
 	state.combo.last_foreign, state.combo.heap_balance, state.combo.heap_commit_until = nil, nil, nil
 	state.hud.press, R.hud_helpers = nil, nil
+	state.hud.button_down, state.hud.phys_seen = nil, nil
+	R.cached_lib, R.hud_retry = nil, nil
 	state.hud.timer_txt = {}
 	R.tsz_cache = {}
 	R.tsz_count = 0
@@ -4701,7 +4807,7 @@ function H.update_hero_trackers(me, now)
 				tr.hard_cc_until, tr.hex_until, tr.tp_depart_until, tr.inst_invuln_until = 0.0, 0.0, 0.0, 0.0
 				tr.disable_until, tr.immobile_until = 0, 0
 				tr.protect_team_cc_until = 0.0
-				tr.atos_land_time = nil
+				tr.atos_land_time, tr.atos_prediction = nil, nil
 				tr.prev_t,tr.motion = nil,nil
 			else
 				local dormant = Entity.IsDormant(h) or (NPC.IsVisible and not NPC.IsVisible(h))
@@ -5152,6 +5258,52 @@ function H.obstacle_name(obs)
 	return obs.name
 end
 
+function H.creep_hit_time(pr, obs, now)
+	if pr.unit ~= obs.unit or now > (pr.expires or pr.t) then return end
+	if pr.eval_at == now and pr.x == obs.x and pr.y == obs.y and pr.vx == obs.vx and pr.vy == obs.vy then
+		return pr.predicted
+	end
+	pr.eval_at, pr.x, pr.y, pr.vx, pr.vy = now, obs.x, obs.y, obs.vx, obs.vy
+	pr.predicted = nil
+	local dt = now - pr.launched
+	local dx, dy = obs.x - pr.tx, obs.y - pr.ty
+	if obs.spd <= 15 then
+		if dx * dx + dy * dy < 4 then
+			pr.predicted = pr.t
+		else
+			local ax, ay = pr.tx - pr.sx, pr.ty - pr.sy
+			local cross = dx * ay - dy * ax
+			if cross * cross > 16 * (ax * ax + ay * ay) then return end
+			pr.predicted = pr.launched + H.dist2d_xy(pr.sx, pr.sy, obs.x, obs.y) / pr.speed
+		end
+	elseif dt >= 0.015 then
+		local vx, vy = dx / dt, dy / dt
+		local ex, ey = vx - obs.vx, vy - obs.vy
+		local a = pr.speed * pr.speed - vx * vx - vy * vy
+		if a <= 1 or ex * ex + ey * ey >= 40 * 40 then return end
+		local rx, ry = pr.tx - pr.sx, pr.ty - pr.sy
+		local b = rx * vx + ry * vy
+		pr.predicted = pr.launched + (b + math.sqrt(b * b + a * (rx * rx + ry * ry))) / a
+	end
+	if pr.predicted and pr.predicted > pr.t then
+		pr.expires = math.min(pr.predicted, pr.t + 1.5)
+	end
+	return pr.predicted
+end
+
+function H.creep_enter_time(obs, px, py, dx, dy, speed, delay, horizon, radius)
+	local rx = obs.x + obs.vx * delay - px - dx * K.HOOK_START_OFFSET
+	local ry = obs.y + obs.vy * delay - py - dy * K.HOOK_START_OFFSET
+	local ux, uy = dx * speed - obs.vx, dy * speed - obs.vy
+	local c = rx * rx + ry * ry - radius * radius
+	if c <= 0 then return 0 end
+	local a, b = ux * ux + uy * uy, rx * ux + ry * uy
+	local disc = b * b - a * c
+	if a > 0 and b >= 0 and disc >= 0 then
+		return math.min((b - math.sqrt(disc)) / a, horizon)
+	end
+end
+
 function H.creep_dies_before_time(obs, enter_t, now)
 	if not cfg.dying_creep or not obs.dying_list then
 		return false
@@ -5163,7 +5315,8 @@ function H.creep_dies_before_time(obs, enter_t, now)
 	local cutoff = enter_t - math.max(0.01, tick_dt)
 	for i = 1, #plist do
 		local pr = plist[i]
-		if pr.t >= now and pr.t < cutoff then
+		local hit = H.creep_hit_time(pr, obs, now)
+		if hit and hit >= now and hit < cutoff then
 			tot = tot + pr.dmg
 		end
 	end
@@ -5288,8 +5441,14 @@ function H.is_corridor_clear(px, py, ax, ay, hook_spd, hook_width, max_r, safety
 					skip = (exit_abs - t_now) < (inv_end - 0.04)
 				end
 				if not skip and obs.dying_list then
-					local enter_abs = t_now + launch_d + (hit_obs and math.max(0.0, s_enter_obs - K.HOOK_START_OFFSET) * inv_hspd or tau_star)
-					skip = H.creep_dies_before_time(obs,enter_abs,t_now)
+					local entry
+					if obs.spd > 15.0 then
+						entry = H.creep_enter_time(obs, px, py, dx, dy, hook_spd, launch_d, tau_sw, obs_r + 2.0)
+					end
+					if not entry then
+						entry = hit_obs and math.max(0.0, s_enter_obs - K.HOOK_START_OFFSET) * inv_hspd or tau_star
+					end
+					skip = H.creep_dies_before_time(obs, t_now + launch_d + entry, t_now)
 				end
 			end
 			if not skip then
@@ -5658,6 +5817,33 @@ function H.solve_world_timed_target(me, px, py, pz, hook_ab, hook_spd, hook_w, c
 	return wait_sol or first_sol
 end
 
+function H.predicted_root_time(target, tr, now, defense)
+	local land = tr and tr.atos_land_time
+	if not land or land <= now or not cfg.timed_sync or not cfg.atos_sync then return end
+	local def = defense or H.read_defense(target)
+	if def.invuln or def.bkb then return end
+	local rec = tr.atos_prediction
+	if rec and rec.time == land and rec.area then
+		if rec.x then
+			local x, y = Entity.GetAbsOriginXYZ(target)
+			if not x then return end
+			local dt = math.max(0, land - math.max(now, tr.immobile_until or now))
+			if NPC.IsRunning(target) and dt > 0 then
+				x = x + (tr.svx or tr.vx or 0) * dt
+				y = y + (tr.svy or tr.vy or 0) * dt
+			end
+			if H.dist2d_sq_xy(x, y, rec.x, rec.y) > rec.radius * rec.radius then return end
+		end
+	elseif def.linken or def.counter or def.mirror or (def.sphere_cd and def.sphere_cd <= land - now) then
+		return
+	end
+	return land
+end
+
+function H.hook_reach(range, width, hull)
+	return range + width + hull - 18.0
+end
+
 function H.solve_hook_for_hero(me, px, py, pz, target, is_ally, lock_target, hook_ab, hook_spd, hook_w, cast_pt, max_r, out_lat, tick_dt, hold_elapsed, now)
 	if not H.is_valid_npc(target) then
 		return nil
@@ -5792,7 +5978,7 @@ function H.solve_hook_for_hero(me, px, py, pz, target, is_ally, lock_target, hoo
 		intent = "LOCKED"
 	end
 
-	local atos_land = (cfg.timed_sync and cfg.atos_sync and tr and tr.atos_land_time and tr.atos_land_time > now) and tr.atos_land_time or nil
+	local atos_land = H.predicted_root_time(target, tr, now)
 	local lock_rem = (intent ~= "FORCED" and is_locked) and ((hard_cc_rem > 0.0) and hard_cc_rem or 1.5) or 0.0
 
 	local ipx, ipy = tx, ty
@@ -5884,7 +6070,7 @@ function H.solve_hook_for_hero(me, px, py, pz, target, is_ally, lock_target, hoo
 		end
 	end
 
-	local max_reach = max_r + r_catch - 18.0
+	local max_reach = H.hook_reach(max_r, hook_w, hull)
 	if d_ip > max_reach then
 		return { target = target, status = "OUT_OF_RANGE", tx = tx, ty = ty, tz = tz, ip_x = ipx, ip_y = ipy, aim_x = ipx, aim_y = ipy, aim_z = tz, confidence = 0 }
 	end
@@ -6381,8 +6567,9 @@ function H.eval_juke_against_cast(c, me, px, py, target, hook_spd, hook_w, max_r
 	if f_rem > 0.02 then
 		walk_tof = math.min(walk_tof, f_rem)
 	end
-	if c.atos_land_time and c.atos_land_time > now then
-		walk_tof = math.min(walk_tof, math.max(0.0, c.atos_land_time - now - lock_rem))
+	local root = c.atos_land_time and c.atos_land_time > now and H.predicted_root_time(target, tr, now)
+	if root then
+		walk_tof = math.min(walk_tof, math.max(0.0, root - now - lock_rem))
 	end
 	local pred_x, pred_y = tx, ty
 	if spd > 15.0 and walk_tof > 0.005 then
@@ -6403,7 +6590,7 @@ function H.eval_juke_against_cast(c, me, px, py, target, hook_spd, hook_w, max_r
 			math.max(0.05, (max_r - K.HOOK_START_OFFSET) / hook_spd), tx, ty, vx, vy
 		)
 	end
-	local eff_miss = (c.atos_land_time and c.atos_land_time > now) and math.min(d4d, perp_raw) or d4d
+	local eff_miss = root and math.min(d4d, perp_raw) or d4d
 	local ui_tol = cfg.cancel_margin or 112.0
 	local r_tol = H.clamp(ui_tol, 72.0, r_catch - 2.0)
 	local min_s = K.HOOK_START_OFFSET - r_catch + 10.0
@@ -6843,6 +7030,8 @@ function H.run_hook_mode(me, hook_ab, mode, just_pressed, now, locked_tgt)
 	return false
 end
 
+K.RANGE_EPS = 0.000001
+
 function H.combo_ab_enabled(ab_name)
 	if not ui.combo_abilities or type(ui.combo_abilities.Get) ~= "function" then
 		return true
@@ -6931,19 +7120,36 @@ function H.item_badge_state(id)
 	return use, available
 end
 
+function H.saved_badge_mask(id)
+	local saved = state.hud.saved_masks
+	if not saved then
+		saved = {}
+		state.hud.saved_masks = saved
+	end
+	if saved[id] == nil then
+		local prior = math.tointeger(H.upd_kv_get("inv_" .. id, 0)) or 0
+		local roles = K.item_roles[id]
+		saved[id] = prior > 0 and roles and (prior & ((1 << (#roles + 1)) - 2)) or 0
+	end
+	return saved[id]
+end
+
 function H.flip_item(id)
 	local mask, available = H.item_badge_state(id)
 	if available == 0 then return end
-	local key = "inv_" .. id
 	local enable = mask == 0
 	if enable then
-		mask = (math.tointeger(H.upd_kv_get(key, 0)) or 0) & available
+		mask = H.saved_badge_mask(id)
 		if mask == 0 then mask = available & -available end
 	else
-		H.upd_kv_set(key, mask)
+		state.hud.saved_masks = state.hud.saved_masks or {}
+		state.hud.saved_masks[id] = mask
+		H.upd_kv_set("inv_" .. id, mask)
 	end
 	for i, role in ipairs(K.item_roles[id]) do
-		if (mask & (1 << i)) ~= 0 then ui[role]:Set(id, enable) end
+		if (mask & (1 << i)) ~= 0 and ui[role]:Get(id) ~= enable then
+			ui[role]:Set(id, enable)
+		end
 	end
 end
 
@@ -6985,7 +7191,7 @@ function H.get_item_handle(me, name)
 	return NPC.GetItem(me, name, true), name
 end
 
-function H.is_item_castable_now(me, item, mana_budget)
+function H.is_item_castable_now(me, item, mana_budget, before_ring)
 	if not item or not H.is_valid_ability(item) then
 		return false
 	end
@@ -6998,8 +7204,13 @@ function H.is_item_castable_now(me, item, mana_budget)
 	if Ability.IsActivated and not Ability.IsActivated(item) then
 		return false
 	end
-	if Ability.CanBeExecuted and Ability.CanBeExecuted(item) ~= -1 then
-		return false
+	local status = -1
+	if Ability.CanBeExecuted then status = Ability.CanBeExecuted(item) end
+	if status ~= -1 then
+		local no_mana = Enum.AbilityCastResult and Enum.AbilityCastResult.NO_MANA or 14
+		if not before_ring or status ~= no_mana then return false end
+		local cost = Ability.GetManaCost(item) or 0
+		if before_ring >= cost or mana_budget < cost or (Ability.GetCooldown(item) or 0) > 0 then return false end
 	end
 	if not Ability.IsCastable(item, mana_budget) then
 		return false
@@ -7224,6 +7435,8 @@ function H.pick_combo_target(me, px, py, cur_x, cur_y, now)
 			end
 		end
 	end
+	if c.bb_target and c.bb_target ~= best then H.clear_block_path(c, false) end
+	if c.post_hook_bb and c.post_hook_bb.target ~= best then c.post_hook_bb = nil end
 	c.target = best
 	if best then
 		c.lock_until = now + (cfg.target_lock_ms or 90) * 0.001
@@ -7233,6 +7446,16 @@ end
 
 local instant_breaker = {item_orchid=true,item_bloodthorn=true,item_diffusal_blade=true,item_disperser=true,
 	item_sheepstick=true,item_heavens_halberd=true,item_dagon_5=true,item_abyssal_blade=true}
+
+function H.break_flight_time(target, dist, speed, now)
+	local pull = state.combo.pulled
+	local closing = 0
+	if pull and pull.target == target and pull.seen and not pull.landed
+		and pull.motion_at and now - pull.motion_at < 0.05 then
+		closing = pull.v_pull or 0
+	end
+	return dist / (speed + closing)
+end
 
 function H.try_break_linkens(me, target, r_ab, now, early)
 	if not cfg.linken_enable then
@@ -7289,7 +7512,8 @@ function H.try_break_linkens(me, target, r_ab, now, early)
 					if not H.item_ready_to_send(me, "linken_items", nm, item) then return false end
 						Ability.CastTarget(item, target, false, false, true, K.ORDER_ID)
 					H.item_sent(nm,item,now)
-						state.combo.break_pending = {target=target,id=nm,expires=now+wait_dur, earliest=proj_spd and now+d/(proj_spd+K.HOOK_SPEED_DEF) or nil}
+					state.combo.break_pending = {target = target, id = nm, item = item, expires = now + wait_dur,
+						earliest = proj_spd and now + H.break_flight_time(target, d, proj_spd, now) or nil}
 						state.last_order_at = now
 						H.trace("BREAK", nm)
 						return true, "BREAK"
@@ -7403,7 +7627,7 @@ function H.try_cast_dismember(me, r_ab, target, now, lead)
 	local tx, ty = Entity.GetAbsOriginXYZ(target)
 	if not px or not tx then return false, nil end
 	local r_rng = H.get_dismember_range(me, r_ab)
-	if H.dist2d_xy(px, py, tx, ty) > r_rng + (lead or 0) then
+	if H.dist2d_xy(px, py, tx, ty) > r_rng + (lead or 0) + K.RANGE_EPS then
 		return false, nil
 	end
 	local def = H.read_defense(target)
@@ -7575,7 +7799,7 @@ function H.find_safe_blink_point(me, target, r_rng, blink_rng)
 	if cfg.edge_blink and dist > reach+edge then reach = math.min(blink_rng,dist-edge+1) end
 	local near = math.max(64, H.get_hull(me) + H.get_hull(target) + 16)
 	local back = math.max(near, dist - reach)
-	if dist <= r_rng or back > edge then return end
+	if dist <= r_rng or back > edge + K.RANGE_EPS then return end
 	local z = tz or pz or 128
 	local function test(x, y)
 		if H.dist2d_sq_xy(x,y,px,py) > reach * reach + 0.01 or H.dist2d_sq_xy(x,y,tx,ty) > edge * edge + 0.01 then return end
@@ -7589,11 +7813,23 @@ function H.find_safe_blink_point(me, target, r_rng, blink_rng)
 		bx,by,bz = test(tx-nx*farther,ty-ny*farther)
 		if bx then return bx,by,bz end
 	end
-	if back*back + 48*48 <= edge*edge then
-		bx,by,bz = test(x-ny*48,y+nx*48)
-		if bx then return bx,by,bz end
-		bx,by,bz = test(x+ny*48,y-nx*48)
-		if bx then return bx,by,bz end
+	local offset = 48.0
+	if reach >= offset and edge >= offset then
+		local along = math.min(dist - back, math.sqrt(reach * reach - offset * offset))
+		if (dist - along)^2 + offset * offset > edge * edge then
+			local axis = (reach * reach - edge * edge + dist * dist) / (2 * dist)
+			offset = math.min(offset, math.sqrt(math.max(0, reach * reach - axis * axis)) - 0.5)
+			if offset >= K.HERO_HULL_DEF then
+				along = math.min(dist - back, math.sqrt(reach * reach - offset * offset))
+			end
+		end
+		if offset >= K.HERO_HULL_DEF and (dist - along)^2 + offset * offset <= edge * edge then
+			local lx, ly = px + nx * along, py + ny * along
+			bx, by, bz = test(lx - ny * offset, ly + nx * offset)
+			if bx then return bx, by, bz end
+			bx, by, bz = test(lx + ny * offset, ly - nx * offset)
+			if bx then return bx, by, bz end
+		end
 	end
 	if preferred > farther+1 and preferred > back then
 		bx,by,bz = test(tx-nx*preferred,ty-ny*preferred)
@@ -7636,7 +7872,7 @@ function H.check_blink_pending(me, r_ab, now)
 	if H.is_pudge_busy_synergy(me, NPC.GetAbility(me,"pudge_meat_hook"), now) then return true end
 	local range = H.get_dismember_range(me,r_ab)
 	local dist = H.dist2d_xy(px,py,tx,ty)
-	if dist > range then
+	if dist > range + K.RANGE_EPS then
 		if dist <= range + 120 then
 			H.approach_target(me,bp.target,range,now,"R")
 			return true
@@ -7713,7 +7949,7 @@ end
 function H.watch_hook(me, hook, now)
 	local c, shot = state.combo, state.combo.intent
 	if not shot then return end
-	if now > shot.expires or (shot.target and (not H.is_valid_npc(shot.target) or not Entity.IsAlive(shot.target))) then
+	if now > shot.expires then
 		c.intent = nil
 		return
 	end
@@ -8052,6 +8288,17 @@ function H.handle_pulled_victim(me, r_ab, now, allow_continue)
 		if live == pl.mod then pl.seen = true
 		elseif pl.seen and not live then H.hook_landed(pl, now) end
 	end
+	if pl.landed and not pl.recovery_checked then
+		pl.recovery_checked = true
+		if allow_continue and state.hold_mode == "ENEMY" and cfg.after_aim and not pl.is_manual
+			and r_ab and not H.r_unavailable(me, r_ab) then
+			local cd = Ability.GetCooldown(r_ab) or 0
+			if cd > 0 then
+				local _, _, tick = H.get_latencies()
+				pl.wait_deadline = math.min(pl.hit_t + 1.8, now + cd + 2 * tick)
+			end
+		end
+	end
 	local r_unavail = H.r_unavailable(me, r_ab)
 	local want_post_bb = cfg.after_block and r_unavail and (state.hold_mode == "COMBO" or state.hold_mode == "ENEMY") and (not pl.is_manual or cfg.after_manual)
 	if want_post_bb and pl.landed then
@@ -8062,7 +8309,9 @@ function H.handle_pulled_victim(me, r_ab, now, allow_continue)
 		state.combo.pull_step_pos = nil
 		return false
 	end
-	if (pl.landed and now > pl.landed) or now - pl.hit_t > 1.8 or Entity.IsSameTeam(me, v) then
+	local can_wait = pl.wait_deadline and now <= pl.wait_deadline and allow_continue
+		and state.hold_mode == "ENEMY" and cfg.after_aim and not r_unavail
+	if (pl.landed and now > pl.landed and not can_wait) or now - pl.hit_t > 1.8 or Entity.IsSameTeam(me, v) then
 		local vtr = state.trackers[Entity.GetIndex(v)]
 		if vtr and pl.landed then vtr.vx, vtr.vy, vtr.svx, vtr.svy, vtr.forced = 0.0, 0.0, 0.0, 0.0, false end
 		state.combo.pulled = nil
@@ -8160,6 +8409,10 @@ function H.handle_pulled_victim(me, r_ab, now, allow_continue)
 			local it=NPC.GetItem(me,"item_phase_boots",true)
 			if H.is_item_castable_now(me,it,NPC.GetMana(me)) and H.item_ready_to_send(me,"combo_items","item_phase_boots",it) then
 				Ability.CastNoTarget(it,false,false,true,K.ORDER_ID)
+			local step = state.combo.own_step
+			if step and step.mode == state.hold_mode and step.sent == state.last_order_at and now < step.expires then
+				step.phase_sent = now
+			end
 				pl.boots,state.last_order_at=true,now
 				if state.review and state.review.kind=="q" and state.review.target==v then state.review.phase_boots=now end
 				H.trace("HIT","PULL_PHASE_BOOTS")
@@ -8280,67 +8533,145 @@ function H.remaining_mana(me,now)
 	return mana
 end
 
+function H.use_soul_ring(me, ring, now)
+	if not H.item_ready_to_send(me, "combo_items", "item_soul_ring", ring) then return false end
+	Ability.CastNoTarget(ring, false, false, true, K.ORDER_ID)
+	H.item_sent("item_soul_ring", ring, now)
+	return true
+end
+
+function H.plan_soul_ring(me, target, d, mana, reserve, q_cost, now)
+	if not H.permitted("combo_items", "item_soul_ring") or H.item_wait("item_soul_ring", now) then return end
+	local it = NPC.GetItem(me, "item_soul_ring", true)
+	if not H.is_item_castable_now(me, it, mana) then return end
+	local cost = Ability.GetHealthCost and Ability.GetHealthCost(it) or 0
+	if (Entity.GetHealth(me) or 0) <= (cost > 0 and cost or 170) then return end
+	local boosted = mana + H.neutral_value(it, "mana_gain", 170)
+	local need = reserve
+	local q = NPC.GetAbility(me, "pudge_meat_hook")
+	local single = state.hold_mode == "ENEMY"
+	local hook_planned = false
+	local ready = q and (single or H.combo_ab_enabled("pudge_meat_hook")) and (Ability.GetLevel(q) or 0) > 0
+		and now >= (state.manual_hook_until or 0) and not state.combo.pulled
+		and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED)
+		and (not Ability.IsHidden or not Ability.IsHidden(q)) and (not Ability.IsActivated or Ability.IsActivated(q))
+		and (Ability.GetCooldown(q) or 0) <= 0
+	if ready then
+		local status = -1
+		if Ability.CanBeExecuted then status = Ability.CanBeExecuted(q) end
+		local no_mana = Enum.AbilityCastResult and Enum.AbilityCastResult.NO_MANA or 14
+		local cost_q = Ability.GetManaCost(q) or 0
+		ready = (status == -1 or status == no_mana) and boosted >= cost_q
+			and (status == no_mana or Ability.IsCastable(q, boosted))
+		if ready then
+			local _, width, _, range = H.get_hook_params(me, q)
+			local attack = (NPC.GetAttackRange and NPC.GetAttackRange(me) or 175) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0)
+			local close = math.max(H.get_dismember_range(me, NPC.GetAbility(me, "pudge_dismember")), attack)
+			hook_planned = d <= H.hook_reach(range, width, H.get_hull(target)) and (single or cfg.close_q or d > close)
+			if hook_planned and mana < cost_q then return it, boosted, true end
+		end
+	end
+	if not hook_planned then
+		if d > 900 then return end
+		need = math.max(0, need - q_cost)
+	end
+	if d <= 600 and cfg.flesh_heap_auto and H.combo_ab_enabled("pudge_flesh_heap")
+		and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED) then
+		local heap = NPC.GetAbility(me, "pudge_flesh_heap")
+		if heap and (Ability.GetLevel(heap) or 0) > 0 and (Ability.GetCooldown(heap) or 0) <= 1.2 then
+			need = need + (Ability.GetManaCost(heap) or 0)
+		end
+	end
+	if mana < need and (d <= 900 or hook_planned) then return it, boosted, true end
+	if d <= 900 and not (cfg.fast_q and hook_planned) then return it, boosted, false end
+end
+
+K.bloodstone_damage_items = {"item_dagon_5", "item_ethereal_blade", "item_spirit_vessel", "item_essence_distiller", "item_urn_of_shadows"}
+
+function H.bloodstone_damage(me, target, d, r, mana, now, px, py, tx, ty, hp_pct, def, probe, q_reserved)
+	local rot = NPC.GetAbility(me, "pudge_rot")
+	local single = state.hold_mode == "ENEMY"
+	local silenced = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED)
+	if rot and (Ability.GetLevel(rot) or 0) > 0 then
+		local manual = state.rot.manual
+		local active = Ability.GetToggleState(rot) and (manual or not state.rot.owned or hp_pct > cfg.rot_off_hp)
+		local post = state.combo.post_hook_bb
+		local allow = not single or (post and post.target == target and cfg.after_block and now < post.expires)
+		local auto = allow and not manual and not silenced and hp_pct > cfg.rot_on_hp and cfg.rot_combo and H.combo_ab_enabled("pudge_rot")
+		if active or auto or (state.rot.pending_state == true and hp_pct > cfg.rot_off_hp) then
+			local reach = H.get_rot_radius(me, rot) + H.get_hull(target)
+			if d <= reach or (active and H.count_heroes_around(me, px, py, reach, true) > 0) then return true end
+			if not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED) and cfg.walk_mode < 2 and NPC.IsRunning(me) then
+				local nx, ny = H.norm2d(tx - px, ty - py)
+				local closing = (state.walk_vx or 0) * nx + (state.walk_vy or 0) * ny
+				if closing > 0 and d - reach <= closing * 0.6 then return true end
+			end
+		end
+	end
+	if not silenced then
+		local q = NPC.GetAbility(me, "pudge_meat_hook")
+		local rr = H.get_dismember_range(me, r)
+		local attack = (NPC.GetAttackRange and NPC.GetAttackRange(me) or 175) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0)
+		if q and (single or H.combo_ab_enabled("pudge_meat_hook")) and (Ability.GetLevel(q) or 0) > 0
+			and (single or cfg.close_q or d > math.max(rr, attack)) and now >= (state.manual_hook_until or 0)
+			and (Ability.GetCooldown(q) or 0) <= 1.2 and mana >= (Ability.GetManaCost(q) or 0) then return true end
+		if not single and r and H.combo_ab_enabled("pudge_dismember") and (Ability.GetLevel(r) or 0) > 0
+			and (Ability.GetCooldown(r) or 0) <= 1.2 and mana >= (Ability.GetManaCost(r) or 0)
+			and d <= rr + 110 and not H.r_hazard(def, 0.30) then return true end
+	end
+	if probe("item_shivas_guard", "self", 850, nil, false, false, mana) then return true end
+	if not q_reserved and probe("item_blood_grenade", "point", 900, nil, false, true, mana) then return true end
+	for _, id in ipairs(K.bloodstone_damage_items) do
+		if probe(id, "target", K.target_base[id], nil, true, true, mana) then return true end
+	end
+	return false
+end
+
 function H.try_combo_items(me, target, r_ab, d, now, in_channel, pending_q_cost, defer_phase, bag)
 	if (not cfg.items_enable and (in_channel or not cfg.neutrals_enable)) or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_MUTED) then
 		return false
 	end
+	local credit = state.combo.ring_credit
 	if (now - (state.combo.last_item_t or -10.0)) < 0.045 then
-		return false
+		if not credit or credit.time ~= state.combo.last_item_t or credit.target ~= target
+			or credit.mode ~= state.hold_mode or now <= credit.time or (NPC.GetMana(me) or 0) < credit.required then
+			return false
+		end
 	end
+	state.combo.ring_credit = nil
 	local def = H.read_defense(target)
 	if def.invuln then
 		return false
 	end
 	local mana = H.remaining_mana(me,now)
 	local mhp = Entity.GetMaxHealth(me) or 1
-	local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+	local hp_pct = (Entity.GetHealth(me) or mhp) * 100.0 / math.max(1, mhp)
 	local res = H.get_mana_reserve(me, r_ab, in_channel) + (pending_q_cost or 0)
 	local px, py, pz = Entity.GetAbsOriginXYZ(me)
 	local tx, ty, tz = Entity.GetAbsOriginXYZ(target)
 	if not px or not tx then return false end
 
-	local function cast_item(nm, kind, max_r, hp_gate, skip_reflect, skip_bkb)
+	local ring, budget, urgent
+	if not in_channel and hp_pct > 30 and cfg.items_enable and (not bag or bag.item_soul_ring) then
+		ring, budget, urgent = H.plan_soul_ring(me, target, d, mana, res, pending_q_cost or 0, now)
+		if urgent and H.use_soul_ring(me, ring, now) then return true end
+	end
+	local function cast_item(nm, kind, max_r, hp_gate, skip_reflect, skip_bkb, probe_mana)
 		if bag and not bag[nm] then return false end
 		local hard = nm == "item_sheepstick" or nm == "item_abyssal_blade"
 		local root = nm == "item_rod_of_atos" or nm == "item_gungir"
 		if not H.permitted("combo_items", nm) then return false end
 		local item = H.get_item_handle(me, nm)
-		if not item or not H.is_item_castable_now(me, item, mana) then return false end
+		if not item or not H.is_item_castable_now(me, item, probe_mana or budget or mana, not probe_mana and ring and mana) then return false end
 		if H.item_wait(nm,now) then return false end
 		if K.item_group[nm]=="urn" and (not NPC.IsHero(target) or not Item or not Item.GetCurrentCharges or (Item.GetCurrentCharges(item) or 0)<=0) then
 			return false
 		end
 		local icost = Ability.GetManaCost(item) or 0.0
-		if icost > 0 and mana < (icost + res) then return false end
+		if probe_mana and icost > 0 and probe_mana < icost + res then return false end
+		local need_ring = icost > 0 and mana < icost + res
+		if need_ring and (not ring or budget < icost + res) then return false end
 		if hp_gate and hp_pct > hp_gate then return false end
-		if nm=="item_soul_ring" then
-			local cost = Ability.GetHealthCost and Ability.GetHealthCost(item) or 0
-			if cost<1 then cost=170 end
-			local need_sr = res
-			if not in_channel and cfg.flesh_heap_auto and H.combo_ab_enabled("pudge_flesh_heap") then
-				local h_ab = NPC.GetAbility(me, "pudge_flesh_heap")
-				if h_ab and (Ability.GetLevel(h_ab) or 0) > 0 and (Ability.GetCooldown(h_ab) or 0.0) <= 1.2 then
-					need_sr = need_sr + (Ability.GetManaCost(h_ab) or 0.0)
-				end
-			end
-			if bag and cfg.items_enable then
-				local sr_rows = K.MS_DEFAULTS.combo_items
-				for si = 1, #sr_rows do
-					local snm = sr_rows[si][1]
-					if bag[snm] and snm ~= "item_soul_ring" and snm ~= "item_blink" and H.permitted("combo_items", snm) then
-						local sit = H.get_item_handle(me, snm)
-						if sit and H.is_valid_ability(sit) and (not Item or not Item.IsItemEnabled or Item.IsItemEnabled(sit))
-							and (not Ability.GetCooldown or (Ability.GetCooldown(sit) or 0.0) <= 0.1) then
-							local sc = Ability.GetManaCost(sit) or 0.0
-							if sc > 0 and mana < (res + sc) and (res + sc) > need_sr then
-								need_sr = res + sc
-							end
-						end
-					end
-				end
-			end
-			if (Entity.GetHealth(me) or 0)<=cost or mana>=need_sr then return false end
-		end
 		if hard or root then
 			local c = state.combo
 			if c.control_target == target and now < (c.control_until or 0) then return false end
@@ -8350,44 +8681,48 @@ function H.try_combo_items(me, target, r_ab, d, now, in_channel, pending_q_cost,
 				local lead = out + tick + (Ability.GetCastPoint(item, true) or 0) + H.calc_turn_time(me, tx, ty, tz or pz)
 				local busy_until = tr.disable_until or 0
 				if root then
-					if (tr.atos_land_time or 0) > now then return false end
+					if H.predicted_root_time(target, tr, now, def) then return false end
 					busy_until = math.max(busy_until, tr.immobile_until or 0)
 					if nm == "item_rod_of_atos" then lead = lead + d / 1500 end
 				end
 				if busy_until > now + lead then return false end
 			end
 		end
-		if kind == "self" then
+		local ax, ay = tx, ty
+		if kind == "self" or kind == "self_target" then
 			if d > (max_r or 650.0) then return false end
-			if not H.item_ready_to_send(me, "combo_items", nm, item) then return false end
-			Ability.CastNoTarget(item, false, false, true, K.ORDER_ID)
-		elseif kind == "self_target" then
-			if d > (max_r or 650.0) then return false end
-			if not H.item_ready_to_send(me, "combo_items", nm, item) then return false end
-			Ability.CastTarget(item, me, false, false, true, K.ORDER_ID)
+			if nm == "item_bloodstone" and not H.bloodstone_damage(me, target, d, r_ab, mana - icost, now,
+				px, py, tx, ty, hp_pct, def, cast_item, (pending_q_cost or 0) > 0) then return false end
 		elseif kind == "target" then
 			if skip_bkb and def.bkb then return false end
 			if skip_reflect and cfg.reflect_safe and def.reflect then return false end
-			if def.linken then return false end
-			local irng = H.get_item_range(me, item, max_r or 600.0)
-			if d > irng then return false end
-			if not H.item_ready_to_send(me, "combo_items", nm, item) then return false end
-			Ability.CastTarget(item, target, false, false, true, K.ORDER_ID)
+			if def.linken or d > H.get_item_range(me, item, max_r or 600.0) then return false end
 		elseif kind == "point" then
 			if skip_bkb and def.bkb then return false end
 			local irng = H.get_item_range(me, item, max_r or 1100.0)
 			if nm == "item_blood_grenade" then
 				if d > irng + 220.0 then return false end
-			elseif d > irng then
-				return false
-			end
-			if not H.item_ready_to_send(me, "combo_items", nm, item) then return false end
-			local ax,ay=tx,ty
-			if nm=="item_blood_grenade" then
-				ax,ay=H.grenade_point(me,item,target,d,px,py,tx,ty,now)
-				if not ax or not H.item_ready_to_send(me,"combo_items",nm,item) then return false end
-			end
-			Ability.CastPosition(item,Vector(ax,ay,tz or pz or 128.0),false,false,true,K.ORDER_ID,false)
+				ax, ay = H.grenade_point(me, item, target, d, px, py, tx, ty, now)
+				if not ax then return false end
+			elseif d > irng then return false end
+		else
+			return false
+		end
+		if not H.item_ready_to_send(me, "combo_items", nm, item) then return false end
+		if probe_mana then return true end
+		if need_ring then
+			if not H.use_soul_ring(me, ring, now) then return false end
+			state.combo.ring_credit = {time = now, target = target, mode = state.hold_mode, required = res + icost}
+			return true
+		end
+		if kind == "self" then
+			Ability.CastNoTarget(item, false, false, true, K.ORDER_ID)
+		elseif kind == "self_target" then
+			Ability.CastTarget(item, me, false, false, true, K.ORDER_ID)
+		elseif kind == "target" then
+			Ability.CastTarget(item, target, false, false, true, K.ORDER_ID)
+		else
+			Ability.CastPosition(item, Vector(ax, ay, tz or pz or 128.0), false, false, true, K.ORDER_ID, false)
 		end
 		state.combo.last_item_t = now
 		if hard or root then
@@ -8406,9 +8741,6 @@ function H.try_combo_items(me, target, r_ab, d, now, in_channel, pending_q_cost,
 		return false
 	end
 
-	if hp_pct > 30.0 and cast_item("item_soul_ring", "self", 900.0) then
-		return true
-	end
 	if hp_pct <= (cfg.item_hp_thresh or 35.0) + 15.0 then
 		if cast_item("item_bloodstone", "self", 500.0) then return true end
 	end
@@ -8483,7 +8815,7 @@ function H.chase_geom(me, target, px, py, tx, ty, now)
 	local vy = tr and (tr.svy or tr.vy) or 0.0
 	local v_spd = math.sqrt(vx * vx + vy * vy)
 	local target_running = (NPC.IsRunning and NPC.IsRunning(target)) == true
-	local tyaw_deg = nil
+	local _, tyaw_deg
 	if Entity.GetRotationPYR then _, tyaw_deg = Entity.GetRotationPYR(target) end
 	local has_yaw = type(tyaw_deg) == "number"
 	local fx, fy = 0.0, 0.0
@@ -8624,10 +8956,22 @@ function H.calc_hero_block_point(me, target, g, px, py, tx, ty, gz, now)
 	return tx, ty, phase, angle_deg
 end
 
+function H.clear_block_path(c, end_follow)
+	c.bb_active, c.bb_phase, c.bb_goal, c.bb_target = nil, nil, nil, nil
+	c.bb_side, c.bb_weave, c.bb_last_move_t = nil, nil, nil
+	if end_follow then c.post_hook_bb = nil end
+end
+
 function H.run_walk_and_attack(me, target, d, now, rot_ab, force_block)
-	local wm = force_block and 0 or (cfg.walk_mode or 0)
-	if wm == 3 then return false end
+	local wm = cfg.walk_mode or 0
 	local c = state.combo
+	if wm >= 2 then
+		H.clear_block_path(c, false)
+		if wm == 3 then return false end
+		force_block = false
+	elseif force_block then
+		wm = 0
+	end
 	local atk_r = (NPC.GetAttackRange and NPC.GetAttackRange(me) or 175.0) + (NPC.GetAttackRangeBonus and NPC.GetAttackRangeBonus(me) or 0.0)
 	local attacking = NPC.IsAttacking and NPC.IsAttacking(me)
 	if now < (c.atk_windup_until or 0.0) then
@@ -8662,7 +9006,7 @@ function H.run_walk_and_attack(me, target, d, now, rot_ab, force_block)
 		local rot_reach = rot_r + g.t_hull
 		local rot_on = (r_ab_rot and Ability.GetToggleState and Ability.GetToggleState(r_ab_rot) == true) or false
 		local mhp = Entity.GetMaxHealth(me) or 1
-		local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+		local hp_pct = (Entity.GetHealth(me) or mhp) * 100.0 / math.max(1, mhp)
 		local rot_want = cfg.rot_combo and H.combo_ab_enabled("pudge_rot")
 		local rot_mode = rot_on or (rot_want and has_rot_ab and hp_pct > (cfg.rot_off_hp or 15.0))
 		local tr = g.tr
@@ -8831,7 +9175,7 @@ function H.tick_team_items(me, now, reserve, bag)
 	local allies_tot
 	local min_ally_hp = 100.0
 	local mhp = Entity.GetMaxHealth(me) or 1
-	local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+	local hp_pct = (Entity.GetHealth(me) or mhp) * 100.0 / math.max(1, mhp)
 	local mana = math.max(0,H.remaining_mana(me,now)-(reserve or 0))
 	local min_a = cfg.team_min_allies or 2
 	local hp_gate = cfg.item_hp_thresh or 35.0
@@ -9022,7 +9366,7 @@ function H.observe_rubick_casts(me, hook_ab, r_ab, now)
 		if hp > 0.5 and hcd <= 0.1 then
 			state.rubick.prot_hook_cd_end = nil
 			state.rubick.prot_hook_t = -10
-		elseif cfg.anti_rubick and H.find_enemy_rubick(me) and hcd > 0.5 and (hp <= 0.1 or hcd > hp + 0.5) then
+		elseif cfg.anti_rubick and hcd > 0.5 and (hp <= 0.1 or hcd > hp + 0.5) and H.find_enemy_rubick(me) then
 			H.mark_rubick_stealable(me, "pudge_meat_hook", now, true, nil, hook_ab, r_ab)
 		end
 		state.rubick.hook_cd_prev = hcd
@@ -9033,7 +9377,7 @@ function H.observe_rubick_casts(me, hook_ab, r_ab, now)
 		if rp > 0.5 and rcd <= 0.1 then
 			state.rubick.prot_r_cd_end = nil
 			state.rubick.prot_r_t = -10
-		elseif cfg.anti_rubick and H.find_enemy_rubick(me) and rcd > 0.5 and (rp <= 0.1 or rcd > rp + 0.5) then
+		elseif cfg.anti_rubick and rcd > 0.5 and (rp <= 0.1 or rcd > rp + 0.5) and H.find_enemy_rubick(me) then
 			H.mark_rubick_stealable(me, "pudge_dismember", now, true, nil, hook_ab, r_ab)
 		end
 		state.rubick.r_cd_prev = rcd
@@ -9049,6 +9393,7 @@ function H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
 		state.rubick.last_stealable = nil
 		state.rubick.confirmed = false
 	end
+	if not has_rot_work and not state.rubick.last_stealable then return false end
 	local has_rot = rot_ab and (Ability.GetLevel(rot_ab) or 0) > 0
 	local rot_on = false
 	local disabled = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_STUNNED)
@@ -9057,7 +9402,7 @@ function H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
 		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_COMMAND_RESTRICTED)
 		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
 	local mhp = Entity.GetMaxHealth(me) or 1
-	local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+	local hp_pct = (Entity.GetHealth(me) or mhp) * 100.0 / math.max(1, mhp)
 	local invis_blk = cfg.invis_safe and H.is_unit_invisible(me)
 	local in_dism = H.dismember_active(me, r_ab)
 	if has_rot then
@@ -9230,7 +9575,7 @@ end
 
 function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_held, now)
 	local mhp = Entity.GetMaxHealth(me) or 1
-	local hp_pct = ((Entity.GetHealth(me) or mhp) / math.max(1, mhp)) * 100.0
+	local hp_pct = (Entity.GetHealth(me) or mhp) * 100.0 / math.max(1, mhp)
 	local px, py = Entity.GetAbsOriginXYZ(me)
 	if not px then return end
 	local invis_blk = cfg.invis_safe and H.is_unit_invisible(me)
@@ -9253,7 +9598,8 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 				state.rot.pending_state = nil
 			end
 		end
-		if rot_on and (not state.rot.owned) and (not state.rot.manual) and state.rot.sent_on_at and (now - state.rot.sent_on_at) <= 0.85 then
+		if rot_on and not state.rot.owned and not state.rot.manual and state.rot.sent_on_at
+			and now >= state.rot.sent_on_at and now - state.rot.sent_on_at <= 0.85 then
 			state.rot.owned = true
 		end
 		if rot_on then
@@ -9307,8 +9653,9 @@ function H.tick_rot_and_heap(me, dism_ab, rot_ab, heap_ab, combo_target, combo_h
 				local tr = state.trackers[Entity.GetIndex(combo_target)]
 				local to_x, to_y = H.norm2d(tx - px, ty - py)
 				local t_away = (tr and NPC.IsRunning and NPC.IsRunning(combo_target)) and ((tr.svx or tr.vx or 0.0) * to_x + (tr.svy or tr.vy or 0.0) * to_y) or 0.0
-				local my_close = (NPC.IsRunning and NPC.IsRunning(me)) and ((NPC.GetMoveSpeed and NPC.GetMoveSpeed(me)) or 300.0) or 0.0
-				local closing_spd = my_close - t_away
+			local my_close = (state.walk_vx or 0) * to_x + (state.walk_vy or 0) * to_y
+			if not NPC.IsRunning or not NPC.IsRunning(me) then my_close = 0 end
+			local closing_spd = my_close - t_away
 				local out_lat, _, tick = H.get_latencies()
 				local on_lead = (closing_spd > 20.0) and math.min(28.0, closing_spd * (out_lat + tick + 0.04)) or 0.0
 				local on_r = eff_r + on_lead
@@ -9401,7 +9748,12 @@ end
 function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 	local px, py, pz = Entity.GetAbsOriginXYZ(me)
 	local cur_pos = Input.GetWorldCursorPos()
-	if not px or not cur_pos then return end
+	if not px or not cur_pos then
+		if state.rot.owned and not H.pull_disabled(me) and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED) then
+			H.emergency_rot_off(me, rot_ab, now, false)
+		end
+		return
+	end
 	state.combo.blink_preview = nil
 
 	local busy, busy_reason = H.is_pudge_busy_synergy(me, hook_ab, now)
@@ -9453,7 +9805,7 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 		local limit = blink_rng + r_rng - budget
 		if not def.invuln and not def.reflect then
 			if not will_linken then blink_reach = limit end
-			if d <= limit then
+			if d <= limit + K.RANGE_EPS then
 				if def.linken and cfg.linken_enable and H.try_break_linkens(me,target,r_ab,now) then return end
 				local bx,by,bz = H.find_safe_blink_point(me,target,r_rng,blink_rng)
 				if bx and by and (not will_linken or H.has_linken_breaker_in_range(me,H.dist2d_xy(bx,by,tx,ty),r_ab,def.bkb,now))
@@ -9495,8 +9847,8 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 	end
 	local pending_q_cost = 0
 	if allow_q and cfg.reserve_r then
-		local _, _, _, q_range = H.get_hook_params(me, hook_ab)
-		if d <= q_range then pending_q_cost = Ability.GetManaCost(hook_ab) or 0 end
+		local _, width, _, q_range = H.get_hook_params(me, hook_ab)
+		if d <= H.hook_reach(q_range, width, H.get_hull(target)) then pending_q_cost = Ability.GetManaCost(hook_ab) or 0 end
 	end
 	local defer_phase = cfg.fast_q and cfg.phase_pull and r_ready and attempt_q
 		and not (state.last_sol and state.last_sol.target==target and not state.last_sol.should_fire)
@@ -9523,10 +9875,10 @@ function H.run_combo_mode(me, hook_ab, r_ab, rot_ab, heap_ab, just_pressed, now)
 	local pbb = c.post_hook_bb
 	if pbb then
 		if (not cfg.after_block) or r_ready or now >= pbb.expires or (not H.enemy_candidate(me, pbb.target)) then
-			c.post_hook_bb = nil
+			H.clear_block_path(c, true)
 			pbb = nil
 		elseif pbb.target == target and d > 650.0 then
-			c.post_hook_bb = nil
+			H.clear_block_path(c, true)
 			pbb = nil
 		end
 	end
@@ -9589,10 +9941,15 @@ function H.try_enemy_hook_items(me, hook_ab, r_ab, now, q_ready, q_attempt, chos
 		return false
 	end
 	local px, py = Entity.GetAbsOriginXYZ(me)
-	local cur_pos = Input.GetWorldCursorPos()
-	if not px or not cur_pos then return false end
-	local target = (chosen_target and H.enemy_candidate(me, chosen_target)) and chosen_target
-		or H.pick_enemy_item_target(me, px, py, cur_pos.x, cur_pos.y, now)
+	if not px then return false end
+	local target = chosen_target
+	if target then
+		if not H.enemy_candidate(me, target) then return false end
+	else
+		local cur_pos = Input.GetWorldCursorPos()
+		if not cur_pos then return false end
+		target = H.pick_enemy_item_target(me, px, py, cur_pos.x, cur_pos.y, now)
+	end
 	if not target then return false end
 	local tx, ty = Entity.GetAbsOriginXYZ(target)
 	if not tx then return false end
@@ -9627,7 +9984,7 @@ function H.run_enemy_mode(me, hook_ab, r_ab, rot_ab, heap_ab, mode_just, now)
 	local pbb = c.post_hook_bb
 	if pbb then
 		if (not cfg.after_block) or pbb.mode ~= "ENEMY" or now >= pbb.expires or (not H.r_unavailable(me, r_ab)) or (not H.enemy_candidate(me, pbb.target)) then
-			c.post_hook_bb = nil
+			H.clear_block_path(c, true)
 			pbb = nil
 		end
 	end
@@ -9641,13 +9998,14 @@ function H.run_enemy_mode(me, hook_ab, r_ab, rot_ab, heap_ab, mode_just, now)
 			if state.last_order_at ~= now then
 				H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
 			end
-			if cfg.enemy_items and state.last_order_at ~= now then
-				H.try_enemy_hook_items(me, hook_ab, r_ab, now, false, false)
+			if cfg.enemy_items and state.last_order_at ~= now
+				and H.try_enemy_hook_items(me, hook_ab, r_ab, now, false, false, pbb.target) then
+				return
 			end
 			H.run_walk_and_attack(me, pbb.target, pbb_d, now, rot_ab, true)
 			return
 		end
-		c.post_hook_bb = nil
+		H.clear_block_path(c, true)
 	end
 	H.tick_rot_and_heap(me, r_ab, rot_ab, heap_ab, nil, false, now)
 	if state.last_order_at ~= now then
@@ -9893,10 +10251,14 @@ function H.owned_hud(me)
 		end
 	end
 	local helpers = lib.helpers
-	if not helpers or type(helpers.is_local_hero_hud) ~= "function" then helpers = R.hud_helpers end
-	if not helpers and type(lib.get_helpers) == "function" then
-		helpers = lib.get_helpers()
-		R.hud_helpers = helpers
+	if R.cached_lib ~= lib then R.cached_lib, R.hud_helpers, R.hud_retry = lib, nil, nil end
+	if not helpers or type(helpers.is_local_hero_hud) ~= "function" then
+		local now = GameRules.GetGameTime()
+		if type(lib.get_helpers) == "function" and (not R.hud_retry or now >= R.hud_retry) then
+			R.hud_helpers = lib.get_helpers()
+			R.hud_retry = now + 0.25
+		end
+		helpers = R.hud_helpers
 	end
 	if helpers and type(helpers.is_local_hero_hud) == "function" then
 		return helpers.is_local_hero_hud(false) == true
@@ -10046,7 +10408,7 @@ end
 function H.draw_badges(me, scr, now)
 	if not cfg.badges or not LIB_HEROES_DATA or not H.overlay_enabled() or not H.owned_hud(me) then
 		state.hud.inventory = nil
-		state.hud.press = nil
+		if state.hud.press then state.hud.press.cancelled = true end
 		return
 	end
 	local list = H.refresh_badges(me, scr, now)
@@ -10064,11 +10426,19 @@ function H.draw_badges(me, scr, now)
 			if on then Render.FilledRect(a,b,R.badge_fill,3,flags) end
 			Render.Rect(a,b,hover and R.style_col or (on and R.badge_edge or R.outline),3,flags,1)
 			Render.Text(R.font_b,r.fs,on and inv.on or inv.off,on and r.on or r.off,on and R.style_col or R.badge_off)
-			if hover and row.available == 0 then tip = row end
+			if hover and not on then
+				local saved = H.saved_badge_mask(row.id)
+				if row.available == 0 or (saved ~= 0 and (saved & row.available) == 0) then tip = row end
+			end
 		end
 	end
 	if not tip then return end
-	local role = K.item_roles[tip.id][1]
+	local saved = H.saved_badge_mask(tip.id)
+	local roles = K.item_roles[tip.id]
+	local role = roles[1]
+	for i, candidate in ipairs(roles) do
+		if (saved & (1 << i)) ~= 0 then role = candidate break end
+	end
 	local key = tip.id == "item_blink" and "bp_blink_combo" or (role == "neutral_items" and "bp_neutrals_enable" or (role == "linken_items" and "bp_linken_enable" or "bp_items_enable"))
 	if tip.id == "item_blink" and cfg.entry_mode == 2 then key = "bp_entry_mode"
 	elseif (tip.id == "item_blink" or role == "linken_items") and not H.combo_ab_enabled("pudge_dismember") then key = "bp_combo_abilities" end
@@ -10083,7 +10453,52 @@ end
 function script.OnUnitInventoryUpdated(unit)
 	if state.is_hero_active and unit == Heroes.GetLocal() then
 		state.hud.inventory = nil
+		local p = state.hud.press
+		if p and not p.cancelled then
+			local it, id = H.slot_item(unit, p.slot)
+			if it ~= p.it or id ~= p.id then p.cancelled = true end
+		end
 		state.combo.neutral_scan_at, state.combo.neutral_id = 0, nil
+	end
+end
+
+function H.badge_modifiers()
+	return (not cfg.badge_ctrl or H.ctrl())
+		and not Input.IsKeyDown(Enum.ButtonCode.KEY_LALT) and not Input.IsKeyDown(Enum.ButtonCode.KEY_RALT)
+		and not Input.IsKeyDown(Enum.ButtonCode.KEY_LSHIFT) and not Input.IsKeyDown(Enum.ButtonCode.KEY_RSHIFT)
+end
+
+function H.badge_dragged(p, x, y)
+	return not H.inside(p.rect, x, y) or H.dist2d_sq_xy(x, y, p.down_x, p.down_y) > p.drag_sq
+end
+
+function H.same_badge_bounds(a, b)
+	return a and b and math.abs(a.x - b.x) <= 1 and math.abs(a.y - b.y) <= 1
+		and math.abs(a.w - b.w) <= 1 and math.abs(a.h - b.h) <= 1
+end
+
+function H.badge_poll(check_bounds)
+	local h = state.hud
+	if not h.button_down then return end
+	if not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+		if h.phys_seen then h.button_down, h.phys_seen = nil, nil end
+		return
+	end
+	h.phys_seen = true
+	local p = h.press
+	if not p or p.cancelled then return end
+	local x, y = H.mouse_xy()
+	local scr = Render.ScreenSize()
+	if not cfg.badges or not H.overlay_enabled() or not H.badge_modifiers()
+		or not scr or p.w ~= scr.x or p.h ~= scr.y or H.badge_dragged(p, x, y) then
+		p.cancelled = true
+		return
+	end
+	local me = Heroes.GetLocal()
+	if me ~= p.owner or not H.owned_hud(me) then p.cancelled = true return end
+	local item, id = H.slot_item(me, p.slot)
+	if item ~= p.it or id ~= p.id or (check_bounds and not H.same_badge_bounds(H.slot_bounds(p.slot, scr, true), p.bounds)) then
+		p.cancelled = true
 	end
 end
 
@@ -10094,17 +10509,19 @@ function H.hud_input(data)
 	local down = data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN
 	if not up and not down then return true end
 	if down then
+		if not state.is_hero_active then return true end
+		local held = Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)
+		if h.button_down and h.phys_seen and held then return h.press == nil end
+		h.button_down, h.phys_seen = true, held
 		h.press = nil
 		if not cfg.badges or not H.overlay_enabled() then h.inventory = nil return true end
-		if Input.IsKeyDown(Enum.ButtonCode.KEY_LALT) or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT)
-			or Input.IsKeyDown(Enum.ButtonCode.KEY_LSHIFT) or Input.IsKeyDown(Enum.ButtonCode.KEY_RSHIFT) then return true end
+		if not H.badge_modifiers() then return true end
 		local me = Heroes.GetLocal()
 		if not H.owned_hud(me) then h.inventory = nil return true end
 		local x, y = H.mouse_xy()
-		local ctrl = H.ctrl()
 		local scr = Render.ScreenSize()
 		local inv = h.inventory
-		if not inv or (cfg.badge_ctrl and not ctrl) or inv.w ~= scr.x or inv.h ~= scr.y then return true end
+		if not inv or not scr or inv.w ~= scr.x or inv.h ~= scr.y then return true end
 		for i = 0, 6 do
 			local row = inv.buttons[i]
 			if row and row.owner == me and H.inside(row.rect, x, y) then
@@ -10112,25 +10529,26 @@ function H.hud_input(data)
 				if not it or it ~= row.it or id ~= row.id then h.inventory = nil return true end
 				local bounds = H.slot_bounds(row.slot, scr, true)
 				local old = row.bounds
-				if not bounds or math.abs(bounds.x - old.x) > 1 or math.abs(bounds.y - old.y) > 1
-					or math.abs(bounds.w - old.w) > 1 or math.abs(bounds.h - old.h) > 1
+				if not H.same_badge_bounds(bounds, old)
 					or not H.inside(H.badge_rect(bounds, scr), x, y) then
 					h.inventory = nil
 					return true
 				end
-				h.press = { owner = me, slot = row.slot, it = it, id = id, bounds = bounds, w = scr.x, h = scr.y }
+				local drag = math.max(4, math.floor(5 * (R.scale or 1) + 0.5))
+				h.press = {owner = me, slot = row.slot, it = it, id = id, bounds = bounds, rect = row.rect,
+					down_x = x, down_y = y, drag_sq = drag * drag, w = scr.x, h = scr.y}
 				return false
 			end
 		end
 		return true
 	end
+	h.button_down, h.phys_seen = nil, nil
 	local p = h.press
 	if not p then return true end
 	h.press = nil
-	if cfg.badges and H.overlay_enabled()
-		and not (Input.IsKeyDown(Enum.ButtonCode.KEY_LALT) or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT)
-			or Input.IsKeyDown(Enum.ButtonCode.KEY_LSHIFT) or Input.IsKeyDown(Enum.ButtonCode.KEY_RSHIFT))
-		and (not cfg.badge_ctrl or H.ctrl()) then
+	if not cfg.badges then return true end
+	if p.cancelled then return false end
+	if H.overlay_enabled() and H.badge_modifiers() then
 		local me = Heroes.GetLocal()
 		local scr = Render.ScreenSize()
 		local inv = h.inventory
@@ -10139,9 +10557,7 @@ function H.hud_input(data)
 			local bounds = H.slot_bounds(p.slot, scr, true)
 			local old = p.bounds
 			local x, y = H.mouse_xy()
-			if it and it == p.it and id == p.id and bounds
-				and math.abs(bounds.x - old.x) <= 1 and math.abs(bounds.y - old.y) <= 1
-				and math.abs(bounds.w - old.w) <= 1 and math.abs(bounds.h - old.h) <= 1
+			if it and it == p.it and id == p.id and H.same_badge_bounds(bounds, old) and not H.badge_dragged(p, x, y)
 				and H.inside(H.badge_rect(bounds, scr), x, y) then
 				H.flip_item(p.id)
 				if inv then inv.sample = -1e9 end
@@ -10198,7 +10614,7 @@ function H.aim_point(now)
 	if held == "ALLY" and (c.r_target or pl or (shot and not shot.rescue)) then return end
 	if c.r_target and (c.r_active or now < (c.r_ack_until or 0)) then
 		v, phase, color = c.r_target, "bite", R.ok
-	elseif pl and now <= (pl.landed or (pl.hit_t + 1.8)) then
+	elseif pl and (now <= (pl.landed or (pl.hit_t + 1.8)) or (pl.wait_deadline and now <= pl.wait_deadline)) then
 		v, phase, color = pl.target, "pull", R.ok
 	elseif c.intercept and now < c.intercept.expires then
 		return
@@ -10209,6 +10625,9 @@ function H.aim_point(now)
 	elseif state.pending_cast.active and shot then
 		local pc = state.pending_cast
 		return pc.aim_x, pc.aim_y, pc.aim_z, "aim", R.style_col, pc.target
+	elseif held == "ENEMY" and cfg.after_block and c.post_hook_bb and c.post_hook_bb.mode == held
+		and now < c.post_hook_bb.expires and c.bb_active and c.bb_target == c.post_hook_bb.target then
+		v, phase, color = c.bb_target, "lock", R.style_col
 	elseif state.last_sol and now < (state.hud.aim_until or 0) then
 		local sol = state.last_sol
 		local col = sol.status == "READY" and R.style_col or (sol.status == "BLOCKED" and R.danger or R.warn)
@@ -10286,7 +10705,11 @@ function H.draw_world_visuals(me)
 		or (cfg.draw_timed and (h.timer_count or 0)>0) or now < (state.rubick.alert_until or -1e9)
 	if not world then
 		h.focus,h.motion=nil,nil
-		if not cfg.badges or not LIB_HEROES_DATA then h.inventory,h.press=nil,nil return end
+		if not cfg.badges or not LIB_HEROES_DATA then
+			h.inventory = nil
+			if h.press then h.press.cancelled = true end
+			return
+		end
 	end
 	H.ensure_render()
 	H.primary_color()
@@ -10332,8 +10755,15 @@ function H.draw_world_visuals(me)
 				end
 			end
 		end
-		local bbg = state.combo.bb_goal
-		if state.combo.bb_active and bbg and (state.hold_mode == "COMBO" or state.hold_mode == "ENEMY") then
+		local c = state.combo
+		local bbg = c.bb_goal
+		local post = c.post_hook_bb
+		if c.bb_active and bbg and not c.r_active and not c.r_ack_until and not c.pulled
+			and not c.blink_pending and not state.pending_cast.active and not state.active_cast.in_phase
+			and ((state.hold_mode == "COMBO" and c.bb_target == c.target)
+				or (state.hold_mode == "ENEMY" and post and post.mode == "ENEMY" and cfg.after_block
+					and post.target == c.bb_target and now < post.expires))
+			and H.live_unit(c.bb_target) then
 			R.tmp_vec.x, R.tmp_vec.y, R.tmp_vec.z = px, py, pz or 128.0
 			local s1, v1 = Render.WorldToScreen(R.tmp_vec)
 			R.tmp_vec.x, R.tmp_vec.y, R.tmp_vec.z = bbg.x, bbg.y, bbg.z or pz or 128.0
@@ -10442,7 +10872,7 @@ function H.cleanup_stale(now)
 	state.last_cleanup_t = now
 	for idx, plist in pairs(state.dying_proj) do
 		for i = #plist, 1, -1 do
-			if (plist[i].t or 0.0) < now then
+			if (plist[i].expires or plist[i].t or 0.0) < now then
 				if plist[i].handle then state.dying_handles[plist[i].handle] = nil end
 				table.remove(plist, i)
 			end
@@ -10525,6 +10955,8 @@ function H.upd_refresh_ui()
 		text = string.format(L("bp_upd_st_err"), cur)
 	elseif st == "nowrite" then
 		text = string.format(L("bp_upd_st_nowrite"), lat)
+	elseif st == "manual" then
+		text = string.format(L("bp_upd_st_manual"), lat)
 	end
 	u.last_lang = localization.GetLanguage()
 	u.last_mode = mode
@@ -10876,6 +11308,48 @@ end
 function H.upd_install(target_ver, manual)
 	local u = state.upd
 	if u.st == "downloading" and (os.clock() - (u.busy_since or 0)) <= 125 then return end
+	local cv_t = H.upd_parse_ver(K.VERSION)
+	local tv_t = H.upd_parse_ver(target_ver)
+	if not cv_t or not tv_t or H.upd_ver_cmp(tv_t, cv_t) <= 0 then return end
+	if not H.upd_has_compiler() then
+		u.st = "manual"
+		u.err = "no_compiler"
+		u.latest = target_ver
+		u.pending_reload = false
+		u.reload_at = nil
+		u.auto_deferred_ver = nil
+		H.upd_dl_mark(false)
+		H.upd_refresh_ui()
+		if (manual or u.notified ~= target_ver) and Render and type(Render.CenteredNotification) == "function" then
+			u.notified = target_ver
+			Render.CenteredNotification(string.format(L("bp_upd_toast_manual"), target_ver), 6.0)
+		end
+		return
+	end
+	local start_path = H.upd_script_path()
+	local start_bytes, start_err = nil, nil
+	if start_path then
+		start_bytes, start_err = H.upd_read_file(start_path)
+		if start_bytes == nil and start_err ~= nil and not H.upd_is_not_found_err(start_err) then
+			u.st = "nowrite"
+			u.err = "unreadable"
+			u.latest = target_ver
+			H.upd_dl_mark(false)
+			H.upd_refresh_ui()
+			return
+		end
+		if start_bytes ~= nil then
+			local l_ok, l_info = H.upd_validate_body(start_bytes, nil, false)
+			if l_ok and l_info and H.upd_ver_cmp(l_info.ver_t, tv_t) > 0 then
+				u.st = "nowrite"
+				u.err = "newer_local"
+				u.latest = target_ver
+				H.upd_dl_mark(false)
+				H.upd_refresh_ui()
+				return
+			end
+		end
+	end
 	u.req_id = (u.req_id or 0) + 1
 	local my_id = u.req_id
 	u.st = "downloading"
@@ -10899,11 +11373,24 @@ function H.upd_install(target_ver, manual)
 			H.upd_refresh_ui()
 			return
 		end
+		if not H.upd_has_compiler() then
+			u.st = "manual"
+			u.err = "no_compiler"
+			u.pending_reload = false
+			u.reload_at = nil
+			u.auto_deferred_ver = nil
+			H.upd_refresh_ui()
+			return
+		end
 		if body:sub(1, 3) == "\239\187\191" then body = body:sub(4) end
-		local path = H.upd_script_path()
 		if not manual then
 			local cur_mode_chk = ui.upd_mode and ui.upd_mode:Get() or 0
-			if cur_mode_chk ~= 1 then
+			if cur_mode_chk == 2 then
+				u.st = u.pending_reload and "ready" or "idle"
+				u.auto_deferred_ver = nil
+				H.upd_refresh_ui()
+				return
+			elseif cur_mode_chk ~= 1 then
 				u.st = "avail"
 				u.auto_deferred_ver = nil
 				H.upd_refresh_ui()
@@ -10917,16 +11404,40 @@ function H.upd_install(target_ver, manual)
 				return
 			end
 		end
-		local prev_canon = path and H.upd_read_file(path) or nil
-		local wrote = path ~= nil and H.upd_write_file(path, body) and H.upd_read_file(path) == body
-		if not wrote then
+		local path = start_path or H.upd_script_path()
+		local cur_bytes, cur_err = nil, nil
+		if path then
+			cur_bytes, cur_err = H.upd_read_file(path)
+			if start_bytes ~= nil then
+				if cur_bytes == nil or cur_bytes ~= start_bytes then
+					u.st = "nowrite"
+					u.err = "changed"
+					H.upd_refresh_ui()
+					return
+				end
+			elseif cur_bytes ~= nil then
+				u.st = "nowrite"
+				u.err = "changed"
+				H.upd_refresh_ui()
+				return
+			elseif cur_err ~= nil and not H.upd_is_not_found_err(cur_err) then
+				u.st = "nowrite"
+				u.err = "unreadable"
+				H.upd_refresh_ui()
+				return
+			end
+		end
+		local wrote = path ~= nil and H.upd_write_file(path, body, start_bytes) and H.upd_read_file(path) == body
+		if not wrote and (path == nil or (start_bytes == nil and H.upd_is_not_found_err(start_err))) then
 			local fname = (path and path:match("([^/]+)$")) or K.UPD_FILE
 			local rel_path = "scripts/" .. fname
-			if rel_path ~= path then
-				prev_canon = H.upd_read_file(rel_path)
-				if H.upd_write_file(rel_path, body) and H.upd_read_file(rel_path) == body then
-					path = rel_path
-					wrote = true
+			if not path or not H.upd_same_path(path, rel_path) then
+				local rb, re = H.upd_read_file(rel_path)
+				if rb == nil and (re == nil or H.upd_is_not_found_err(re)) then
+					if H.upd_write_file(rel_path, body, nil) and H.upd_read_file(rel_path) == body then
+						path = rel_path
+						wrote = true
+					end
 				end
 			end
 		end
@@ -10936,13 +11447,12 @@ function H.upd_install(target_ver, manual)
 			H.upd_refresh_ui()
 			return
 		end
-		local path_low = path:lower()
 		local all_files = H.upd_scan_files(true)
 		for i = 1, #all_files do
 			local f = all_files[i]
-			if f.path:lower() ~= path_low and not f.is_canon then
+			if (not H.upd_same_path(f.path, path)) and (not f.is_canon) then
 				local fb = H.upd_read_file(f.path)
-				if fb and (fb == body or (prev_canon and fb == prev_canon)) then
+				if fb and (fb == body or (start_bytes ~= nil and fb == start_bytes)) then
 					if H.upd_path_safe(f.path) and os and type(os.remove) == "function" then
 						os.remove(f.path)
 					end
@@ -10951,6 +11461,7 @@ function H.upd_install(target_ver, manual)
 		end
 		H.upd_kv_set("upd_post_ver", target_ver)
 		u.st = "ready"
+		u.installed_ver = target_ver
 		u.pending_reload = true
 		u.auto_deferred_ver = nil
 		local in_game_now = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
@@ -11022,13 +11533,53 @@ function H.upd_check(manual)
 			end
 			return
 		end
-		u.latest = rv
-		if u.pending_reload and u.latest and H.upd_ver_cmp(rv_t, H.upd_parse_ver(u.latest)) == 0 then
+		local cur_mode = ui.upd_mode and ui.upd_mode:Get() or 0
+		if not manual and cur_mode == 2 then
+			u.auto_deferred_ver = nil
+			u.st = u.pending_reload and "ready" or "idle"
+			H.upd_refresh_ui()
+			return
+		end
+		local inst_vt = u.installed_ver and H.upd_parse_ver(u.installed_ver) or nil
+		if u.pending_reload and inst_vt and H.upd_ver_cmp(rv_t, inst_vt) <= 0 then
 			u.st = "ready"
 			H.upd_refresh_ui()
 			return
 		end
-		local cur_mode = ui.upd_mode and ui.upd_mode:Get() or 0
+		u.latest = rv
+		local has_comp = H.upd_has_compiler()
+		if not has_comp then
+			u.auto_deferred_ver = nil
+			u.st = "manual"
+			H.upd_refresh_ui()
+			if not manual and cur_mode == 1 then
+				if u.notified ~= rv then
+					u.notified = rv
+					if Render and type(Render.CenteredNotification) == "function" then
+						Render.CenteredNotification(string.format(L("bp_upd_toast_manual"), rv), 6.0)
+					end
+				end
+				return
+			end
+			H.upd_fetch_changelog(rv, function(notes)
+				if u.req_id ~= my_id then return end
+				u.remote_notes = notes
+				local skip_ver = tostring(H.upd_kv_get("upd_skip_ver", "") or "")
+				local in_game = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
+				if manual or ((not in_game) and rv ~= skip_ver and u.auto_shown ~= rv) then
+					u.auto_shown = rv
+					H.upd_open_card("avail")
+				elseif u.notified ~= rv then
+					u.notified = rv
+					if Render and type(Render.CenteredNotification) == "function" then
+						Render.CenteredNotification(string.format(L("bp_upd_toast_manual"), rv), 6.0)
+					end
+				end
+			end, function()
+				return u.req_id ~= my_id
+			end)
+			return
+		end
 		if not manual and cur_mode == 1 then
 			local in_game_now = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
 			if in_game_now then
@@ -11164,6 +11715,18 @@ function H.upd_tick()
 			return
 		end
 	end
+	if u.st == "checking" and (clk - (u.busy_since or 0)) > 30 then
+		u.req_id = (u.req_id or 0) + 1
+		u.st = "err"
+		u.err = "timeout"
+		H.upd_refresh_ui()
+	elseif u.st == "downloading" and (clk - (u.busy_since or 0)) > 125 then
+		u.req_id = (u.req_id or 0) + 1
+		u.st = "err"
+		u.err = "timeout"
+		H.upd_dl_mark(false)
+		H.upd_refresh_ui()
+	end
 	if cur_mode_ui == 2 then
 		u.auto_deferred_ver = nil
 		return
@@ -11172,6 +11735,10 @@ function H.upd_tick()
 	if u.auto_deferred_ver then
 		if cur_mode_ui ~= 1 then
 			u.auto_deferred_ver = nil
+		elseif not H.upd_has_compiler() then
+			u.auto_deferred_ver = nil
+			u.st = "manual"
+			H.upd_refresh_ui()
 		elseif (not in_game) and (not u.pending_reload) and u.st ~= "downloading" then
 			local dv = u.auto_deferred_ver
 			u.auto_deferred_ver = nil
@@ -11394,7 +11961,8 @@ function H.upd_draw_card()
 	local is_dl = (u.st == "downloading")
 	local is_ready = (u.pending_reload == true) or (u.card_mode == "ready")
 	local is_avail = (u.card_mode == "avail") and (not is_ready)
-	local extra_h = (is_dl or is_ready) and 28 or 0
+	local is_manual = (u.st == "manual") and is_avail
+	local extra_h = (is_dl or is_ready or is_manual) and 28 or 0
 	local header_h = 46
 	local footer_h = 30
 	local h = pad + header_h + 10 + view_h + extra_h + 10 + footer_h + pad
@@ -11544,6 +12112,8 @@ function H.upd_draw_card()
 		Render.FilledRect(Vec2(sx, bar_y), Vec2(sx + seg_w, bar_y + 4), Color(ac.r, ac.g, ac.b, math.floor(235 * e)), 2, Enum.DrawFlags.RoundCornersAll)
 	elseif is_ready then
 		Render.Text(R.font_n, 12, L("bp_upd_card_ready"), Vec2(px + pad, fy_base + 4), H.fade(H.contrast_text(R.bg, ac), e))
+	elseif is_manual then
+		Render.Text(R.font_n, 12, L("bp_upd_card_manual"), Vec2(px + pad, fy_base + 4), H.fade(R.subtitle, 240 / 255 * e))
 	end
 
 	local fy = py + h - pad - footer_h
@@ -11553,6 +12123,11 @@ function H.upd_draw_card()
 		local bw2 = inner_w - 8 - bw1
 		H.upd_draw_btn("reload", px + pad, fy, bw1, footer_h, L("bp_upd_btn_reload"), "primary", e, ac)
 		H.upd_draw_btn("later", px + pad + bw1 + 8, fy, bw2, footer_h, L("bp_upd_btn_later"), "soft", e, ac)
+	elseif is_manual then
+		local bw1 = math.floor((inner_w - 8) * 0.5)
+		local bw2 = inner_w - 8 - bw1
+		H.upd_draw_btn("later", px + pad, fy, bw1, footer_h, L("bp_upd_btn_later"), "soft", e, ac)
+		H.upd_draw_btn("skip", px + pad + bw1 + 8, fy, bw2, footer_h, L("bp_upd_btn_skip"), "ghost", e, ac)
 	elseif is_avail then
 		local gap = 6
 		local bw3 = math.floor((inner_w - gap * 2) * 0.30)
@@ -11680,7 +12255,7 @@ if ui.upd_changelog then
 			H.upd_stack_clear()
 			return
 		end
-		local mode = u.pending_reload and "ready" or ((u.st == "avail") and "avail" or "whatsnew")
+		local mode = u.pending_reload and "ready" or ((u.st == "avail" or u.st == "manual") and "avail" or "whatsnew")
 		H.upd_open_card(mode)
 	end)
 end
@@ -11778,10 +12353,11 @@ function H.release_hold(me,hook,r,now,mode)
 	end
 	c.pulled,c.pull_step_pos,c.break_pending,c.blink_pending=nil,nil,nil,nil
 	c.atk_release_t,c.last_goal_x,c.target=nil,nil,nil
-	c.bb_active,c.bb_side,c.bb_weave,c.bb_phase,c.bb_goal,c.bb_target,c.bb_last_move_t,c.atk_order_t,c.post_hook_bb=nil,nil,nil,nil,nil,nil,nil,nil,nil
+	H.clear_block_path(c, true)
+	c.atk_order_t, c.ring_credit = nil, nil
 	local phase=r and Ability.IsInAbilityPhase(r)
 	local cancel_r=c.own_r==mode and (phase or (not c.r_phase and c.r_ack_until and now<c.r_ack_until))
-	local cancel_walk=step and step.mode==mode and step.sent==state.last_order_at and now<step.expires
+	local cancel_walk = step and step.mode == mode and (step.phase_sent or step.sent) == state.last_order_at and now < step.expires
 		and not phase and not c.r_active and not c.r_ack_until and not c.item_phase
 	c.own_step,c.own_r=nil,nil
 	if not (cancel_r or cancel_walk) or c.r_channel or H.dismember_active(me,r) or H.is_channelling_any(me)
@@ -11793,9 +12369,32 @@ function H.release_hold(me,hook,r,now,mode)
 	return true
 end
 
+function H.held_except(bind, released)
+	if not bind.Buttons then return bind:IsDown() end
+	local a, b = bind:Buttons()
+	return (a and a ~= 0 and a ~= released and Input.IsKeyDown(a, true))
+		or (b and b ~= 0 and b ~= released and Input.IsKeyDown(b, true))
+end
+
+function H.update_stopped_binds(mode, released)
+	local held = state.stopped_binds
+	if not held then return end
+	local any = false
+	for bind, stopped_mode in pairs(held) do
+		if H.held_except(bind, released) then
+			any = true
+			if mode == stopped_mode then state.combo.cancel_held = mode end
+		else
+			held[bind] = nil
+		end
+	end
+	if not any then state.stopped_binds = nil end
+end
+
 function H.hold_key_event(data)
 	if not state.is_hero_active or not data.key or data.key==0 then return end
 	local up=data.event==Enum.EKeyEvent.EKeyEvent_KEY_UP
+	if up and state.stopped_binds then H.update_stopped_binds(nil, data.key) end
 	if not up and not (state.lifted and data.event==Enum.EKeyEvent.EKeyEvent_KEY_DOWN) then return end
 	local mode=state.hold_mode
 	local w=mode=="COMBO" and ui.combo_key or mode=="ENEMY" and ui.enemy_key or mode=="ALLY" and ui.ally_key
@@ -11822,7 +12421,8 @@ function H.clear_entry()
 	c.opener_target,c.cancel_held,c.heap_balance,c.heap_commit_until=nil,nil,nil,nil
 	c.blink_preview,c.entry_walk,c.item_phase,c.r_phase,c.r_sent,c.r_phase_at,c.r_channel = nil,nil,nil,nil,nil,nil,nil
 	c.pull_step_pos,c.follow_unit,c.follow_mod,c.channel_start,c.q_end = nil,nil,nil,nil,nil
-	c.bb_active,c.bb_side,c.bb_weave,c.bb_phase,c.bb_goal,c.bb_target,c.bb_last_move_t,c.atk_order_t,c.post_hook_bb=nil,nil,nil,nil,nil,nil,nil,nil,nil
+	H.clear_block_path(c, true)
+	c.atk_order_t, c.ring_credit = nil, nil
 	state.rot.channel_ended=nil
 end
 
@@ -11835,7 +12435,15 @@ function H.emergency_rot_off(me,rot,now,force)
 		end
 		return
 	end
-	if not force and (Entity.GetHealth(me) or 0)*100 > math.max(cfg.rot_off_hp,cfg.dism_rot_hp)*math.max(1,Entity.GetMaxHealth(me) or 1) then return end
+	if not force then
+		local hp = (Entity.GetHealth(me) or 0) * 100
+		local max_hp = math.max(1, Entity.GetMaxHealth(me) or 1)
+		if hp > math.max(cfg.rot_off_hp, cfg.dism_rot_hp) * max_hp then return end
+		if hp > math.min(cfg.rot_off_hp, cfg.dism_rot_hp) * max_hp then
+			local channel = H.dismember_active(me, NPC.GetAbility(me, "pudge_dismember"))
+			if hp > (channel and cfg.dism_rot_hp or cfg.rot_off_hp) * max_hp then return end
+		end
+	end
 	if st.pending_state==false and now<(st.pending_until or 0) then return end
 	Ability.Toggle(rot,false,false,true,K.ORDER_ID)
 	st.pending_state,st.pending_until,st.last_toggle_t=false,now+0.20,now
@@ -11845,6 +12453,7 @@ end
 
 function script.OnUpdate()
 	local me = Heroes.GetLocal()
+	if state.hud.button_down then H.badge_poll() end
 	if not cfg.enable and state.rot.owned and me and H.live_unit(me) and NPC.GetUnitName(me)==K.HERO_NAME and not GameRules.IsPaused() then
 		H.emergency_rot_off(me,NPC.GetAbility(me,"pudge_rot"),GameRules.GetGameTime(),true)
 	end
@@ -11938,6 +12547,13 @@ function script.OnUpdate()
 	end
 	if new_sim_tick then
 		state.last_sim_tick = srv_tick
+		local dt = state.walk_at and now - state.walk_at or 0
+		state.walk_vx, state.walk_vy = 0, 0
+		if mx and my and state.walk_x and dt > 0.005 and dt <= 0.12 then
+			local vx, vy = (mx - state.walk_x) / dt, (my - state.walk_y) / dt
+			if vx * vx + vy * vy <= 750 * 750 then state.walk_vx, state.walk_vy = vx, vy end
+		end
+		state.walk_x, state.walk_y, state.walk_at = mx, my, now
 		state.last_sim_now = now
 		state.hero_list = Heroes.GetAll()
 		state.obstacle_list = nil
@@ -12018,6 +12634,7 @@ function script.OnUpdate()
 
 		end
 	end
+	if state.stopped_binds then H.update_stopped_binds(active_mode) end
 
 	if hook_ab and (Ability.GetLevel(hook_ab) or 0) > 0 then
 		if H.is_dodger_mining(me) or H.is_channelling_any(me) or NPC.HasModifier(me, "modifier_pudge_dismember") then
@@ -12029,6 +12646,14 @@ function script.OnUpdate()
 	end
 
 	local combo = state.combo
+	if new_sim_tick then
+		local post = combo.post_hook_bb
+		if post and (not cfg.after_block or active_mode ~= post.mode or now >= post.expires or not H.live_unit(post.target)) then
+			H.clear_block_path(combo, true)
+		elseif combo.bb_active and ((active_mode == "ENEMY" and not post) or not H.live_unit(combo.bb_target)) then
+			H.clear_block_path(combo, false)
+		end
+	end
 	H.observe_rubick_casts(me, hook_ab, r_ab, now)
 	if (state.rubick.last_stealable or state.rot.flick_on_due or state.rot.flick_off_due or state.rot.pending_state ~= nil) and not stopped then
 		H.tick_anti_rubick(me, rot_ab, now, hook_ab, r_ab)
@@ -12051,9 +12676,10 @@ function script.OnUpdate()
 		H.q_wait("bp_qlog_dodge",now)
 		return
 	end
-	if now < (state.manual_pause_until or 0.0) or (active_mode and combo.cancel_held==active_mode) then
-		H.emergency_rot_off(me, rot_ab, now, false)
-		H.q_wait("bp_qlog_input",now)
+	local manual_stop = active_mode and combo.cancel_held == active_mode
+	if manual_stop or now < (state.manual_pause_until or 0.0) then
+		H.emergency_rot_off(me, rot_ab, now, manual_stop and not combo.r_channel and not H.is_channelling_any(me))
+		H.q_wait("bp_qlog_input", now)
 		return
 	end
 	if combo.intercept then
@@ -12096,7 +12722,13 @@ function script.OnUpdate()
 		if H.is_valid_ability(busy.it) and (Ability.IsInAbilityPhase(busy.it) or (now<busy.expires and (Ability.GetCooldown(busy.it) or 0)<=0)) then return end
 		combo.item_phase=nil
 	end
-	if cfg.invis_safe and invis_now and combo.hold_after_invis then H.q_wait("bp_qlog_hide",now) return end
+	if cfg.invis_safe and invis_now and combo.hold_after_invis then
+		if state.rot.owned and not H.pull_disabled(me) and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_SILENCED) then
+			H.emergency_rot_off(me, rot_ab, now, false)
+		end
+		H.q_wait("bp_qlog_hide", now)
+		return
+	end
 	if active_mode == "COMBO" and state.combo.blink_pending and H.check_blink_pending(me, r_ab, now) then
 		return
 	end
@@ -12184,8 +12816,20 @@ function script.OnPrepareUnitOrders(data)
 		and H.dist2d_sq_xy(data.position.x,data.position.y,bp.x,bp.y)<=16 then return true end
 	H.trace_external_order(me,data,aname,now,is_human,identified)
 	if data.queue then return true end
-	c.own_step,c.own_r=nil,nil
-	if c.intent then c.intent.overridden=true end
+	local preserve_r = c.own_r and c.r_phase and not c.r_channel and identified
+		and data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_NO_TARGET
+		and (aname == "item_shivas_guard" or aname == "item_phase_boots")
+		and not H.is_dodger_mining(me) and not H.is_channelling_any(me)
+	if preserve_r then
+		local r = NPC.GetAbility(me, "pudge_dismember")
+		preserve_r = r and H.is_valid_ability(r) and Ability.IsInAbilityPhase(r)
+	end
+	c.own_step = nil
+	if not preserve_r then c.own_r = nil end
+	if c.pulled and c.pulled.landed and not preserve_r then
+		c.pulled.wait_deadline, c.pulled.recovery_checked = nil, true
+	end
+	if c.intent then c.intent.overridden = true end
 
 	if aname == "pudge_rot" then
 		if not (Ability.GetToggleState and Ability.GetToggleState(data.ability) == true) then
@@ -12278,6 +12922,13 @@ function script.OnPrepareUnitOrders(data)
 			if data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_STOP or data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_HOLD_POSITION then
 				c.pulled,c.pull_step_pos,c.intent,c.r_ack_until,c.break_pending = nil,nil,nil,nil,nil
 				c.cancel_held=state.hold_mode
+				H.clear_block_path(c, true)
+				c.atk_order_t = nil
+				local held = state.stopped_binds or {}
+				if H.bind_pair_down(ui.combo_key) then held[ui.combo_key] = "COMBO" end
+				if H.bind_pair_down(ui.enemy_key) then held[ui.enemy_key] = "ENEMY" end
+				if H.bind_pair_down(ui.ally_key) then held[ui.ally_key] = "ALLY" end
+				state.stopped_binds = held
 			end
 		end
 	end
@@ -12378,12 +13029,29 @@ end
 
 function script.OnProjectile(data)
 	if not state.is_hero_active or not data then return end
-	if not (cfg.dying_creep and data.isAttack) and not (cfg.timed_sync and cfg.atos_sync) then return end
+	local bp = state.combo.break_pending
+	local own_break = bp and bp.earliest and not bp.measured and not data.isAttack
+		and bp.target == data.target and bp.item == data.ability
+	if not own_break and not (cfg.dying_creep and data.isAttack) and not (cfg.timed_sync and cfg.atos_sync) then return end
 	local tgt = data.target
 	if not H.is_valid_npc(tgt) or not Entity.IsAlive(tgt) then return end
 	local me = Heroes.GetLocal()
 	if not me then return end
 	local src = data.source
+	if own_break and src == me then
+		local speed = tonumber(data.moveSpeed)
+		local now = GameRules.GetGameTime()
+		if speed and speed >= 100 and speed <= 10000 and now < bp.expires then
+			local sx, sy = Entity.GetAbsOriginXYZ(me)
+			local tx, ty = Entity.GetAbsOriginXYZ(tgt)
+			if sx and tx then
+				bp.measured = true
+				bp.earliest = now + H.break_flight_time(tgt, H.dist2d_xy(sx, sy, tx, ty), speed, now)
+				bp.expires = math.max(bp.expires, bp.earliest + 0.15)
+			end
+		end
+		return
+	end
 
 	if cfg.dying_creep and data.isAttack and NPC.IsCreep(tgt) and not Entity.IsSameTeam(me, tgt) and src and H.is_valid_npc(src) then
 		local hnd = data.handle
@@ -12406,14 +13074,17 @@ function script.OnProjectile(data)
 				state.dying_proj[idx] = plist
 			else
 				for i = #plist, 1, -1 do
-					if (plist[i].t or 0.0) < now then
+					if (plist[i].expires or plist[i].t or 0.0) < now then
 						if plist[i].handle then state.dying_handles[plist[i].handle] = nil end
 						table.remove(plist, i)
 					end
 				end
 			end
 			if #plist < 8 then
-				plist[#plist + 1] = { t = hit_t, dmg = dmg, handle = hnd }
+				plist[#plist + 1] = {
+					t = hit_t, dmg = dmg, handle = hnd, unit = tgt, launched = now,
+					sx = sx, sy = sy, tx = tx, ty = ty, speed = spd
+				}
 				if hnd then state.dying_handles[hnd] = true end
 			end
 		end
@@ -12435,6 +13106,7 @@ function script.OnProjectile(data)
 					if tr then
 						if not tr.atos_land_time or tr.atos_land_time <= now or land_t < tr.atos_land_time then
 							tr.atos_land_time = land_t
+							tr.atos_prediction = {time = land_t, area = not low:find("atos", 1, true)}
 						end
 					end
 				end
@@ -12466,11 +13138,14 @@ function script.OnLinearProjectileCreate(data)
 	local spd = math.sqrt(vx * vx + vy * vy)
 	if spd < 100.0 then return end
 	local now = GameRules.GetGameTime()
-	local dist_l = data.distance or 800.0
+	local dist_l = data.distance
+	if not dist_l or dist_l <= 0 then return end
 	local land_t = now + H.clamp(dist_l / spd, 0.02, 1.6)
 	local dx, dy = vx / spd, vy / spd
 	local dest_x = data.origin.x + dx * dist_l
 	local dest_y = data.origin.y + dy * dist_l
+	local it = NPC.GetItem(data.source, "item_gungir", true)
+	local radius = it and H.is_valid_ability(it) and H.neutral_value(it, "radius_tooltip", 400.0) or 400.0
 	local affected = {}
 		local all_h = state.hero_list or Heroes.GetAll()
 	if all_h then
@@ -12478,12 +13153,14 @@ function script.OnLinearProjectileCreate(data)
 			local h = all_h[i]
 			if h and not Entity.IsSameTeam(me, h) and Entity.IsAlive(h) and not NPC.IsIllusion(h) and not Entity.IsDormant(h) then
 				local hx, hy = Entity.GetAbsOriginXYZ(h)
-				if hx and H.dist2d_sq_xy(hx, hy, dest_x, dest_y) <= (400.0 * 400.0) then
+				if hx and H.dist2d_sq_xy(hx, hy, dest_x, dest_y) <= radius * radius then
 					local idx = Entity.GetIndex(h)
 					local tr = state.trackers[idx]
 					if tr then
-						if not tr.atos_land_time or tr.atos_land_time <= now or land_t < tr.atos_land_time then
+						if not tr.atos_land_time or tr.atos_land_time <= now or land_t < tr.atos_land_time
+							or not H.predicted_root_time(h, tr, now) then
 							tr.atos_land_time = land_t
+							tr.atos_prediction = {time = land_t, area = true, x = dest_x, y = dest_y, radius = radius, handle = data.handle}
 							affected[#affected + 1] = idx
 						end
 					end
@@ -12505,8 +13182,8 @@ function script.OnLinearProjectileDestroy(data)
 		state.linear_atos[data.handle] = nil
 		for i = 1, #rec.ids do
 			local tr = state.trackers[rec.ids[i]]
-			if tr and tr.atos_land_time == rec.land_t then
-				tr.atos_land_time = nil
+			if tr and tr.atos_land_time == rec.land_t and tr.atos_prediction and tr.atos_prediction.handle == data.handle then
+				tr.atos_land_time, tr.atos_prediction = nil, nil
 			end
 		end
 	end
@@ -12801,15 +13478,21 @@ function script.OnEntityDestroy(entity)
 		if state.last_sol and state.last_sol.target == entity then
 			state.last_sol = nil
 		end
-		if state.combo.intent and state.combo.intent.target == entity then state.combo.intent = nil end
+		local shot = state.combo.intent
+		if shot and shot.target == entity then
+			shot.target, shot.cancelled, shot.locked = nil, true, nil
+		end
+		if state.combo.ring_credit and state.combo.ring_credit.target == entity then state.combo.ring_credit = nil end
 		if state.combo.r_target == entity then state.combo.r_target = nil end
 		if state.combo.pulled and state.combo.pulled.target == entity then
 			state.combo.pulled = nil
 			state.combo.pull_step_pos = nil
 		end
-		if state.combo.post_hook_bb and state.combo.post_hook_bb.target == entity then
-			state.combo.post_hook_bb = nil
-		end
+	if state.combo.post_hook_bb and state.combo.post_hook_bb.target == entity then
+		H.clear_block_path(state.combo, true)
+	elseif state.combo.bb_target == entity then
+		H.clear_block_path(state.combo, false)
+	end
 		if state.rubick.hero == entity then
 			state.rubick.hero = nil
 			state.rubick.checked = false
@@ -12820,6 +13503,7 @@ end
 
 function script.OnDraw()
 	if not state.is_hero_active then return end
+	if state.hud.button_down then H.badge_poll(true) end
 	if not cfg.draw_enable or (Menu.VisualsIsEnabled and not Menu.VisualsIsEnabled()) or (cfg.hide_under_menu and Menu.Opened()) then state.hud.inventory = nil return end
 	local me = Heroes.GetLocal()
 	if not me or not H.is_valid_npc(me) or not Entity.IsAlive(me) then return end

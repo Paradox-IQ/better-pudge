@@ -4,7 +4,7 @@ Better Pudge (Pudge Pro) для Umbrella (Dota 2): самостоятельны�
 
 Better Pudge (Pudge Pro) for Umbrella Dota 2: standalone hero with accurate Meat Hook, smart Blink/Hook into Dismember combo, Linken's and reflection guards, ally Hook, Anti-Rubick, inventory badges, and built-in auto-updater.
 
-Latest Version: **v1.0.5** (`546269` bytes, SHA-256 `2814551E109C`)
+Latest Version: **v1.1.0** (`578705` bytes, SHA-256 `72B337E900E0`)
 
 ---
 
@@ -27,16 +27,18 @@ Latest Version: **v1.0.5** (`546269` bytes, SHA-256 `2814551E109C`)
 
 ---
 
-## What's New in v1.0.5 / Что нового в v1.0.5
+## What's New in v1.1.0 / Что нового в v1.1.0
 
 ### Русский
-- Переработан движок бодиблока по трёхзонной геометрии: обход с фланга если быстрее цели, разгон и обгон с плеча сбоку и плотный змей по самой дальней из трёх точек перед носом без стопов и задержек.
-- Добавлен переключатель Бодиблок после хука в разделе После хука: если ульта недоступна, при удержании Комбо или Хук врага скрипт сам бодиблочит притянутого врага с гниением; в шестерёнке бодиблока доступны стиль (Агрессивный, Оптимальный, Плавный) и безопасные тычки, а Phase Boots откладываются во время блока спереди.
-- Убрана задержка включения гниения и Flesh Heap после попадания хуком: гниение включается сразу при входе притягиваемой цели в радиус, а анимация окончания хука больше не стопорит комбо.
-- Убраны лишние микрошаги вокруг стоячей цели вплотную после хука.
+- Усилен контроль удержания и отмены: после ручного STOP или HOLD старое удержание не оживает при открытии меню, отпускание отменяет только собственный шаг, а после хука сохраняется конкретная пойманная цель без переключения по курсору; если ульте осталось менее секунды перезарядки, скрипт дождётся первого доступного тика.
+- Улучшены Blink в Dismember и защита от щитов: учитывается пересечение дальностей с безопасной боковой точкой у препятствий, перед ультой повторно проверяются Linken's Sphere, Lotus Orb, Mirror Shield и Counterspell, а снаряд для снятия Линки отслеживается до фактического контакта.
+- Уточнён расчёт хука сквозь движущихся умирающих крипов и синхронизация с союзными Atos и Gleipnir; улучшено управление гниением по раздельным порогам здоровья и в невидимости, а бодиблок после хука строго соблюдает режимы Только атака и Выкл.
+- Поправлены расход Soul Ring и Bloodstone с проверкой реального дефицита маны и доступного источника урона, резерв маны на хук до физического края и жесты клика по меткам инвентаря с точным восстановлением ролей предметов.
+- Усилена защита автообновления: единая проверка принадлежности скрипта, версии, формата и синтаксиса перед записью, сохранение рабочей копии при недоступной автопроверке кода или изменении файла на диске, защита от перезаписи более новой версии и отличающихся дубликатов.
 
 ### English
-- Reworked hero bodyblocking with 3-zone angle geometry: flanks behind only when faster, accelerates past the shoulder, and weaves across the enemy path using the farthest of 3 front points without STOP or HOLD orders.
-- Added Bodyblock after Hook under After Hook: when Dismember is unavailable, holding Combo or Enemy Hook automatically bodyblocks the pulled enemy with Rot; Bodyblock gear offers style (Aggressive, Optimal, Smooth) and safe hits, and Phase Boots are deferred while blocking in front.
-- Removed the post-Hook delay on Rot and Flesh Heap: Rot turns on immediately as the pulled target enters range, and Hook followthrough no longer stalls Combo.
-- Removed unnecessary micro-steps around stationary targets in melee range after Hook.
+- Hardened hold and cancel ownership: manual STOP or HOLD no longer revives after opening the menu, releasing a key cancels only our own follow-up, the hooked victim stays locked regardless of cursor movement, and Enemy Hook waits for a nearly ready Dismember on landing.
+- Improved Blink into Dismember and shield guards: uses exact range intersection with safe side-landing around obstacles, re-checks Linken's Sphere, Lotus Orb, Mirror Shield and Counterspell before R, and tracks Linken's breaker projectiles until contact.
+- Refined Hook timing through moving dying creeps and allied Atos or Gleipnir sync; improved Rot direction lead, separate channel vs combat HP thresholds and invisibility safety, and made post-Hook bodyblock respect Attack Only and Off movement modes.
+- Fixed Soul Ring and Bloodstone resource checks by verifying actual mana deficit and available damage sources, extended Hook mana reserve to the physical catch edge, and tightened inventory badge click gestures and role restoration.
+- Hardened the auto-updater: unified script identity, version, format and syntax checks before writing, safe preservation with manual update guidance when compile verification is unavailable or the local file changed, and protection against overwriting newer builds or differing duplicates.
